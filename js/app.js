@@ -60,7 +60,6 @@
     $('#manTr').textContent = t.manifestoTr; $('#manHint').textContent = t.hover;
     $('#now').textContent = tx(S.person.now);
     $('#aboutText').textContent = t.aboutText;
-    $('#skills').innerHTML = t.skills.map((s) => `<li>${esc(s)}</li>`).join('');
     $('#finaleTr').textContent = t.finaleTr; $('#finaleNote').textContent = t.finaleNote;
     $('#cta').textContent = t.cta;
     $('#contacts').innerHTML = S.person.contacts.length
@@ -82,7 +81,7 @@
     $('#cards').innerHTML = list.map((p, i) => `<a class="card rv${i === 0 ? ' wide' : ''}" href="#${p.slug}" style="--w:${color(p)};transition-delay:${Math.min(i, 6) * 70}ms" data-hover>
       <div class="cov">${coverHtml(p)}</div>
       <div class="txt"><div class="meta"><b>${esc(tabName(p))}</b><span>${esc(tx(p.status))}</span></div>
-      <h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.short))}</p><span class="who-line">${esc(t.roleLine)}</span></div></a>`).join('');
+      <h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.short))}</p></div></a>`).join('');
     const all = S.projects.filter((p) => world === 'all' || p.tab === world);
     $('#index').innerHTML = all.map((p) => {
       const inner = `<strong>${esc(tx(p.title))}</strong><em>${esc(tabName(p))}</em><span>${esc(tx(p.short))}</span>`;
@@ -102,7 +101,6 @@
       <div class="c-top"><a href="#top" class="home-btn" data-hover>⌂ ${esc(t.home)}</a><a href="#work" data-hover>← ${esc(t.back)}</a><span class="chip" style="--w:${c}"><i></i>${esc(tabName(p))}</span>${p.status ? `<span>${esc(tx(p.status))}</span>` : ''}</div>
       <h1 class="c-title rv">${esc(tx(p.title))}</h1>
       <p class="c-lead rv">${esc(tx(p.short))}</p>
-      <p class="who-line rv" style="margin:16px 0 0">${esc(t.roleLine)}</p>
       <div class="c-cover rv">${coverHtml(p)}</div>
       <div class="scenes">${scenes.map((s, k) => `<div class="scene rv"><small>${esc(t.scene)} ${k + 1}</small><h3>${esc(t[s[0]])}</h3><p>${esc(tx(s[1]))}</p></div>`).join('')}</div>
       ${p.gallery ? `<div class="gal rv"><div class="gal-h"><h2>${esc(p.galleryTitle ? tx(p.galleryTitle) : t.frames)}</h2><div class="gal-nav"><button type="button" data-gal="-1" aria-label="${esc(t.prev)}" data-hover>←</button><button type="button" data-gal="1" aria-label="${esc(t.nextImg)}" data-hover>→</button></div></div><div class="gal-s" tabindex="0">${p.gallery.map((g) => `<figure><img src="${esc(tx(g.src))}" alt="${esc(tx(g.cap))}" loading="lazy"><figcaption>${g.n ? `<b>${esc(g.n)}</b>` : ''}${esc(tx(g.cap))}</figcaption></figure>`).join('')}</div></div>` : ''}

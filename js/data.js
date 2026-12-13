@@ -185,9 +185,9 @@ window.SITE = {
       idea: { ru: 'Комиссия видит код, а не имя. Состав комиссии выбирается проверяемой жеребьёвкой (commit-reveal). Каждый балл запечатывается цифровой цепочкой печатей SHA-256, поэтому любое изменение видно. Кандидат получает квитанцию и может подать апелляцию.', en: 'The committee sees a code, not a name. Committee members are picked by a verifiable lottery (commit-reveal). Every score is sealed with a SHA-256 seal chain, so any change shows. The candidate gets a receipt and can appeal.', uz: 'Komissiya ismni emas, kodni ko‘radi. Komissiya a’zolari tekshirsa bo‘ladigan qur’a bilan tanlanadi (commit-reveal). Har bir ball SHA-256 muhrlar zanjiri bilan muhrlanadi, shuning uchun har qanday o‘zgarish ko‘rinadi. Nomzod kvitansiya oladi va apellyatsiya bera oladi.' },
       result: { ru: 'Работающий сайт с ролями администратора, комиссии, кандидата и аудитора, две презентации для защиты, анимированная презентация и два видео. Проект подан на конкурс 2 декабря 2026 года; следующий шаг — пилот в ТГТрУ.', en: 'A working website with admin, committee, candidate and auditor roles, two defence decks, an animated presentation and two videos. Submitted to the contest on 2 December 2026; the next step is a pilot at TSTU.', uz: 'Administrator, komissiya, nomzod va auditor rollari bilan ishlaydigan sayt, himoya uchun ikki taqdimot, animatsion taqdimot va ikki video. Loyiha 2026-yil 2-dekabrda tanlovga topshirildi; keyingi qadam — TDTrU’da pilot.' },
       facts: {
-        ru: ['Кандидаты показаны кодами, а не именами', 'Комиссия по проверяемой жеребьёвке (commit-reveal)', 'Каждый балл запечатан цепочкой SHA-256, подмена видна', 'Квитанция кандидату и апелляция', 'Роли: администратор, комиссия, кандидат, аудитор', 'Команда: Миркомилов Жавохирмирзо, Эгамбердиева Фотима', 'Моя роль: автор идеи и руководитель проекта; разработка и материалы сделаны с ИИ'],
-        en: ['Candidates appear as codes, not names', 'Committee chosen by a verifiable lottery (commit-reveal)', 'Every score sealed in a SHA-256 chain, tampering shows', 'A receipt for the candidate and an appeal', 'Roles: admin, committee, candidate, auditor', 'Team: Javokhirmirzo Mirkomilov, Fotima Egamberdiyeva', 'My role: idea author and project lead; development and materials made with AI'],
-        uz: ['Nomzodlar ism bilan emas, kod bilan ko‘rsatiladi', 'Komissiya tekshirsa bo‘ladigan qur’a bilan (commit-reveal)', 'Har bir ball SHA-256 zanjiri bilan muhrlanadi, o‘zgartirish ko‘rinadi', 'Nomzodga kvitansiya va apellyatsiya', 'Rollar: administrator, komissiya, nomzod, auditor', 'Jamoa: Mirkomilov Javoxirmirzo, Egamberdiyeva Fotima', 'Mening rolim: g‘oya muallifi va loyiha rahbari; dasturlash va materiallar sun’iy intellekt bilan qilingan']
+        ru: ['Кандидаты показаны кодами, а не именами', 'Комиссия по проверяемой жеребьёвке (commit-reveal)', 'Каждый балл запечатан цепочкой SHA-256, подмена видна', 'Квитанция кандидату и апелляция', 'Роли: администратор, комиссия, кандидат, аудитор', 'Команда: Миркомилов Жавохирмирзо, Эгамбердиева Фотима', 'Моя роль: автор идеи и руководитель проекта'],
+        en: ['Candidates appear as codes, not names', 'Committee chosen by a verifiable lottery (commit-reveal)', 'Every score sealed in a SHA-256 chain, tampering shows', 'A receipt for the candidate and an appeal', 'Roles: admin, committee, candidate, auditor', 'Team: Javokhirmirzo Mirkomilov, Fotima Egamberdiyeva', 'My role: idea author and project lead'],
+        uz: ['Nomzodlar ism bilan emas, kod bilan ko‘rsatiladi', 'Komissiya tekshirsa bo‘ladigan qur’a bilan (commit-reveal)', 'Har bir ball SHA-256 zanjiri bilan muhrlanadi, o‘zgartirish ko‘rinadi', 'Nomzodga kvitansiya va apellyatsiya', 'Rollar: administrator, komissiya, nomzod, auditor', 'Jamoa: Mirkomilov Javoxirmirzo, Egamberdiyeva Fotima', 'Mening rolim: g‘oya muallifi va loyiha rahbari']
       },
       tools: ['Next.js', 'TypeScript', 'Tailwind', 'PostgreSQL (Supabase)', 'Vercel', 'SHA-256'],
       links: [
@@ -335,7 +335,7 @@ window.UI = {
     menu: 'Меню', close: 'Закрыть', work: 'Работы', about: 'Обо мне', contact: 'Контакт', home: 'Главная',
     hover: 'наведите', manifestoTr: 'Ты не как все.', finaleTr: 'Всё к лучшему.', finaleNote: 'Фирменная фраза моего канала Artistbek',
     scroll: 'Вниз', aboutLabel: 'Кто я',
-    aboutText: 'Я руковожу группой цифрового обслуживания в AVO Bank и учусь в Ташкентском государственном транспортном университете на маркетинге (автомобильный транспорт). Я не дизайнер и не айтишник. Всё, что вы здесь видите, я придумал сам и сделал вместе с ИИ. Моё умение — превращать идею в результат с помощью ИИ.',
+    aboutText: 'Я руковожу группой цифрового обслуживания в AVO Bank и учусь в Ташкентском государственном транспортном университете на маркетинге (автомобильный транспорт). Моё умение — превращать идею в результат с помощью ИИ.',
     skills: ['Идея — моя', 'Постановка задачи — моя', 'Исполнение — вместе с ИИ', 'Учёба', 'Работа', 'Творчество'],
     worldsTitle: 'Работы', roleLine: 'Идея и постановка — мои · исполнение — с ИИ', all: 'Все', featuredTitle: 'Главные истории', indexTitle: 'Все проекты',
     task: 'Задача', idea: 'Идея', result: 'Результат', scene: 'Сцена', facts: 'Что внутри', tools: 'Инструменты',
@@ -347,7 +347,7 @@ window.UI = {
     menu: 'Menu', close: 'Close', work: 'Work', about: 'About', contact: 'Contact', home: 'Home',
     hover: 'hover', manifestoTr: 'You are not like everyone.', finaleTr: 'Everything is for the better.', finaleNote: 'The signature line of my channel Artistbek',
     scroll: 'Scroll', aboutLabel: 'Who I am',
-    aboutText: 'I lead the Digital Service Group at AVO Bank and study marketing (automobile transport) at Tashkent State Transport University. I am not a designer and not an IT person. Everything you see here I came up with myself and made together with AI. My skill is turning an idea into a result with AI.',
+    aboutText: 'I lead the Digital Service Group at AVO Bank and study marketing (automobile transport) at Tashkent State Transport University. My skill is turning an idea into a result with AI.',
     skills: ['The idea is mine', 'The brief is mine', 'Made together with AI', 'Study', 'Work', 'Creative'],
     worldsTitle: 'Work', roleLine: 'Idea and direction — mine · made with AI', all: 'All', featuredTitle: 'Main stories', indexTitle: 'All projects',
     task: 'The task', idea: 'The idea', result: 'The result', scene: 'Scene', facts: 'Inside', tools: 'Tools',
@@ -359,7 +359,7 @@ window.UI = {
     menu: 'Menyu', close: 'Yopish', work: 'Ishlar', about: 'Men haqimda', contact: 'Aloqa', home: 'Bosh sahifa',
     hover: 'kursorni olib keling', manifestoTr: 'You are not like everyone.', finaleTr: 'Всё к лучшему · Everything is for the better.', finaleNote: 'Artistbek kanalimning shiori',
     scroll: 'Pastga', aboutLabel: 'Men kimman',
-    aboutText: 'Men AVO Bank’da raqamli xizmat ko‘rsatish guruhiga rahbarlik qilaman va Toshkent davlat transport universitetida marketing (avtomobil transporti) yo‘nalishida o‘qiyman. Men dizayner ham, IT mutaxassis ham emasman. Bu yerdagi hamma narsani o‘zim o‘ylab topdim va sun’iy intellekt bilan birga qildim. Mening mahoratim — g‘oyani SI yordamida natijaga aylantirish.',
+    aboutText: 'Men AVO Bank’da raqamli xizmat ko‘rsatish guruhiga rahbarlik qilaman va Toshkent davlat transport universitetida marketing (avtomobil transporti) yo‘nalishida o‘qiyman. Mening mahoratim — g‘oyani SI yordamida natijaga aylantirish.',
     skills: ['G‘oya — meniki', 'Vazifa qo‘yish — meniki', 'Ijro — SI bilan birga', 'O‘qish', 'Ish', 'Ijod'],
     worldsTitle: 'Ishlar', roleLine: 'G‘oya va vazifa — meniki · ijro — SI bilan', all: 'Hammasi', featuredTitle: 'Asosiy hikoyalar', indexTitle: 'Barcha loyihalar',
     task: 'Vazifa', idea: 'G‘oya', result: 'Natija', scene: 'Sahna', facts: 'Ichida nima bor', tools: 'Vositalar',
