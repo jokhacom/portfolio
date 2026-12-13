@@ -349,12 +349,7 @@ window.SITE = {
       video: { src: 'media/gco-trainer/gco-trainer-video.mp4', poster: 'media/gco-trainer/cover.jpg', title: { ru: 'Видео о тренажёре', en: 'Video about the trainer', uz: 'Trenajyor haqida video' } },
       decks: [
         { title: { ru: 'Кейс · 7 слайдов', en: 'Case study · 7 slides', uz: 'Keys · 7 slayd' }, slides: Array.from({ length: 7 }, (_, i) => `media/gco-trainer/case/s-${String(i + 1).padStart(2, '0')}.jpg`) },
-        { title: { ru: 'Инструкция для сотрудников · 14 слайдов', en: 'Guide for employees · 14 slides', uz: 'Xodimlar uchun yo‘riqnoma · 14 slayd' }, slides: Array.from({ length: 14 }, (_, i) => `media/gco-trainer/trainer/s-${String(i + 1).padStart(2, '0')}.jpg`) },
         { title: { ru: 'Премиум в тренажёре · 9 слайдов', en: 'Premium in the trainer · 9 slides', uz: 'Trenajyordagi premium · 9 slayd' }, slides: Array.from({ length: 9 }, (_, i) => `media/gco-trainer/premium/s-${String(i + 1).padStart(2, '0')}.jpg`) },
-        { title: { ru: 'Добро пожаловать в ГЦО · 19 слайдов', en: 'Welcome to the Digital Service Group · 19 slides', uz: 'Raqamli xizmat guruhiga xush kelibsiz · 19 slayd' }, slides: Array.from({ length: 19 }, (_, i) => `media/gco-trainer/welcome/s-${String(i + 1).padStart(2, '0')}.jpg`) },
-        { title: { ru: 'Обращения «Bankda Nima Gap?» · 5 слайдов', en: '“Bankda Nima Gap?” requests · 5 slides', uz: '«Bankda Nima Gap?» murojaatlari · 5 slayd' }, slides: Array.from({ length: 5 }, (_, i) => `media/gco-trainer/bng/s-${String(i + 1).padStart(2, '0')}.jpg`) },
-        { title: { ru: 'Instagram: как ответить клиенту · 6 слайдов', en: 'Instagram: how to answer a client · 6 slides', uz: 'Instagram: mijozga qanday javob berish · 6 slayd' }, slides: Array.from({ length: 6 }, (_, i) => `media/gco-trainer/instagram/s-${String(i + 1).padStart(2, '0')}.jpg`) },
-        { title: { ru: 'Отзывы в Play Console · 9 слайдов', en: 'Play Console reviews · 9 slides', uz: 'Play Console’dagi sharhlar · 9 slayd' }, slides: Array.from({ length: 9 }, (_, i) => `media/gco-trainer/playconsole/s-${String(i + 1).padStart(2, '0')}.jpg`) }
       ],
       links: [
         { label: 'dgs.quest', url: 'https://dgs.quest', note: { ru: 'Сайт тренажёра', en: 'The trainer', uz: 'Trenajyor sayti' } },
@@ -363,12 +358,7 @@ window.SITE = {
       files: [
         { src: 'media/gco-trainer/gco-trainer-video.mp4', name: 'GCO-trener-video.mp4', label: { ru: 'Видео о тренажёре (MP4)', en: 'Video about the trainer (MP4)', uz: 'Trenajyor haqida video (MP4)' }, note: { ru: '7 МБ', en: '7 MB', uz: '7 MB' } },
         { src: 'media/gco-trainer/files/GCO-trener-keys.pdf', name: 'GCO-trener-keys.pdf', label: { ru: 'Кейс (PDF)', en: 'Case study (PDF)', uz: 'Keys (PDF)' } },
-        { src: 'media/gco-trainer/files/GCO-trener-instruktsiya.pdf', name: 'GCO-trener-instruktsiya.pdf', label: { ru: 'Инструкция для сотрудников (PDF)', en: 'Guide for employees (PDF)', uz: 'Xodimlar uchun yo‘riqnoma (PDF)' } },
         { src: 'media/gco-trainer/files/GCO-premium.pdf', name: 'GCO-premium.pdf', label: { ru: 'Премиум в тренажёре (PDF)', en: 'Premium in the trainer (PDF)', uz: 'Trenajyordagi premium (PDF)' } },
-        { src: 'media/gco-trainer/files/Dobro-pozhalovat-v-GCO.pdf', name: 'Dobro-pozhalovat-v-GCO.pdf', label: { ru: 'Добро пожаловать в ГЦО (PDF)', en: 'Welcome to the Digital Service Group (PDF)', uz: 'Raqamli xizmat guruhiga xush kelibsiz (PDF)' } },
-        { src: 'media/gco-trainer/files/Bankda-Nima-Gap-obrashcheniya.pdf', name: 'Bankda-Nima-Gap-obrashcheniya.pdf', label: { ru: 'Обращения «Bankda Nima Gap?» (PDF)', en: '“Bankda Nima Gap?” requests (PDF)', uz: '«Bankda Nima Gap?» murojaatlari (PDF)' } },
-        { src: 'media/gco-trainer/files/Instagram-kak-otvetit-klientu.pdf', name: 'Instagram-kak-otvetit-klientu.pdf', label: { ru: 'Instagram: как ответить клиенту (PDF)', en: 'Instagram: how to answer a client (PDF)', uz: 'Instagram: mijozga qanday javob berish (PDF)' } },
-        { src: 'media/gco-trainer/files/Otzyvy-v-Play-Console.pdf', name: 'Otzyvy-v-Play-Console.pdf', label: { ru: 'Отзывы в Play Console (PDF)', en: 'Play Console reviews (PDF)', uz: 'Play Console’dagi sharhlar (PDF)' } },
         { src: 'media/gco-trainer/linkedin/slide-1.jpg', name: 'GCO-LinkedIn-1.jpg', label: { ru: 'Слайды для LinkedIn · 1/5', en: 'LinkedIn slides · 1/5', uz: 'LinkedIn uchun slaydlar · 1/5' } },
         { src: 'media/gco-trainer/linkedin/slide-2.jpg', name: 'GCO-LinkedIn-2.jpg', label: { ru: 'Слайды для LinkedIn · 2/5', en: 'LinkedIn slides · 2/5', uz: 'LinkedIn uchun slaydlar · 2/5' } },
         { src: 'media/gco-trainer/linkedin/slide-3.jpg', name: 'GCO-LinkedIn-3.jpg', label: { ru: 'Слайды для LinkedIn · 3/5', en: 'LinkedIn slides · 3/5', uz: 'LinkedIn uchun slaydlar · 3/5' } },
