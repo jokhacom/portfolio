@@ -52,10 +52,6 @@ window.SITE = {
         { label: 'mirodil.site', url: 'https://www.mirodil.site', note: { ru: 'Веб-версия', en: 'Web app', uz: 'Veb-versiya' } },
         { label: 'GitHub', url: 'https://github.com/jokhacom/trenaszer-test', note: { ru: 'Исходный код', en: 'Source code', uz: 'Manba kodi' } }
       ],
-      files: [
-        { src: 'files/mirodil/mirodil-media-kit.pdf', name: 'mirodil-media-kit.pdf', label: { ru: 'Медиакит (PDF)', en: 'Media kit (PDF)', uz: 'Media-kit (PDF)' }, note: { ru: 'Иконка, баннеры и 18 скриншотов на RU, EN, UZ', en: 'Icon, banners and 18 screenshots in RU, EN, UZ', uz: 'Ikonka, bannerlar va RU, EN, UZ tillarida 18 ta skrinshot' } },
-        { src: 'img/mirodil/icon-512.png', name: 'mirodil-icon-512.png', label: { ru: 'Иконка 512×512 (PNG)', en: 'Icon 512×512 (PNG)', uz: 'Ikonka 512×512 (PNG)' } }
-      ]
     },
     {
       slug: 'unoom', title: 'UNOOM', tab: 'work', featured: true,
@@ -87,17 +83,6 @@ window.SITE = {
         { label: 'doppi.site', url: 'https://www.doppi.site', note: { ru: 'Сайт Unoom', en: 'Unoom website', uz: 'Unoom sayti' } },
         { label: 'GitHub', url: 'https://github.com/jokhacom/kpi-avo', note: { ru: 'Исходный код', en: 'Source code', uz: 'Manba kodi' } }
       ],
-      files: [
-        { src: 'files/unoom/Unoom_taqdimot.pdf', name: 'Unoom_taqdimot.pdf', label: { ru: 'Презентация (PDF)', en: 'Pitch deck (PDF)', uz: 'Taqdimot (PDF)' }, note: { ru: '6 слайдов на узбекском', en: '6 slides in Uzbek', uz: '6 ta slayd' } },
-        { src: 'media/blob/c9eb05ae147499325a23d4257fb7b769.pptx', name: 'Unoom_taqdimot.pptx', label: { ru: 'Презентация (PowerPoint)', en: 'Pitch deck (PowerPoint)', uz: 'Taqdimot (PowerPoint)' }, note: { ru: 'С заметками для выступающего', en: 'With speaker notes', uz: 'Ma’ruzachi uchun izohlar bilan' } },
-        { src: 'files/unoom/nutq-matni.md', name: 'unoom-nutq-matni.md', label: { ru: 'Текст выступления (MD)', en: 'Pitch speech (MD)', uz: 'Nutq matni (MD)' }, note: { ru: 'На узбекском, около 2 минут', en: 'In Uzbek, about 2 minutes', uz: 'Taxminan 2 daqiqa' } },
-        { src: 'media/unoom/unoom-video-uz.mp4', name: 'unoom-video-uz.mp4', label: { ru: 'Промо-видео на узбекском (MP4)', en: 'Promo video in Uzbek (MP4)', uz: 'O‘zbekcha promo-video (MP4)' } },
-        { src: 'media/blob/be33d9fbfe20893c8ae46fbaa87216b4.xlsx', name: 'kpi-sozlamalari.xlsx', label: { ru: 'Пример настроек KPI (Excel)', en: 'Sample KPI settings (Excel)', uz: 'KPI sozlamalari namunasi (Excel)' }, note: { ru: 'Показатели, минимум, норма и вес', en: 'Metrics, minimum, target and weight', uz: 'Ko‘rsatkichlar, minimum, norma va vazn' } },
-        { src: 'media/blob/707d055995672949bb19635b6e2ba5f7.xlsx', name: 'primer-import-kpi.xlsx', label: { ru: 'Пример импорта фактов (Excel)', en: 'Sample import of actuals (Excel)', uz: 'Fakt import namunasi (Excel)' }, note: { ru: 'Сотрудники и факты по показателям', en: 'Employees and actuals per metric', uz: 'Xodimlar va ko‘rsatkichlar bo‘yicha faktlar' } },
-        { src: 'media/blob/d429dccfbcf5b77920424aed1c3cc554.xlsx', name: 'primer-kpi.xlsx', label: { ru: 'Пример листа для надстройки (Excel)', en: 'Sample sheet for the add-in (Excel)', uz: 'Qo‘shimcha uchun varaq namunasi (Excel)' } },
-        { src: 'media/blob/df8b49d595c1d8e5d82fc94751d635ec.xlsx', name: 'kpi-formulalar.xlsx', label: { ru: 'Расчёт KPI формулами Excel', en: 'KPI calculation in Excel formulas', uz: 'KPI hisobi Excel formulalarida' }, note: { ru: 'Та же логика на обычных формулах', en: 'The same logic in plain formulas', uz: 'Xuddi shu mantiq oddiy formulalarda' } },
-        { src: 'media/blob/d395d6ad07d5fb022b2a1ad135b7f386.zip', name: 'unoom-excel-addin-manifest.zip', label: { ru: 'Манифест надстройки Excel (ZIP)', en: 'Excel add-in manifest (ZIP)', uz: 'Excel qo‘shimchasi manifesti (ZIP)' }, note: { ru: 'manifest.xml для установки надстройки', en: 'manifest.xml to install the add-in', uz: 'Qo‘shimchani o‘rnatish uchun manifest.xml' } }
-      ]
     },
     {
       slug: 'friendship-code', title: { ru: 'Код дружбы', en: 'The Friendship Code', uz: 'Do‘stlik kodi' }, tab: 'study', featured: true,
@@ -140,14 +125,6 @@ window.SITE = {
         { label: { ru: 'Интро-анимация', en: 'Intro animation', uz: 'Intro-animatsiya' }, url: 'files/friendship-code/kod-druzhby-intro.html', note: { ru: 'Открыть в браузере', en: 'Open in the browser', uz: 'Brauzerda ochish' } },
         { label: { ru: 'Анимация «Заявка отправлена»', en: '“Request sent” animation', uz: '«Ariza yuborildi» animatsiyasi' }, url: 'files/friendship-code/booking-success-animation.html', note: { ru: 'Открыть в браузере', en: 'Open in the browser', uz: 'Brauzerda ochish' } }
       ],
-      files: [
-        { src: 'files/friendship-code/Kod-druzhby_variant1.pdf', name: 'Kod-druzhby_variant1.pdf', label: { ru: 'Презентация, вариант 1 (PDF)', en: 'Presentation, version 1 (PDF)', uz: 'Taqdimot, 1-variant (PDF)' }, note: '8,5 MB' },
-        { src: 'media/blob/581c822ad29d925d7718b4ba00fe1b2d.pptx', name: 'Kod-druzhby_variant1.pptx', label: { ru: 'Презентация, вариант 1 (PPTX)', en: 'Presentation, version 1 (PPTX)', uz: 'Taqdimot, 1-variant (PPTX)' }, note: '6,7 MB' },
-        { src: 'files/friendship-code/Kod-druzhby_variant1_iphone.pdf', name: 'Kod-druzhby_variant1_iphone.pdf', label: { ru: 'Вариант 1 для телефона (PDF)', en: 'Version 1 for phones (PDF)', uz: '1-variant telefon uchun (PDF)' }, note: '2,6 MB' },
-        { src: 'files/friendship-code/Kod-druzhby_rolik_v2_telefon.mp4', name: 'Kod-druzhby_rolik_v2.mp4', label: { ru: 'Промо-ролик, 1:41 (MP4)', en: 'Promo film, 1:41 (MP4)', uz: 'Promo-rolik, 1:41 (MP4)' }, note: '14,7 MB' },
-        { src: 'files/friendship-code/kod-druzhby-intro.html', name: 'kod-druzhby-intro.html', label: { ru: 'Интро-анимация (HTML)', en: 'Intro animation (HTML)', uz: 'Intro-animatsiya (HTML)' }, note: '72 KB' },
-        { src: 'files/friendship-code/booking-success-animation.html', name: 'booking-success-animation.html', label: { ru: 'Анимация «Заявка отправлена» (HTML)', en: '“Request sent” animation (HTML)', uz: '«Ariza yuborildi» animatsiyasi (HTML)' }, note: '3 KB' }
-      ]
     },
     {
       slug: "bolam-dema",
@@ -163,7 +140,6 @@ window.SITE = {
       facts: {"ru":["Шоу: 51 минута — стендап, скетч, игры с залом, 9 номеров с таймингом","Игры с залом: «Рубаи и газели Навои и Бабура» и «Кубик Рубика»","Пролог в аэропорту без музыки, около 40 секунд, затем вся песня","Детство, учёба в ТГТУ, отказ, отъезд, возвращение домой","Формат 16:9, диалоги и субтитры на узбекском","Исполнитель в кадре не появляется","Каждый кадр делается с паспортом героя и локации, чтобы лица и места совпадали","Для отца — реальное фото"],"en":["Show: 51 minutes — stand-up, a sketch, audience games, 9 timed acts","Audience games: “Navoi and Babur rubaiyat” and “Rubik’s Cube”","A silent airport prologue, about 40 seconds, then the full song","Childhood, university, rejection, departure, return home","16:9, dialogue and subtitles in Uzbek","The singer does not appear on screen","Every frame is made with character and location sheets so faces and places match","The father is a real photograph"],"uz":["Shou: 51 daqiqa — stand-up, sketch, zal bilan o‘yinlar, vaqti belgilangan 9 chiqish","Zal bilan o‘yinlar: «Navoiy va Bobur ruboiy va g‘azallaridan» hamda «Kubik Rubik»","Musiqasiz aeroport prologi, taxminan 40 soniya, keyin butun qo‘shiq","Bolalik, TDTU, rad javobi, ketish, uyga qaytish","16:9, dialog va subtitrlar o‘zbek tilida","Ijrochi kadrda ko‘rinmaydi","Har bir kadr qahramon va joy pasporti bilan qilinadi, yuzlar va joylar mos bo‘lishi uchun","Ota uchun haqiqiy surat"]},
       gallery: [{"n":"1.1","src":"img/bolam-dema/1.1.jpg","cap":{"ru":"Пролог: очередь на регистрацию, у взрослых чёрные повязки","en":"Prologue: the check-in queue, adults in black blindfolds","uz":"Prolog: ro‘yxatdan o‘tish navbati, kattalar ko‘zida qora bog‘ich"}},{"n":"1.4","src":"img/bolam-dema/1.4.jpg","cap":{"ru":"Ребёнок с флагом — единственный без повязки","en":"The child with the flag is the only one without a blindfold","uz":"Bayroqli bola — bog‘ichsiz yagona odam"}},{"n":"1.5","src":"img/bolam-dema/1.5-end.jpg","cap":{"ru":"Сквозь повязку пробивается свет, начинается песня","en":"Light breaks through the blindfold and the song begins","uz":"Bog‘ich orqali nur o‘tadi va qo‘shiq boshlanadi"}},{"n":"2.2","src":"img/bolam-dema/2.2.jpg","cap":{"ru":"Детство: футбол в андижанском селе","en":"Childhood: football in an Andijan village","uz":"Bolalik: Andijon qishlog‘ida futbol"}},{"n":"2.3","src":"img/bolam-dema/2.3.jpg","cap":{"ru":"Семейный ужин во дворе","en":"Family dinner in the courtyard","uz":"Hovlida oilaviy kechki ovqat"}},{"n":"2.7","src":"img/bolam-dema/2.7.jpg","cap":{"ru":"У ворот Ташкентского государственного транспортного университета","en":"At the gates of Tashkent State Transport University","uz":"Toshkent davlat transport universiteti darvozasi oldida"}},{"n":"2.8","src":"img/bolam-dema/2.8.jpg","cap":{"ru":"Выпускной","en":"Graduation","uz":"Bitiruv"}},{"n":"2.9","src":"img/bolam-dema/2.9.jpg","cap":{"ru":"Собеседование и отказ","en":"The interview and the rejection","uz":"Suhbat va rad javobi"}},{"n":"3.1","src":"img/bolam-dema/3.1.jpg","cap":{"ru":"После отказов он выходит на улицу…","en":"After the rejections he walks out into the street…","uz":"Rad javoblaridan keyin u ko‘chaga chiqadi…"}},{"n":"3.1","src":"img/bolam-dema/3.1-end.jpg","cap":{"ru":"…и на его глазах появляется чёрная повязка","en":"…and a black blindfold appears over his eyes","uz":"…va uning ko‘zida qora bog‘ich paydo bo‘ladi"}},{"n":"3.4","src":"img/bolam-dema/3.4.jpg","cap":{"ru":"Друг уезжает","en":"His friend leaves","uz":"Do‘sti ketadi"}},{"n":"3.5","src":"img/bolam-dema/3.5.jpg","cap":{"ru":"Он говорит родителям, что тоже уезжает","en":"He tells his parents he is leaving too","uz":"U ota-onasiga o‘zi ham ketishini aytadi"}}],
       links: [{"url":"https://claude.ai/artifact/8WfhmNUpqR6W6QhskfBBpA","label":{"ru":"Сценарий клипа","en":"Music video script","uz":"Klip ssenariysi"}},{"url":"https://claude.ai/artifact/PNFx6ySiskP93SUT2obopo","label":{"ru":"Раскадровка финала","en":"Finale storyboard","uz":"Final raskadrovkasi"}},{"url":"https://claude.ai/artifact/Rr4u1C2UyuL6Ve4sZXEFM6","label":{"ru":"Версия для руководства","en":"Version for management","uz":"Rahbariyat uchun versiya"}},{"url":"https://claude.ai/artifact/BDYqdurtd8XGtgTpsfCQVo","label":{"ru":"Кадры: паспорта и промпты","en":"Shot list: reference sheets and prompts","uz":"Kadrlar: pasportlar va promptlar"}}],
-      files: [{"src":"files/bolam-dema/Bolam_dema_Vatanim_meni_scenariy.pdf","name":"Bolam_dema_Vatanim_meni_scenariy.pdf","label":{"ru":"Сценарий (PDF)","en":"Script (PDF)","uz":"Ssenariy (PDF)"},"note":{"ru":"Первая версия, на русском","en":"First version, in Russian","uz":"Birinchi versiya, rus tilida"}}],
       tools: ["Script","Stage","ChatGPT","Kling","syntx.ai"]
     },
     {
@@ -200,12 +176,6 @@ window.SITE = {
         { label: { ru: 'Сценарий пилота', en: 'Pilot script', uz: 'Pilot ssenariysi' }, url: 'https://claude.ai/artifact/PtJAbAhGvmUDivvZznGh6D', note: { ru: 'Документ: таймлайн, раскадровка, звук, субтитры, монтаж', en: 'Doc: timeline, storyboard, sound, subtitles, editing', uz: 'Hujjat: taymlayn, raskadrovka, ovoz, subtitrlar, montaj' } },
         { label: { ru: 'Промпты для кадров', en: 'Frame prompts', uz: 'Kadrlar uchun promptlar' }, url: 'https://claude.ai/artifact/4tjEHZJSKL9u5SqegxdyWy', note: { ru: 'Документ: промпт и движение для каждого кадра', en: 'Doc: an image prompt and motion line for every shot', uz: 'Hujjat: har bir kadr uchun prompt va harakat' } }
       ],
-      files: [
-        { src: 'files/artistbek/artistbek-pilot-script.pdf', name: 'artistbek-pilot-script.pdf', label: { ru: 'Сценарий пилота (PDF)', en: 'Pilot script (PDF)', uz: 'Pilot ssenariysi (PDF)' }, note: { ru: '19 страниц', en: '19 pages', uz: '19 bet' } },
-        { src: 'files/artistbek/artistbek-pilot-prompts.pdf', name: 'artistbek-pilot-prompts.pdf', label: { ru: 'Промпты для кадров (PDF)', en: 'Frame prompts (PDF)', uz: 'Kadrlar uchun promptlar (PDF)' }, note: { ru: '13 страниц', en: '13 pages', uz: '13 bet' } },
-        { src: 'files/artistbek/artistbek-pilot-frames.pdf', name: 'artistbek-pilot-frames.pdf', label: { ru: 'Все кадры пилота (PDF)', en: 'All pilot frames (PDF)', uz: 'Pilotning barcha kadrlari (PDF)' }, note: { ru: '4 паспорта + 38 кадров, 10 МБ', en: '4 character sheets + 38 frames, 10 MB', uz: '4 ta pasport + 38 ta kadr, 10 MB' } },
-        { src: 'video/artistbek/1-1-hailuo-test.mp4', name: 'artistbek-1.1-hailuo-test.mp4', label: { ru: 'Тест видео 1.1 (MP4)', en: 'Video test 1.1 (MP4)', uz: '1.1 video sinovi (MP4)' }, note: { ru: '5 секунд, 2560×1440, 7 МБ', en: '5 seconds, 2560×1440, 7 MB', uz: '5 soniya, 2560×1440, 7 MB' } }
-      ]
     },
     {
       slug: 'halol-kadrlar', title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
@@ -245,13 +215,6 @@ window.SITE = {
         { src: 'media/blob/14bd531cefbe4248eb9d556bdabc326d.webp', cap: { ru: 'Рейтинг считается автоматически', en: 'The ranking is calculated automatically', uz: 'Reyting avtomatik hisoblanadi' } },
         { src: 'media/blob/db904030b0212d1d418ea064d0718018.webp', cap: { ru: 'Ежедневный отпечаток цепочки печатей', en: 'Daily fingerprint of the seal chain', uz: 'Muhrlar zanjirining kunlik izi' } }
       ],
-      files: [
-        { src: 'media/blob/f96d03364382208d6efdd910738bf63a.pdf', name: 'HALOL-KADRLAR-pitch.pdf', label: { ru: 'Защита · 6 слайдов (PDF)', en: 'Defence · 6 slides (PDF)', uz: 'Himoya · 6 slayd (PDF)' }, note: 'PDF · 1.2 MB' },
-        { src: 'media/blob/0ca01d3189be3c6f29004875ae957577.pptx', name: 'HALOL-KADRLAR-pitch.pptx', label: { ru: 'Защита · 6 слайдов (PowerPoint)', en: 'Defence · 6 slides (PowerPoint)', uz: 'Himoya · 6 slayd (PowerPoint)' }, note: 'PPTX · 2.6 MB' },
-        { src: 'files/halol-kadrlar/halol-kadrlar-taqdimot.html', name: 'halol-kadrlar-taqdimot.html', label: { ru: 'Анимированная презентация (работает офлайн)', en: 'Animated presentation (works offline)', uz: 'Animatsion taqdimot (oflayn ishlaydi)' }, note: 'HTML · 0.9 MB' },
-        { src: 'media/blob/7cf78e973d0022f06809311d328050eb.mp4', name: 'halol-kadrlar-biznes-uz.mp4', label: { ru: 'Бизнес-ролик, 80 секунд', en: 'Business pitch film, 80 seconds', uz: 'Biznes-rolik, 80 soniya' }, note: 'MP4 · 13.7 MB' },
-        { src: 'media/blob/0ab93724b3a8be4af74a257f203ad978.md', name: 'verdikt-halol-kadrlar.md', label: { ru: 'Исследование и вердикт по проекту (на русском)', en: 'Project research and verdict (in Russian)', uz: 'Loyiha bo‘yicha tadqiqot va xulosa (rus tilida)' }, note: 'Markdown · 19 KB' }
-      ],
     },
     {
       slug: 'tstu-travel', title: 'TSTU Travel', tab: 'study', featured: true,
@@ -277,9 +240,6 @@ window.SITE = {
       ],
       links: [
         { url: 'https://new-dizayn-ststu-travel.vercel.app/', label: { ru: 'Новый дизайн сайта агентства', en: 'New agency site design', uz: 'Agentlik saytining yangi dizayni' } }
-      ],
-      files: [
-        { src: 'media/blob/d495485fcc58fbebae624d84cdf1b5c5.pdf', name: 'Trifold_tur_paketlari_UZ_A4.pdf', label: { ru: 'Флаер-трифолд для печати (PDF)', en: 'Tri-fold flyer for print (PDF)', uz: 'Chop etish uchun flayer (PDF)' }, note: { ru: 'A4 + 3 мм вылеты', en: 'A4 + 3 mm bleed', uz: 'A4 + 3 mm' } },
       ],
       _prev: {
       status: { ru: 'Бренд, сайт, реклама', en: 'Brand, website, ads', uz: 'Brend, sayt, reklama' },
@@ -311,11 +271,6 @@ window.SITE = {
       links: [
         { url: 'https://t2t.asia/', label: { ru: 'Сайт t2t.asia', en: 't2t.asia website', uz: 't2t.asia sayti' }, note: { ru: '«По следам Тамерлана»: фильм, пакеты, бронирование', en: '“The Legacy of Temur”: film, packages, booking', uz: '«Temur izidan»: film, paketlar, bron' } }
       ],
-      files: [
-        { src: 'media/blob/9d820f311438b5a406fbaa905c41e628.pdf', name: 'Temur_izidan_taqdimot_UZ.pdf', label: { ru: 'Итоговая презентация, UZ (PDF)', en: 'Final presentation, UZ (PDF)', uz: 'Yakuniy taqdimot (PDF)' }, note: { ru: '9 слайдов, 11 МБ', en: '9 slides, 11 MB', uz: '9 slayd, 11 MB' } },
-        { src: 'media/blob/43b3a17b24ef1a94da88ade0d16a656a.pdf', name: 'Pasport_marshruta_Po_sledam_Tamerlana.pdf', label: { ru: 'Паспорт маршрута (PDF)', en: 'Route passport (PDF)', uz: 'Yo‘nalish pasporti (PDF)' }, note: { ru: '15 страниц, на русском', en: '15 pages, in Russian', uz: '15 bet, rus tilida' } },
-        { src: 'media/blob/9182187d30eb2e04bd82100d201a2dd1.pdf', name: 'Billboardlar_UZ_4ta.pdf', label: { ru: '4 билборда (PDF)', en: '4 billboards (PDF)', uz: '4 ta bilbord (PDF)' }, note: { ru: '6×4 и 6×3 м', en: '6×4 and 6×3 m', uz: '6×4 va 6×3 m' } }
-      ],
       tools: ['Web', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
@@ -340,16 +295,6 @@ window.SITE = {
         { label: 'dgs.quest', url: 'https://dgs.quest', note: { ru: 'Сайт тренажёра', en: 'The trainer', uz: 'Trenajyor sayti' } },
         { label: 'GitHub', url: 'https://github.com/jokhacom/final_project', note: { ru: 'Исходный код', en: 'Source code', uz: 'Manba kodi' } }
       ],
-      files: [
-        { src: 'media/gco-trainer/gco-trainer-video.mp4', name: 'GCO-trener-video.mp4', label: { ru: 'Видео о тренажёре (MP4)', en: 'Video about the trainer (MP4)', uz: 'Trenajyor haqida video (MP4)' }, note: { ru: '7 МБ', en: '7 MB', uz: '7 MB' } },
-        { src: 'media/gco-trainer/files/GCO-trener-keys.pdf', name: 'GCO-trener-keys.pdf', label: { ru: 'Кейс (PDF)', en: 'Case study (PDF)', uz: 'Keys (PDF)' } },
-        { src: 'media/gco-trainer/files/GCO-premium.pdf', name: 'GCO-premium.pdf', label: { ru: 'Премиум в тренажёре (PDF)', en: 'Premium in the trainer (PDF)', uz: 'Trenajyordagi premium (PDF)' } },
-        { src: 'media/gco-trainer/linkedin/slide-1.jpg', name: 'GCO-LinkedIn-1.jpg', label: { ru: 'Слайды для LinkedIn · 1/5', en: 'LinkedIn slides · 1/5', uz: 'LinkedIn uchun slaydlar · 1/5' } },
-        { src: 'media/gco-trainer/linkedin/slide-2.jpg', name: 'GCO-LinkedIn-2.jpg', label: { ru: 'Слайды для LinkedIn · 2/5', en: 'LinkedIn slides · 2/5', uz: 'LinkedIn uchun slaydlar · 2/5' } },
-        { src: 'media/gco-trainer/linkedin/slide-3.jpg', name: 'GCO-LinkedIn-3.jpg', label: { ru: 'Слайды для LinkedIn · 3/5', en: 'LinkedIn slides · 3/5', uz: 'LinkedIn uchun slaydlar · 3/5' } },
-        { src: 'media/gco-trainer/linkedin/slide-4.jpg', name: 'GCO-LinkedIn-4.jpg', label: { ru: 'Слайды для LinkedIn · 4/5', en: 'LinkedIn slides · 4/5', uz: 'LinkedIn uchun slaydlar · 4/5' } },
-        { src: 'media/gco-trainer/linkedin/slide-5.jpg', name: 'GCO-LinkedIn-5.jpg', label: { ru: 'Слайды для LinkedIn · 5/5', en: 'LinkedIn slides · 5/5', uz: 'LinkedIn uchun slaydlar · 5/5' } }
-      ]
     },
     {
       slug: 'studturizm-2026', title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
@@ -381,11 +326,6 @@ window.SITE = {
       links: [
         { label: { ru: 'Режиссёрский план', en: 'Director’s plan', uz: 'Rejissyorlik rejasi' }, url: 'https://claude.ai/artifact/YDd7HqVNLRjar6c9ecBgXm', note: { ru: 'Документ', en: 'Document', uz: 'Hujjat' } }
       ],
-      files: [
-        { src: 'video/studturizm-2026/studturizm-2026-film-1080p.mp4', name: 'Studturizm_2026_film_1080p.mp4', label: { ru: 'Фильм, 1080p (MP4)', en: 'Film, 1080p (MP4)', uz: 'Film, 1080p (MP4)' }, note: { ru: '1:55, 31 МБ', en: '1:55, 31 MB', uz: '1:55, 31 MB' } },
-        { src: 'files/studturizm-2026/Studturizm_2026_oblozhka.jpg', name: 'Studturizm_2026_oblozhka.jpg', label: { ru: 'Обложка (JPG)', en: 'Cover (JPG)', uz: 'Muqova (JPG)' }, note: { ru: '1920×1080', en: '1920×1080', uz: '1920×1080' } },
-        { src: 'files/studturizm-2026/TDTU_komanda_Studturizm_2026.jpg', name: 'TDTU_komanda_Studturizm_2026.jpg', label: { ru: 'Фото команды (JPG)', en: 'Team photo (JPG)', uz: 'Jamoa surati (JPG)' }, note: { ru: '6000×4000, с цветокоррекцией фильма', en: '6000×4000, graded like the film', uz: '6000×4000, film rang korreksiyasi bilan' } }
-      ]
     },
   ]
 };

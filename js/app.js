@@ -168,7 +168,7 @@
     const w = document.createElement('span'); w.className = 'ph zw'; w.style.display = 'block';
     img.parentNode.insertBefore(w, img); w.appendChild(img);
     const done = () => w.classList.add('ld');
-    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', () => w.classList.add('bad')); }
+    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', () => { const f = img.closest('.gal-s figure'); if (f) f.remove(); else w.classList.add('bad'); }); }
     return w;
   }
 
@@ -191,12 +191,7 @@
     /* videos: show a clear state when a file is not on the site yet */
     $$('video', box).forEach((v) => {
       const src = v.getAttribute('src'); if (!src) return;
-      const soon = () => {
-        if (!v.isConnected) return;
-        const d = document.createElement('div'); d.className = 'v-soon';
-        d.innerHTML = `${v.getAttribute('poster') ? `<img src="${esc(v.getAttribute('poster'))}" alt="">` : ''}<span>${esc(xt('soonV'))}</span>`;
-        v.replaceWith(d);
-      };
+      const soon = () => { const f = v.closest('figure') || v; if (f.isConnected) f.remove(); };
       v.addEventListener('error', soon);
       probe(src).then((ok) => { if (!ok) soon(); });
     });
