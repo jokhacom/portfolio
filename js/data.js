@@ -3,13 +3,17 @@
 // Texts are { ru, en, uz }. Optional fields are simply left out.
 window.SITE = {
   person: {
-    name: 'Jokha',
-    full: { ru: 'Миркомилов Жавохирмирзо', en: 'Javokhirmirzo Mirkomilov', uz: 'Mirkomilov Javohirmirzo' },
+    name: 'Java',
+    full: { ru: 'Жавохирмирзо Миркомилов', en: 'Javokhirmirzo Mirkomilov', uz: 'Javohirmirzo Mirkomilov' },
     // His own words for the first screen
     statement: { ru: 'Жавохирмирзо. Не дизайнер. Не программист. Не копирайтер. Просто творческий Человек, который совмещает свои работы с ИИ.', en: 'Javokhirmirzo. Not a designer. Not a programmer. Not a copywriter. Just a creative Person who combines his work with AI.', uz: 'Javohirmirzo. Dizayner emas. Dasturchi emas. Kopirayter emas. Shunchaki o‘z ishlarini sun’iy intellekt bilan uyg‘unlashtiradigan ijodkor Inson.' },
     now: { ru: 'Руководитель группы цифрового обслуживания AVO Bank · Студент ТГТУ', en: 'Head of the Digital Service Group at AVO Bank · Student at Tashkent State Transport University', uz: 'AVO Bank raqamli xizmat ko‘rsatish guruhi rahbari · TDTU talabasi' },
     // Fill in real links: { label: 'Telegram', url: 'https://t.me/...' }
-    contacts: []
+    contacts: [
+      { label: 'Telegram', url: 'https://t.me/djavokhirmirzo' },
+      { label: 'Instagram', url: 'https://www.instagram.com/javoxirmirzo_mirkomilov/' },
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/javoxirmirzo-mirkomilov-9b4973324/' }
+    ]
   },
 
   // Three tabs of work. Each project has one tab.

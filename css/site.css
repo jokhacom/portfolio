@@ -180,3 +180,32 @@ h1,h2,h3,.logo,.statement,.big,.menu-main a{font-family:Unbounded,system-ui,sans
 .poster{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,3vw,36px);border-radius:3px;background:linear-gradient(135deg,color-mix(in srgb,var(--w) 32%,#0B0A0F),#0B0A0F 75%)}
 .poster span{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,3.4vw,52px);line-height:1;letter-spacing:-.03em;color:var(--ink)}
 .poster small{color:var(--w);font-weight:700;font-size:14px}
+
+/* v3: tabs in the top bar, manifesto above the name, sticker, home button */
+.top{mix-blend-mode:normal;background:linear-gradient(to bottom,rgba(11,10,15,.85),rgba(11,10,15,0));backdrop-filter:blur(2px)}
+.top-mid{display:flex;align-items:center;gap:14px;min-width:0}
+.top-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.top-tabs::-webkit-scrollbar{display:none}
+.top-tabs button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);background:rgba(11,10,15,.4);color:#fff;border-radius:99px;min-height:40px;padding:0 16px;font-weight:700;font-size:13px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.top-tabs button i{width:8px;height:8px;border-radius:50%;background:var(--w)}
+.top-tabs button small{font-size:11px;opacity:.6;font-weight:500}
+.top-tabs button:hover{border-color:var(--w)}
+.top-tabs button[aria-selected=true]{background:var(--w);border-color:var(--w);color:#0B0A0F}
+.top-tabs button[aria-selected=true] i{background:#0B0A0F}
+@media(max-width:860px){.top{flex-wrap:wrap;row-gap:10px;padding-top:12px;padding-bottom:12px}.top-mid{order:3;width:100%;justify-content:space-between}.top-tabs{flex:1}}
+.hero .manifesto{position:absolute;left:0;right:0;margin:0 auto;bottom:calc(50% + var(--nh,30vh) * .5 + 22px);text-align:center;width:min(900px,92%);font-size:clamp(24px,3.2vw,46px);pointer-events:auto;animation:fade 1s 1.1s both}
+.hero-txt{justify-content:center;text-align:center}
+.who{flex:0 1 auto;max-width:40em;text-align:center}
+.no-gl .hero .manifesto{position:static;margin-bottom:16px}
+.hero-foot{align-items:flex-end}
+.sticker{position:absolute;left:50%;bottom:18px;width:clamp(96px,10vw,132px);margin-left:calc(clamp(96px,10vw,132px) / -2);transform:rotate(-7deg);transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:stk-in .9s 1.8s both}
+.sticker svg{display:block;width:100%;height:auto}
+.sticker:hover{transform:rotate(4deg) scale(1.08)}
+@keyframes stk-in{from{opacity:0;transform:translateY(40px) rotate(-30deg) scale(.6)}to{opacity:1;transform:rotate(-7deg)}}
+.hero-foot>span:first-child{max-width:calc(50% - 90px)}
+@media(max-width:700px){.hero-foot>span:first-child{max-width:40%}.hero-foot>span:last-child{display:none}}
+.about-name{margin:12px 0 28px;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(34px,6vw,84px);letter-spacing:-.03em;line-height:1;color:var(--gold)}
+.home-btn{padding:0 18px;border-radius:99px;background:var(--acc);color:#0B0A0F!important}
+.home-btn:hover{filter:brightness(1.1)}
+
+@media(max-width:860px){#case{padding-top:150px}}

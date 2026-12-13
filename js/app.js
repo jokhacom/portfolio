@@ -64,9 +64,9 @@
     $('#finaleTr').textContent = t.finaleTr; $('#finaleNote').textContent = t.finaleNote;
     $('#cta').textContent = t.cta;
     $('#contacts').innerHTML = S.person.contacts.length
-      ? S.person.contacts.map((c) => `<li><a href="${esc(c.url)}" data-hover>${esc(c.label)}</a></li>`).join('')
+      ? S.person.contacts.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener" data-hover>${esc(c.label)}</a></li>`).join('')
       : `<li>${esc(t.contactsSoon)}</li>`;
-    $('#copy').textContent = `© ${new Date().getFullYear()} ${tx(S.person.full)} · ${t.langs}`;
+    $('#aboutName').textContent = tx(S.person.full);
     const items = S.tabs.map((w) => `<span>${esc(tx(w.name))} ✦</span>`).join('');
     $('#band').innerHTML = items + items + items + items;
     $('#menuWorlds').innerHTML = S.tabs.map((w) => `<li><a href="#work" data-world="${w.id}" style="--w:${w.color}">${esc(tx(w.name))}<span>${esc(tx(w.sub))}</span></a></li>`).join('');
@@ -75,7 +75,7 @@
 
   function renderWork() {
     const t = U[lang];
-    $('#worlds').innerHTML = [{ id: 'all', name: t.all, color: '#F3EEE4' }, ...S.tabs].map((w) => {
+    $('#topTabs').innerHTML = [{ id: 'all', name: t.all, color: '#F3EEE4' }, ...S.tabs].map((w) => {
       const n = (w.id === 'all' ? S.projects : S.projects.filter((p) => p.tab === w.id)).length;
       return `<button type="button" role="tab" aria-selected="${world === w.id}" data-world="${w.id}" style="--w:${w.color}" data-hover><i></i>${esc(tx(w.name))} <small>${n}</small></button>`; }).join('');
     const list = featured.filter((p) => world === 'all' || p.tab === world);
@@ -99,7 +99,7 @@
     const facts = p.facts ? tx(p.facts) : [];
     const rel = p.related && bySlug[p.related];
     $('#case').innerHTML = `<div class="wrap" style="--w:${c}">
-      <div class="c-top"><a href="#work" data-hover>← ${esc(t.back)}</a><span class="chip" style="--w:${c}"><i></i>${esc(tabName(p))}</span>${p.status ? `<span>${esc(tx(p.status))}</span>` : ''}</div>
+      <div class="c-top"><a href="#top" class="home-btn" data-hover>⌂ ${esc(t.home)}</a><a href="#work" data-hover>← ${esc(t.back)}</a><span class="chip" style="--w:${c}"><i></i>${esc(tabName(p))}</span>${p.status ? `<span>${esc(tx(p.status))}</span>` : ''}</div>
       <h1 class="c-title rv">${esc(tx(p.title))}</h1>
       <p class="c-lead rv">${esc(tx(p.short))}</p>
       <p class="who-line rv" style="margin:16px 0 0">${esc(t.roleLine)}</p>
@@ -116,7 +116,7 @@
         ${p.links || p.files ? `<div class="rv">${p.links ? `<h2>${esc(t.links)}</h2><ul class="lnk">${p.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" data-hover><span>${esc(tx(l.label))}${l.note ? `<small>${esc(tx(l.note))}</small>` : ''}</span><span>↗</span></a></li>`).join('')}</ul>` : ''}${p.files ? `<h2>${esc(t.files)}</h2><ul class="lnk">${p.files.map((f) => `<li><a href="${esc(f.src)}" target="_blank" data-file="${esc(f.src)}" data-name="${esc(f.name)}" data-hover><span>${esc(tx(f.label))}${f.note ? `<small>${esc(tx(f.note))}</small>` : ''}</span><span>↓</span></a></li>`).join('')}</ul>` : ''}</div>` : ''}
       </div></div>
       <a class="next" href="#${nx.slug}" style="--w:${color(nx)}" data-hover><small>${esc(t.next)}</small><strong>${esc(tx(nx.title))}</strong></a>`;
-    document.title = `${tx(p.title)} — Jokha`;
+    document.title = `${tx(p.title)} — Java`;
     enhanceCase(p);
     reveal();
   }
@@ -277,7 +277,7 @@
       closeMenu();
       if (p) { renderCase(p); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
       else {
-        document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = 'Jokha — Javokhirmirzo';
+        document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = 'Java — Javokhirmirzo Mirkomilov';
         $('#case').hidden = true; $('#home').hidden = false; Hero.resume();
         const el = id && document.getElementById(id); if (el) el.scrollIntoView({ behavior: first || view !== 'home' ? 'auto' : 'smooth' }); else if (view !== 'home') window.scrollTo(0, 0);
       }
@@ -302,7 +302,7 @@
 
   /* world filter + language */
   document.addEventListener('click', (e) => {
-    const w = e.target.closest('#worlds [data-world]'); if (w) setTab(w.dataset.world);
+    const w = e.target.closest('#topTabs [data-world]'); if (w) { if (view === 'case') { location.hash = '#work'; setTab(w.dataset.world, true); } else { setTab(w.dataset.world); const wk = document.getElementById('work'); if (wk && wk.getBoundingClientRect().top > 200 || wk.getBoundingClientRect().top < -wk.offsetHeight + 200) wk.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); } }
     const gb = e.target.closest('[data-gal]'); if (gb) galGo(+gb.dataset.gal, gb.closest('.gal'));
     const fl = e.target.closest('[data-file]');
     if (fl && dl) {
@@ -352,7 +352,7 @@
   }
 
   /* hero */
-  function heroSize() { const h = $('.hero'); let fs = Math.min(h.clientWidth * (h.clientWidth < 700 ? 0.26 : 0.2), h.clientHeight * 0.42); fs = Math.min(fs, h.clientWidth * 0.92 / 4.3); h.style.setProperty("--nh", fs * 0.92 + "px"); }
+  function heroSize() { const h = $('.hero'); let fs = Math.min(h.clientWidth * (h.clientWidth < 700 ? 0.26 : 0.2), h.clientHeight * 0.42); fs = Math.min(fs, h.clientWidth * 0.92 / 3.4); h.style.setProperty("--nh", fs * 0.92 + "px"); }
   heroSize(); addEventListener('resize', heroSize);
   const startHero = () => { if (!Hero.start($('#kod'))) document.body.classList.add('no-gl'); };
   (document.fonts && document.fonts.load ? document.fonts.load('800 100px Unbounded').catch(() => {}) : Promise.resolve()).then(startHero);

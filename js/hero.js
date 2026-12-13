@@ -17,7 +17,7 @@ void main(){ vec2 p = gl_PointCoord * 2.0 - 1.0; float c = cos(vRot), s = sin(vR
  a *= mix(0.55, 1.0, hole); if (a < 0.01) discard; gl_FragColor = vec4(vCol * a, a * vAlpha); }`;
 
   let gl, canvas, prog, buf, N = 0, data, P = [], W = 0, H = 0, dpr = 1, raf = 0;
-  let mouse = { x: -9999, y: -9999, on: false }, reduced = false, started = 0, word = 'JOKHA';
+  let mouse = { x: -9999, y: -9999, on: false }, reduced = false, started = 0, word = 'JAVA';
 
   function shader(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
 
