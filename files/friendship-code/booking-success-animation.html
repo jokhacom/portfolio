@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анимация «Заявка отправлена»</title>
+<style>
+:root{--gold:#D4A23C}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1d2a4a,#0b1020);font-family:system-ui,sans-serif;color:#fff}
+.card{width:min(560px,92vw);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;backdrop-filter:blur(16px);overflow:hidden;box-shadow:0 30px 80px -30px #000}
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+.ok{text-align:center;padding:26px 22px 24px}
+.thanks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:6px 0 20px}
+.thanks span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:92px;padding:10px 8px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);opacity:0;transform:translateY(12px) scale(.9);animation:pop .5s cubic-bezier(.2,.9,.25,1.3) forwards;animation-delay:calc(var(--i)*.12s)}
+.thanks em{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.thanks b{font:700 14px/1.2 Georgia,serif}.thanks small{font-size:11px;color:#9FAAC2}
+@keyframes pop{to{opacity:1;transform:none}}
+h3{margin:0 0 8px;font:700 24px/1.2 Georgia,serif;opacity:0;animation:pop .6s .7s forwards;transform:translateY(10px)}
+p{color:#C4CCDD;margin:0 0 16px;opacity:0;animation:pop .6s .85s forwards}
+ul{list-style:none;padding:0;margin:16px auto;max-width:420px;display:grid;gap:8px;text-align:left}
+li{display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05);opacity:0;animation:pop .5s forwards;animation-delay:calc(1s + var(--i)*.1s);transform:translateY(8px)}
+li b{color:#9FAAC2;font-weight:500}
+button{border:0;border-radius:999px;padding:13px 26px;font:600 15px system-ui;background:linear-gradient(135deg,#E9C06A,var(--gold));color:#1a1306;cursor:pointer;box-shadow:0 10px 24px -10px rgba(212,162,60,.8)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}
+</style></head><body>
+<div class="card" id="c"></div>
+<script>
+const C=[['#D90012','Շնորհակալություն','Армения'],['#00AFCA','Рахмет','Казахстан'],['#E8112D','Рахмат','Кыргызстан'],['#006600','Ташаккур','Таджикистан'],['#1EB53A','Rahmat','Узбекистан']];
+function show(){c.innerHTML=`<div class="stripe">${C.map(x=>`<i style="background:${x[0]}"></i>`).join('')}</div><div class="ok">
+<div class="thanks">${C.map((x,i)=>`<span style="--c:${x[0]};--i:${i}"><em></em><b>${x[1]}</b><small>${x[2]}</small></span>`).join('')}</div>
+<h3>Спасибо! Заявка отправлена</h3><p>Команда свяжется с вами в ближайшее время, обычно в течение суток.</p>
+<ul>${[['Пакет','Три столицы'],['Дата','15.05.2027'],['Человек','2']].map((r,i)=>`<li style="--i:${i}"><b>${r[0]}</b>${r[1]}</li>`).join('')}</ul>
+<button onclick="show()">Повторить анимацию</button></div>`}
+show();
+</script></body></html>
