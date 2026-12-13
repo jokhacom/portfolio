@@ -45,6 +45,12 @@
     return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${w}" height="${h}" fill="#14121B"/>${g}<polygon points="${star(bx, by, br, 0.2)}" fill="${c}"/><polygon points="${star(bx, by, br * 0.55, 0.6)}" fill="#0B0A0F"/><circle cx="${bx}" cy="${by}" r="${br * 0.14}" fill="${c}"/></svg>`;
   }
 
+  /* one framed cover style for every project: its own picture, or a type poster until a photo is added */
+  function coverHtml(p) {
+    if (p.cover) return `<img src="${esc(tx(p.cover))}" alt="" loading="lazy">`;
+    return `<div class="poster" style="--w:${color(p)}"><span>${esc(tx(p.title))}</span><small>${esc(tabName(p))}</small></div>`;
+  }
+
   /* static text */
   function texts() {
     const t = U[lang]; document.documentElement.lang = lang;
@@ -74,7 +80,7 @@
       return `<button type="button" role="tab" aria-selected="${world === w.id}" data-world="${w.id}" style="--w:${w.color}" data-hover><i></i>${esc(tx(w.name))} <small>${n}</small></button>`; }).join('');
     const list = featured.filter((p) => world === 'all' || p.tab === world);
     $('#cards').innerHTML = list.map((p, i) => `<a class="card rv${i === 0 ? ' wide' : ''}" href="#${p.slug}" style="--w:${color(p)};transition-delay:${Math.min(i, 6) * 70}ms" data-hover>
-      <div class="cov">${cover(p, i === 0 ? 1400 : 1200, i === 0 ? 600 : 900)}</div>
+      <div class="cov">${coverHtml(p)}</div>
       <div class="txt"><div class="meta"><b>${esc(tabName(p))}</b><span>${esc(tx(p.status))}</span></div>
       <h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.short))}</p><span class="who-line">${esc(t.roleLine)}</span></div></a>`).join('');
     const all = S.projects.filter((p) => world === 'all' || p.tab === world);
@@ -97,7 +103,7 @@
       <h1 class="c-title rv">${esc(tx(p.title))}</h1>
       <p class="c-lead rv">${esc(tx(p.short))}</p>
       <p class="who-line rv" style="margin:16px 0 0">${esc(t.roleLine)}</p>
-      <div class="c-cover rv">${p.cover ? `<img src="${esc(p.cover)}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">` : cover(p, 1600, 686)}</div>
+      <div class="c-cover rv">${coverHtml(p)}</div>
       <div class="scenes">${scenes.map((s, k) => `<div class="scene rv"><small>${esc(t.scene)} ${k + 1}</small><h3>${esc(t[s[0]])}</h3><p>${esc(tx(s[1]))}</p></div>`).join('')}</div>
       ${p.gallery ? `<div class="gal rv"><div class="gal-h"><h2>${esc(p.galleryTitle ? tx(p.galleryTitle) : t.frames)}</h2><div class="gal-nav"><button type="button" data-gal="-1" aria-label="${esc(t.prev)}" data-hover>←</button><button type="button" data-gal="1" aria-label="${esc(t.nextImg)}" data-hover>→</button></div></div><div class="gal-s" tabindex="0">${p.gallery.map((g) => `<figure><img src="${esc(tx(g.src))}" alt="${esc(tx(g.cap))}" loading="lazy"><figcaption>${g.n ? `<b>${esc(g.n)}</b>` : ''}${esc(tx(g.cap))}</figcaption></figure>`).join('')}</div></div>` : ''}
       ${p.video && !Array.isArray(p.video) && p.video.src ? `<figure class="c-video rv">${p.video.title ? `<h2>${esc(tx(p.video.title))}</h2>` : ''}<video src="${esc(tx(p.video.src))}"${p.video.poster ? ` poster="${esc(p.video.poster)}"` : ''} controls playsinline preload="metadata"></video>${p.video.cap ? `<figcaption>${esc(tx(p.video.cap))}</figcaption>` : ''}</figure>` : ''}
