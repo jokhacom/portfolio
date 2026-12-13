@@ -426,18 +426,6 @@ window.SITE = {
         { src: 'files/men-turoperatorman/google_forms_skript_uz.gs.txt', name: 'google_forms_skript_uz.gs', label: { ru: 'Скрипт опроса Google Forms, UZ', en: 'Google Forms survey script, UZ', uz: 'Google Forms so‘rovnoma skripti, UZ' }, note: { ru: 'Apps Script', en: 'Apps Script', uz: 'Apps Script' } }
       ]
     },
-    { slug: 'gco-onboarding', title: { ru: 'Добро пожаловать в ГЦО', en: 'Welcome to the team', uz: 'Jamoaga xush kelibsiz' }, tab: 'work', featured: true,
-      status: { ru: 'AVO Bank', en: 'AVO Bank', uz: 'AVO Bank' },
-      result: { ru: 'Презентация, с которой новый сотрудник группы цифрового обслуживания начинает первый день.', en: 'The deck a new member of the Digital Service Group starts their first day with.', uz: 'Raqamli xizmat guruhining yangi xodimi birinchi kunini boshlaydigan taqdimot.' },
-      short: { ru: 'Онбординг-презентация для новых сотрудников AVO Bank.', en: 'An onboarding deck for new AVO Bank employees.', uz: 'AVO Bank yangi xodimlari uchun onbording taqdimoti.' } },
-    { slug: 'reviews', title: { ru: 'Отзывы и обращения', en: 'Reviews and requests', uz: 'Sharhlar va murojaatlar' }, tab: 'work', featured: true,
-      status: { ru: 'AVO Bank', en: 'AVO Bank', uz: 'AVO Bank' },
-      result: { ru: 'Инструкции, по которым группа отвечает клиентам в App Store, Play Console и Instagram, и разбор обращений «Bankda Nima Gap?».', en: 'Guides the team uses to answer customers on the App Store, Play Console and Instagram, plus a review of “Bankda Nima Gap?” requests.', uz: 'Guruh App Store, Play Console va Instagram’da mijozlarga javob beradigan yo‘riqnomalar hamda «Bankda Nima Gap?» murojaatlari tahlili.' },
-      short: { ru: 'Инструкции для ответов в App Store, Play Console и Instagram; разбор «Bankda Nima Gap?».', en: 'Reply guides for App Store, Play Console and Instagram; a “Bankda Nima Gap?” review.', uz: 'App Store, Play Console va Instagram’da javob berish yo‘riqnomalari; «Bankda Nima Gap?» tahlili.' } },
-    { slug: 'chatbot', title: { ru: 'Чат-бот банка', en: 'Bank chatbot', uz: 'Bank chat-boti' }, tab: 'work', featured: true,
-      status: { ru: 'AVO Bank', en: 'AVO Bank', uz: 'AVO Bank' },
-      result: { ru: 'Тексты ответов чат-бота на двух языках.', en: 'The chatbot’s replies, written in two languages.', uz: 'Chat-bot javoblari ikki tilda.' },
-      short: { ru: 'Тексты чат-бота на русском и узбекском.', en: 'Chatbot copy in Russian and Uzbek.', uz: 'Chat-bot matnlari rus va o‘zbek tillarida.' } },
     { slug: 'tstu-identity', title: { ru: 'Айдентика ТГТУ', en: 'University identity', uz: 'TDTU identikasi' }, tab: 'study',
       short: { ru: 'Эмблема университета и двуязычная визитка с QR-кодом.', en: 'A university emblem and a bilingual business card with a QR code.', uz: 'Universitet emblemasi va QR-kodli ikki tilli vizitka.' } },
     { slug: 'anti-corruption', title: { ru: 'Мировой опыт борьбы с коррупцией', en: 'Fighting corruption worldwide', uz: 'Korrupsiyaga qarshi kurash: jahon tajribasi' }, tab: 'study',
