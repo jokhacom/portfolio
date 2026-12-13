@@ -19,6 +19,7 @@
   <a href="#top" class="logo mag" data-hover>Java</a>
   <div class="top-mid">
     <div class="top-tabs" id="topTabs" role="tablist"></div>
+    <a href="#contacts" class="top-contact" data-t="contact" data-hover>Контакт</a>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button>
     </div>
@@ -32,9 +33,12 @@
       <li><a href="#top" data-t="home">Главная</a></li>
       <li><a href="#work" data-t="work">Работы</a></li>
       <li><a href="#about" data-t="about">Обо мне</a></li>
-      <li><a href="#contact" data-t="contact">Контакт</a></li>
+      <li><a href="#contacts" data-t="contact">Контакт</a></li>
     </ul>
-    <ul class="menu-worlds" id="menuWorlds"></ul>
+    <div class="menu-side">
+      <ul class="menu-contacts" id="menuContacts"></ul>
+      <ul class="menu-worlds" id="menuWorlds"></ul>
+    </div>
   </div>
 </nav>
 
@@ -49,23 +53,7 @@
       </div>
     </div>
     <div class="hero-foot">
-      <span id="now"></span>
-      <a href="#about" class="sticker" aria-label="Java" data-hover><svg viewBox="0 0 200 220" aria-hidden="true">
-        <defs><filter id="stk" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter></defs>
-        <g filter="url(#stk)">
-          <path d="M100 8c50 0 86 34 86 84 0 34-16 60-42 74l8 30c2 8-5 14-12 11l-40-17c-52 0-92-36-92-98C8 42 50 8 100 8z" fill="#fff"/>
-          <circle cx="100" cy="92" r="72" fill="#E8B04B"/>
-          <path d="M44 86c0-38 26-60 56-60s56 22 56 60c-8-14-22-22-38-24l-6 10-8-10c-24 2-46 10-60 24z" fill="#14121B"/>
-          <path d="M52 52c10-22 30-32 48-32s38 10 48 32c-14-8-30-12-48-12s-34 4-48 12z" fill="#2EC4B6"/>
-          <path d="M60 46l8-8 8 8-8 8zM92 38l8-8 8 8-8 8zM124 46l8-8 8 8-8 8z" fill="#14121B"/>
-          <ellipse cx="100" cy="108" rx="46" ry="44" fill="#F2C9A0"/>
-          <g fill="none" stroke="#14121B" stroke-width="5"><circle cx="80" cy="102" r="16"/><circle cx="120" cy="102" r="16"/><path d="M96 101q4-4 8 0M64 100l-12-4M136 100l12-4"/></g>
-          <circle cx="80" cy="102" r="16" fill="#3D6BFF" fill-opacity=".18"/><circle cx="120" cy="102" r="16" fill="#3D6BFF" fill-opacity=".18"/>
-          <circle cx="82" cy="104" r="4" fill="#14121B"/><circle cx="122" cy="104" r="4" fill="#14121B"/>
-          <path d="M84 128q16 14 32 0" fill="none" stroke="#14121B" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="66" cy="122" r="6" fill="#F08A7E" fill-opacity=".6"/><circle cx="134" cy="122" r="6" fill="#F08A7E" fill-opacity=".6"/>
-          <g transform="rotate(-8 100 178)"><rect x="52" y="160" width="96" height="38" rx="19" fill="#14121B"/><text x="100" y="187" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="22" fill="#E8B04B">JAVA</text></g>
-        </g></svg></a>
+      <span></span>
       <span>UZ · RU · EN</span>
     </div>
   </section>
@@ -88,8 +76,7 @@
   <footer class="finale" id="contact">
     <p class="big rv">Xammasi yaxshilikka.</p>
     <p class="finale-tr rv" id="finaleTr"></p>
-    <p class="finale-note rv" id="finaleNote"></p>
-    <a href="#about" class="cta mag rv" id="cta" data-hover></a>
+    <a href="#contacts" class="cta mag rv" id="cta" data-hover></a>
     <ul class="contacts" id="contacts"></ul>
   </footer>
 </main>

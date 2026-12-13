@@ -58,16 +58,16 @@
     $$('.langs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('#statement').textContent = tx(S.person.statement);
     $('#manTr').textContent = t.manifestoTr; $('#manHint').textContent = t.hover;
-    $('#now').textContent = tx(S.person.now);
     $('#aboutText').textContent = t.aboutText;
-    $('#finaleTr').textContent = t.finaleTr; $('#finaleNote').textContent = t.finaleNote;
+    $('#finaleTr').textContent = t.finaleTr; 
     $('#cta').textContent = t.cta;
     $('#contacts').innerHTML = S.person.contacts.length
       ? S.person.contacts.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener" data-hover>${esc(c.label)}</a></li>`).join('')
       : `<li>${esc(t.contactsSoon)}</li>`;
     $('#aboutName').textContent = tx(S.person.full);
     const items = S.tabs.map((w) => `<span>${esc(tx(w.name))} ✦</span>`).join('');
-    $('#band').innerHTML = items + items + items + items;
+    $('#band').innerHTML = items.repeat(24);
+    $('#menuContacts').innerHTML = S.person.contacts.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.label)}</b><span>${esc(c.handle || '')} ↗</span></a></li>`).join('');
     $('#menuWorlds').innerHTML = S.tabs.map((w) => `<li><a href="#work" data-world="${w.id}" style="--w:${w.color}">${esc(tx(w.name))}<span>${esc(tx(w.sub))}</span></a></li>`).join('');
     renderWork();
   }
@@ -260,15 +260,31 @@
     else if (e.key === 'ArrowLeft') { lbI = (lbI - 1 + lbList.length) % lbList.length; lbShow(); e.stopImmediatePropagation(); e.preventDefault(); }
   }, true);
 
+  /* contacts page */
+  function renderContact() {
+    const t = U[lang];
+    document.documentElement.style.setProperty('--acc', '#E8B04B');
+    $('#case').innerHTML = `<div class="wrap contact-page">
+      <div class="c-top"><a href="#top" class="home-btn" data-hover>⌂ ${esc(t.home)}</a></div>
+      <h1 class="c-title rv on">${esc(t.contactTitle)}</h1>
+      <p class="c-lead rv on">${esc(t.contactLead)}</p>
+      <ul class="ct-list">${S.person.contacts.map((c, i) => `<li class="rv on" style="transition-delay:${i * 80}ms"><a href="${esc(c.url)}" target="_blank" rel="noopener" data-hover><small>${esc(c.label)}</small><strong>${esc(c.handle || c.label)}</strong><span>↗</span></a></li>`).join('')}</ul>
+      <p class="ct-big">Xammasi yaxshilikka.</p>
+    </div>`;
+    document.title = `${t.contactTitle} — Java`;
+  }
+
   /* routing on plain #name */
   let view = 'home', first = true;
   function route() {
     const id = decodeURIComponent(location.hash.slice(1));
     const p = bySlug[id] && bySlug[id].featured ? bySlug[id] : null;
-    const next = p ? 'case' : 'home';
+    const isC = id === 'contacts';
+    const next = p ? 'case' : isC ? 'contact' : 'home';
     const apply = () => {
       closeMenu();
-      if (p) { renderCase(p); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
+      if (isC) { renderContact(); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
+      else if (p) { renderCase(p); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
       else {
         document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = 'Java — Javokhirmirzo Mirkomilov';
         $('#case').hidden = true; $('#home').hidden = false; Hero.resume();
@@ -295,7 +311,7 @@
 
   /* world filter + language */
   document.addEventListener('click', (e) => {
-    const w = e.target.closest('#topTabs [data-world]'); if (w) { if (view === 'case') { location.hash = '#work'; setTab(w.dataset.world, true); } else { setTab(w.dataset.world); const wk = document.getElementById('work'); if (wk && wk.getBoundingClientRect().top > 200 || wk.getBoundingClientRect().top < -wk.offsetHeight + 200) wk.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); } }
+    const w = e.target.closest('#topTabs [data-world]'); if (w) { if (view !== 'home') { location.hash = '#work'; setTab(w.dataset.world, true); } else { setTab(w.dataset.world); const wk = document.getElementById('work'); if (wk && wk.getBoundingClientRect().top > 200 || wk.getBoundingClientRect().top < -wk.offsetHeight + 200) wk.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); } }
     const gb = e.target.closest('[data-gal]'); if (gb) galGo(+gb.dataset.gal, gb.closest('.gal'));
     const fl = e.target.closest('[data-file]');
     if (fl && dl) {
@@ -303,7 +319,7 @@
       fetch(fl.dataset.file).then((r) => r.blob()).then((b) => dl.save({ filename: fl.dataset.name, data: b })).catch(() => {});
     }
     const l = e.target.closest('[data-lang]');
-    if (l) { lang = l.dataset.lang; try { localStorage.setItem('jokha-lang', lang); } catch (err) {} texts(); if (view === 'case') route(); }
+    if (l) { lang = l.dataset.lang; try { localStorage.setItem('jokha-lang', lang); } catch (err) {} texts(); if (view !== 'home') route(); }
   });
 
   function galGo(d, box) {

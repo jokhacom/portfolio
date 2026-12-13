@@ -6,13 +6,13 @@ window.SITE = {
     name: 'Java',
     full: { ru: 'Жавохирмирзо Миркомилов', en: 'Javokhirmirzo Mirkomilov', uz: 'Javohirmirzo Mirkomilov' },
     // His own words for the first screen
-    statement: { ru: 'Жавохирмирзо. Не дизайнер. Не программист. Не копирайтер. Просто творческий Человек, который совмещает свои работы с ИИ.', en: 'Javokhirmirzo. Not a designer. Not a programmer. Not a copywriter. Just a creative Person who combines his work with AI.', uz: 'Javohirmirzo. Dizayner emas. Dasturchi emas. Kopirayter emas. Shunchaki o‘z ishlarini sun’iy intellekt bilan uyg‘unlashtiradigan ijodkor Inson.' },
+    statement: { ru: 'Жавохирмирзо. Не дизайнер. Не программист. Не копирайтер. Просто творческий Человек, который совмещает свои работы с ИИ 😎', en: 'Javokhirmirzo. Not a designer. Not a programmer. Not a copywriter. Just a creative Person who combines his work with AI 😎', uz: 'Javoxirmirzo - dizayner emas, dasturchi emas, kopirayter ham emas. Shunchaki o‘z ishlarini sun’iy intellekt bilan uyg‘unlashtiradigan ijodkor inson 😎' },
     now: { ru: 'Руководитель группы цифрового обслуживания AVO Bank · Студент ТГТУ', en: 'Head of the Digital Service Group at AVO Bank · Student at Tashkent State Transport University', uz: 'AVO Bank raqamli xizmat ko‘rsatish guruhi rahbari · TDTU talabasi' },
     // Fill in real links: { label: 'Telegram', url: 'https://t.me/...' }
     contacts: [
-      { label: 'Telegram', url: 'https://t.me/djavokhirmirzo' },
-      { label: 'Instagram', url: 'https://www.instagram.com/javoxirmirzo_mirkomilov/' },
-      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/javoxirmirzo-mirkomilov-9b4973324/' }
+      { label: 'Telegram', handle: '@djavokhirmirzo', url: 'https://t.me/djavokhirmirzo' },
+      { label: 'Instagram', handle: '@javoxirmirzo_mirkomilov', url: 'https://www.instagram.com/javoxirmirzo_mirkomilov/' },
+      { label: 'LinkedIn', handle: 'Javoxirmirzo Mirkomilov', url: 'https://www.linkedin.com/in/javoxirmirzo-mirkomilov-9b4973324/' }
     ]
   },
 
@@ -332,8 +332,8 @@ window.SITE = {
 
 window.UI = {
   ru: {
-    menu: 'Меню', close: 'Закрыть', work: 'Работы', about: 'Обо мне', contact: 'Контакт', home: 'Главная',
-    hover: 'наведите', manifestoTr: 'Ты не как все.', finaleTr: 'Всё к лучшему.', finaleNote: 'Фирменная фраза моего канала Artistbek',
+    menu: 'Меню', close: 'Закрыть', work: 'Работы', about: 'Обо мне', contact: 'Контакты', contactTitle: 'Контакты', contactLead: 'Напишите мне — отвечу в Telegram быстрее всего.', home: 'Главная',
+    hover: 'наведите', manifestoTr: 'Ты не как все.', finaleTr: 'Всё к лучшему.',
     scroll: 'Вниз', aboutLabel: 'Кто я',
     aboutText: 'Я руковожу группой цифрового обслуживания в AVO Bank и учусь в Ташкентском государственном транспортном университете на маркетинге (автомобильный транспорт). Моё умение — превращать идею в результат с помощью ИИ.',
     skills: ['Идея — моя', 'Постановка задачи — моя', 'Исполнение — вместе с ИИ', 'Учёба', 'Работа', 'Творчество'],
@@ -344,8 +344,8 @@ window.UI = {
     cta: 'Начать проект вместе', contactsSoon: 'Контакты скоро появятся здесь.', langs: 'Языки: узбекский, русский'
   },
   en: {
-    menu: 'Menu', close: 'Close', work: 'Work', about: 'About', contact: 'Contact', home: 'Home',
-    hover: 'hover', manifestoTr: 'You are not like everyone.', finaleTr: 'Everything is for the better.', finaleNote: 'The signature line of my channel Artistbek',
+    menu: 'Menu', close: 'Close', work: 'Work', about: 'About', contact: 'Contacts', contactTitle: 'Contacts', contactLead: 'Write to me — Telegram is the fastest way to reach me.', home: 'Home',
+    hover: 'hover', manifestoTr: 'You are not like everyone.', finaleTr: 'Everything is for the better.',
     scroll: 'Scroll', aboutLabel: 'Who I am',
     aboutText: 'I lead the Digital Service Group at AVO Bank and study marketing (automobile transport) at Tashkent State Transport University. My skill is turning an idea into a result with AI.',
     skills: ['The idea is mine', 'The brief is mine', 'Made together with AI', 'Study', 'Work', 'Creative'],
@@ -356,8 +356,8 @@ window.UI = {
     cta: 'Start a project together', contactsSoon: 'Contacts are coming soon.', langs: 'Languages: Uzbek, Russian'
   },
   uz: {
-    menu: 'Menyu', close: 'Yopish', work: 'Ishlar', about: 'Men haqimda', contact: 'Aloqa', home: 'Bosh sahifa',
-    hover: 'kursorni olib keling', manifestoTr: 'You are not like everyone.', finaleTr: 'Всё к лучшему · Everything is for the better.', finaleNote: 'Artistbek kanalimning shiori',
+    menu: 'Menyu', close: 'Yopish', work: 'Ishlar', about: 'Men haqimda', contact: 'Aloqa', contactTitle: 'Aloqa', contactLead: 'Menga yozing — Telegram orqali eng tez javob beraman.', home: 'Bosh sahifa',
+    hover: 'kursorni olib keling', manifestoTr: 'You are not like everyone.', finaleTr: 'Всё к лучшему · Everything is for the better.',
     scroll: 'Pastga', aboutLabel: 'Men kimman',
     aboutText: 'Men AVO Bank’da raqamli xizmat ko‘rsatish guruhiga rahbarlik qilaman va Toshkent davlat transport universitetida marketing (avtomobil transporti) yo‘nalishida o‘qiyman. Mening mahoratim — g‘oyani SI yordamida natijaga aylantirish.',
     skills: ['G‘oya — meniki', 'Vazifa qo‘yish — meniki', 'Ijro — SI bilan birga', 'O‘qish', 'Ish', 'Ijod'],

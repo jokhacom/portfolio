@@ -75,7 +75,7 @@ h1,h2,h3,.logo,.statement,.big,.menu-main a{font-family:Unbounded,system-ui,sans
 
 /* band */
 .band{overflow:hidden;background:var(--gold);color:var(--bg);transform:rotate(-2deg) scale(1.05);margin:40px 0}
-.band-in{display:flex;width:max-content;animation:run 30s linear infinite;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,3vw,36px);padding:14px 0;white-space:nowrap}
+.band-in{display:flex;width:max-content;animation:run 160s linear infinite;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(22px,3vw,36px);padding:14px 0;white-space:nowrap}
 .band-in span{padding-right:.8em}
 @keyframes run{to{transform:translateX(-50%)}}
 
@@ -209,3 +209,22 @@ h1,h2,h3,.logo,.statement,.big,.menu-main a{font-family:Unbounded,system-ui,sans
 .home-btn:hover{filter:brightness(1.1)}
 
 @media(max-width:860px){#case{padding-top:150px}}
+/* v4: contacts page, menu contacts, top contact link */
+.top-contact{flex:none;display:flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;background:var(--gold);color:#0B0A0F;font-weight:800;font-size:13px;text-decoration:none}
+.top-contact:hover{filter:brightness(1.1)}
+.menu-side{display:flex;flex-direction:column;gap:40px}
+.menu-contacts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.menu-contacts a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border:1px solid var(--line);border-radius:14px;text-decoration:none;transition:border-color .3s,background .3s}
+.menu-contacts a b{font-family:Unbounded,sans-serif;font-weight:800;font-size:20px}
+.menu-contacts a span{color:var(--mute);font-size:14px}
+.menu-contacts a:hover{border-color:var(--gold);background:rgba(232,176,75,.08)}
+.ct-list{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.ct-list a{position:relative;display:flex;flex-direction:column;gap:10px;min-height:200px;justify-content:flex-end;padding:28px;border-radius:18px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.ct-list a small{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.ct-list a strong{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;word-break:break-word}
+.ct-list a span{position:absolute;top:24px;right:26px;font-size:28px;transition:transform .4s}
+.ct-list a:hover{transform:translateY(-6px);border-color:var(--gold)}
+.ct-list a:hover span{transform:translate(4px,-4px)}
+.ct-big{margin:clamp(80px,12vw,160px) 0 80px;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(36px,8vw,120px);letter-spacing:-.04em;line-height:.95}
+@media(max-width:860px){.top-contact{padding:0 12px}}
+@media(max-width:860px){.menu-in{padding-top:150px}}
