@@ -258,3 +258,25 @@ h1,h2,h3,.logo,.statement,.big,.menu-main a{font-family:Unbounded,system-ui,sans
 /* v7: lightbox + custom cursor fixes */
 #lb[hidden]{display:none!important}
 #cursor{z-index:500}
+
+/* v8: one calm top bar; fill only for the real active state */
+.top-left{display:flex;align-items:center;gap:14px}
+.top-back{display:none;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.28);border-radius:99px;font-weight:700;font-size:13px;text-decoration:none;color:#fff}
+.top-back:hover{border-color:#fff}
+body:not([data-view=home]) .top-back{display:inline-flex}
+.top-tabs button{background:transparent;border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.72)}
+.top-tabs button:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.top-tabs button[aria-selected=true]{background:transparent;color:rgba(255,255,255,.72);border-color:rgba(255,255,255,.18)}
+.top-tabs button[aria-selected=true] i{background:var(--w)}
+body[data-view=home] .top-tabs button[aria-selected=true]{color:#fff;border-color:#fff;background:rgba(255,255,255,.08)}
+body[data-tab=study] .top-tabs [data-world=study],body[data-tab=work] .top-tabs [data-world=work],body[data-tab=creative] .top-tabs [data-world=creative]{color:#fff;border-color:var(--w)}
+.top-contact{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:700}
+.top-contact:hover{border-color:var(--gold);color:var(--gold);filter:none}
+body[data-view=contact] .top-contact{border-color:var(--gold);color:var(--gold)}
+.langs{border-color:rgba(255,255,255,.28)}
+.langs button{color:rgba(255,255,255,.6)}
+.langs button[aria-pressed=true]{background:transparent;color:#fff;box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+.c-meta{gap:10px 20px}
+.c-meta .dot{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700}
+.c-meta .dot i{width:8px;height:8px;border-radius:50%;background:var(--w)}
+@media(max-width:860px){.top-back{padding:0 12px}}

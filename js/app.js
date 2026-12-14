@@ -100,7 +100,7 @@
     const facts = p.facts ? tx(p.facts) : [];
     const rel = p.related && bySlug[p.related];
     $('#case').innerHTML = `<div class="wrap" style="--w:${c}">
-      <div class="c-top"><a href="#top" class="home-btn" data-hover>⌂ ${esc(t.home)}</a><a href="#work" data-hover>← ${esc(t.back)}</a><span class="chip" style="--w:${c}"><i></i>${esc(tabName(p))}</span>${p.status ? `<span>${esc(tx(p.status))}</span>` : ''}</div>
+      <div class="c-top c-meta"><span class="dot" style="--w:${c}"><i></i>${esc(tabName(p))}</span>${p.status ? `<span>${esc(tx(p.status))}</span>` : ''}</div>
       <h1 class="c-title rv">${esc(tx(p.title))}</h1>
       <p class="c-lead rv">${esc(tx(p.short))}</p>
       <div class="c-cover rv">${coverHtml(p)}</div>
@@ -335,7 +335,6 @@
     const t = U[lang];
     document.documentElement.style.setProperty('--acc', '#E8B04B');
     $('#case').innerHTML = `<div class="wrap contact-page">
-      <div class="c-top"><a href="#top" class="home-btn" data-hover>⌂ ${esc(t.home)}</a></div>
       <h1 class="c-title rv on">${esc(t.contactTitle)}</h1>
       <p class="c-lead rv on">${esc(t.contactLead)}</p>
       <ul class="ct-list">${S.person.contacts.map((c, i) => `<li class="rv on" style="transition-delay:${i * 80}ms"><a href="${esc(c.url)}" target="_blank" rel="noopener" data-hover><small>${esc(c.label)}</small><strong>${esc(c.handle || c.label)}</strong><span>↗</span></a></li>`).join('')}</ul>
@@ -360,7 +359,7 @@
         $('#case').hidden = true; $('#home').hidden = false; Hero.resume();
         const el = id && document.getElementById(id); if (el) el.scrollIntoView({ behavior: first || view !== 'home' ? 'auto' : 'smooth' }); else if (view !== 'home') window.scrollTo(0, 0);
       }
-      view = next;
+      view = next; document.body.dataset.view = next; document.body.dataset.tab = p ? p.tab : '';
     };
     if (first || reduced || (view === 'home' && next === 'home')) { apply(); first = false; return; }
     const cur = $('#curtain'); cur.className = 'in';

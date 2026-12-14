@@ -10,13 +10,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Manrope:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body data-view="home">
 <a class="skip" href="#work">Skip to work</a>
 <div id="cursor" aria-hidden="true"><i></i><b></b></div>
 <div id="curtain" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,4 62,22 83,17 78,38 96,50 78,62 83,83 62,78 50,96 38,78 17,83 22,62 4,50 22,38 17,17 38,22"/></svg></div>
 
 <header class="top">
-  <a href="#top" class="logo mag" data-hover>Java</a>
+  <div class="top-left">
+    <a href="#top" class="logo mag" data-hover>Java</a>
+    <a href="#top" class="top-back" data-hover>← <span data-t="home">Главная</span></a>
+  </div>
   <div class="top-mid">
     <div class="top-tabs" id="topTabs" role="tablist"></div>
     <a href="#contacts" class="top-contact" data-t="contact" data-hover>Контакт</a>
