@@ -301,7 +301,7 @@
 
   /* menu */
   const menu = $('#menu'), btn = $('#menuBtn');
-  function openMenu() { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('open')); btn.setAttribute('aria-expanded', 'true'); btn.firstElementChild.textContent = U[lang].close; }
+  function openMenu() { const h = location.hash || '#top'; $$('.menu-main a').forEach((a) => a.classList.toggle('cur', a.getAttribute('href') === h)); menu.hidden = false; requestAnimationFrame(() => menu.classList.add('open')); btn.setAttribute('aria-expanded', 'true'); btn.firstElementChild.textContent = U[lang].close; }
   function closeMenu() { if (menu.hidden) return; menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.firstElementChild.textContent = U[lang].menu; setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true; }, 800); }
   btn.addEventListener('click', () => (menu.hidden ? openMenu() : closeMenu()));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });

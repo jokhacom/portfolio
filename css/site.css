@@ -228,3 +228,16 @@ h1,h2,h3,.logo,.statement,.big,.menu-main a{font-family:Unbounded,system-ui,sans
 .ct-big{margin:clamp(80px,12vw,160px) 0 80px;text-align:center;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(36px,8vw,120px);letter-spacing:-.04em;line-height:.95}
 @media(max-width:860px){.top-contact{padding:0 12px}}
 @media(max-width:860px){.menu-in{padding-top:150px}}
+/* v5: clearer full-screen menu: one line per item, numbers, dividers */
+.menu-main{counter-reset:mi;border-bottom:1px solid var(--line)}
+.menu-main li{counter-increment:mi;border-top:1px solid var(--line)}
+.menu-main a{display:flex;align-items:baseline;gap:18px;width:100%;padding:14px 0;white-space:nowrap;font-size:clamp(28px,4.4vw,64px);line-height:1.05}
+.menu-main a::before{content:"0" counter(mi);font-family:Manrope,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--gold);min-width:24px}
+.menu-main a::after{content:"→";margin-left:auto;font-size:.45em;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .3s}
+.menu-main a:hover::after{opacity:1;transform:none}
+.menu-main a:hover{transform:none;color:var(--gold)}
+.menu-main a.cur{color:var(--gold)}
+@media(max-width:860px){.menu-in{gap:32px}.menu-main a{padding:12px 0;font-size:clamp(26px,8vw,40px)}}
+#menu{align-items:safe center}
+@media(max-width:860px){#menu{align-items:flex-start}}
+@media(max-width:480px){.menu-contacts a{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 18px}.menu-contacts a b{font-size:18px}}
