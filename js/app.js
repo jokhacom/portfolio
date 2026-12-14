@@ -186,6 +186,10 @@
     onPct(c.pct); c.subs.add(onPct);
     return c.done;
   }
+  /* light WebP copies: page size for the page, full size only in the viewer */
+  const MED = window.MEDIA || {};
+  const pageSrc = (u) => (MED[u] && MED[u][0] ? 'opt/' + u + '.t.webp' : u);
+  const fullSrc = (u) => (MED[u] && MED[u][1] ? 'opt/' + u + '.f.webp' : u);
   const pctIO = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { pctIO.unobserve(x.target); x.target._go && x.target._go(); } }), { rootMargin: '300px' });
 
   function photo(img) {
@@ -200,7 +204,7 @@
     if (!src || /^(data|blob):/.test(src)) { img.addEventListener('load', done); img.addEventListener('error', fail); return w; }
     img.dataset.orig = src; img.removeAttribute('src');
     w._go = () => {
-      loadPct(src, (n) => { pc.textContent = n < 0 ? '' : n + '%'; })
+      loadPct(pageSrc(src), (n) => { pc.textContent = n < 0 ? '' : n + '%'; })
         .then((u) => { img.addEventListener('load', done, { once: true }); img.src = u; })
         .catch(() => { img.addEventListener('load', done, { once: true }); img.addEventListener('error', fail, { once: true }); img.src = src; });
     };
@@ -227,6 +231,7 @@
     /* videos: show a clear state when a file is not on the site yet */
     $$('video', box).forEach((v) => {
       const src = v.getAttribute('src'); if (!src) return;
+      const ps = v.getAttribute('poster'); if (ps) v.setAttribute('poster', pageSrc(ps));
       const soon = () => { const f = v.closest('figure') || v; if (f.isConnected) f.remove(); };
       v.addEventListener('error', soon);
       probe(src).then((ok) => { if (!ok) soon(); });
@@ -283,13 +288,17 @@
     big.addEventListener('load', ready); big.addEventListener('error', () => { if (tok === lbTok) holder.classList.add('bad'); });
     const orig = img.dataset.orig || img.getAttribute('src');
     const have = img.getAttribute('src');
-    if (have && img.complete && img.naturalWidth) { pc.textContent = ''; big.src = have; }
+    const full = fullSrc(orig);
+    if (have && img.complete && img.naturalWidth) big.src = have; /* show the page copy at once */
+    if (full === orig && have && img.complete && img.naturalWidth && !MED[orig]) { pc.textContent = ''; }
     else {
       pc.textContent = '0%';
-      loadPct(orig, (n) => { if (tok === lbTok) pc.textContent = n < 0 ? '' : n + '%'; })
-        .then((u) => { if (tok === lbTok) big.src = u; })
-        .catch(() => { if (tok === lbTok) big.src = orig; });
+      loadPct(full, (n) => { if (tok === lbTok) pc.textContent = n < 0 ? '' : n + '%'; })
+        .then((u) => { if (tok === lbTok) { big.src = u; pc.textContent = ''; } })
+        .catch(() => { if (tok === lbTok && !big.getAttribute('src')) big.src = orig; });
     }
+    /* fetch the neighbours in the background so paging feels instant */
+    [lbI + 1, lbI - 1].forEach((k) => { const n = lbList[(k + lbList.length) % lbList.length]; if (n && n !== img) { const o = n.dataset.orig || n.getAttribute('src'); if (o && !/^blob:/.test(o)) loadPct(fullSrc(o), () => {}).catch(() => {}); } });
     lb.querySelector('.lb-p').hidden = lb.querySelector('.lb-n').hidden = lbList.length < 2;
   }
   function lbOpen(img) {
