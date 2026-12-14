@@ -163,12 +163,42 @@
   const exists = {};
   const probe = (u) => (exists[u] = exists[u] || fetch(u, { method: 'HEAD' }).then((r) => r.ok).catch(() => true));
 
+  /* load a file with a progress callback (0..100), cached as an object URL */
+  const blobCache = {};
+  function loadPct(url, onPct) {
+    if (blobCache[url]) { onPct(100); return blobCache[url]; }
+    blobCache[url] = fetch(url).then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      const total = +r.headers.get('content-length') || 0;
+      if (!r.body || !total) { onPct(-1); return r.blob(); }
+      const rd = r.body.getReader(); const parts = []; let got = 0;
+      const pump = () => rd.read().then(({ done, value }) => {
+        if (done) return new Blob(parts, { type: r.headers.get('content-type') || '' });
+        parts.push(value); got += value.length; onPct(Math.min(99, Math.round(got / total * 100))); return pump();
+      });
+      return pump();
+    }).then((b) => { onPct(100); return URL.createObjectURL(b); }).catch((e) => { delete blobCache[url]; throw e; });
+    return blobCache[url];
+  }
+  const pctIO = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { pctIO.unobserve(x.target); x.target._go && x.target._go(); } }), { rootMargin: '300px' });
+
   function photo(img) {
     if (img.closest('.ph')) return;
     const w = document.createElement('span'); w.className = 'ph zw'; w.style.display = 'block';
     img.parentNode.insertBefore(w, img); w.appendChild(img);
+    const pc = document.createElement('b'); pc.className = 'pct'; w.appendChild(pc);
     const done = () => w.classList.add('ld');
-    if (img.complete && img.naturalWidth) done(); else { img.addEventListener('load', done); img.addEventListener('error', () => { const f = img.closest('.gal-s figure'); if (f) f.remove(); else w.classList.add('bad'); }); }
+    const fail = () => { const f = img.closest('.gal-s figure'); if (f) f.remove(); else w.classList.add('bad'); };
+    if (img.complete && img.naturalWidth) { done(); return w; }
+    const src = img.getAttribute('src');
+    if (!src || /^(data|blob):/.test(src)) { img.addEventListener('load', done); img.addEventListener('error', fail); return w; }
+    img.dataset.orig = src; img.removeAttribute('src');
+    w._go = () => {
+      loadPct(src, (n) => { pc.textContent = n < 0 ? '' : n + '%'; })
+        .then((u) => { img.addEventListener('load', done, { once: true }); img.src = u; })
+        .catch(() => { img.addEventListener('load', done, { once: true }); img.addEventListener('error', fail, { once: true }); img.src = src; });
+    };
+    pctIO.observe(w);
     return w;
   }
 
@@ -194,6 +224,18 @@
       const soon = () => { const f = v.closest('figure') || v; if (f.isConnected) f.remove(); };
       v.addEventListener('error', soon);
       probe(src).then((ok) => { if (!ok) soon(); });
+      /* loading percentage while the video buffers */
+      const box2 = document.createElement('div'); box2.className = 'vwrap';
+      v.parentNode.insertBefore(box2, v); box2.appendChild(v);
+      const ov = document.createElement('div'); ov.className = 'vload'; ov.innerHTML = '<i></i><b>0%</b>'; box2.appendChild(ov);
+      const pct = () => { const d = v.duration; if (!d || !isFinite(d)) return 0; let e = 0; for (let k = 0; k < v.buffered.length; k++) if (v.buffered.start(k) <= v.currentTime + 0.5) e = Math.max(e, v.buffered.end(k)); return Math.min(100, Math.round(e / d * 100)); };
+      const upd = () => { ov.querySelector('b').textContent = pct() + '%'; };
+      const show = () => { upd(); box2.classList.add('loading'); };
+      const hide = () => box2.classList.remove('loading');
+      v.addEventListener('play', () => { if (v.readyState < 3) show(); });
+      v.addEventListener('waiting', show);
+      v.addEventListener('progress', upd);
+      v.addEventListener('playing', hide); v.addEventListener('canplaythrough', hide); v.addEventListener('pause', hide);
     });
     /* files that are not uploaded yet */
     $$('.lnk a[data-file]', box).forEach((a) => {
@@ -229,8 +271,10 @@
     lb.querySelector('.lb-c').textContent = cap ? cap.textContent : '';
     const holder = lb.querySelector('.ph'); holder.classList.remove('ld', 'bad');
     const big = holder.querySelector('img'); big.onload = () => holder.classList.add('ld'); big.onerror = () => holder.classList.add('bad');
-    big.src = img.currentSrc || img.src; big.alt = img.alt;
-    if (big.complete && big.naturalWidth) holder.classList.add('ld');
+    let pc = holder.querySelector('.pct'); if (!pc) { pc = document.createElement('b'); pc.className = 'pct'; holder.appendChild(pc); }
+    const orig = img.dataset.orig || img.getAttribute('src'); big.alt = img.alt; big.removeAttribute('src'); pc.textContent = '0%';
+    const want = lbI;
+    loadPct(orig, (n) => { if (want === lbI) pc.textContent = n < 0 ? '' : n + '%'; }).then((u) => { if (want === lbI) big.src = u; }).catch(() => { if (want === lbI) big.src = orig; });
     lb.querySelector('.lb-p').hidden = lb.querySelector('.lb-n').hidden = lbList.length < 2;
   }
   function lbOpen(img) {

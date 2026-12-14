@@ -241,3 +241,17 @@ h1,h2,h3,.logo,.statement,.big,.menu-main a{font-family:Unbounded,system-ui,sans
 #menu{align-items:safe center}
 @media(max-width:860px){#menu{align-items:flex-start}}
 @media(max-width:480px){.menu-contacts a{flex-direction:column;align-items:flex-start;gap:4px;padding:14px 18px}.menu-contacts a b{font-size:18px}}
+
+/* v6: loading percentage for photos and videos */
+.ph .pct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-family:Unbounded,sans-serif;font-weight:800;font-size:13px;color:#fff;pointer-events:none;font-variant-numeric:tabular-nums}
+.ph.ld .pct,.ph.bad .pct{display:none}
+.ph::after{width:54px;height:54px;margin:-27px 0 0 -27px}
+.vwrap{position:relative}
+.vload{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;background:rgba(7,6,10,.45);border-radius:6px}
+.vwrap.loading .vload{display:grid}
+.vload i{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:3px solid rgba(255,255,255,.2);border-top-color:var(--acc,#E8B04B);animation:spin .8s linear infinite}
+.vload b{position:relative;font-family:Unbounded,sans-serif;font-weight:800;font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+#aboutText{white-space:pre-line}
+.ph:not(.ld){min-height:220px}
+.c-cover .ph,.card .cov .ph{height:100%}
+.gal-s .ph:not(.ld){aspect-ratio:var(--ar,16/9);min-height:0}
