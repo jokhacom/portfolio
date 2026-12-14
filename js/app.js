@@ -166,19 +166,25 @@
   /* load a file with a progress callback (0..100), cached as an object URL */
   const blobCache = {};
   function loadPct(url, onPct) {
-    if (blobCache[url]) { onPct(100); return blobCache[url]; }
-    blobCache[url] = fetch(url).then((r) => {
-      if (!r.ok) throw new Error(r.status);
-      const total = +r.headers.get('content-length') || 0;
-      if (!r.body || !total) { onPct(-1); return r.blob(); }
-      const rd = r.body.getReader(); const parts = []; let got = 0;
-      const pump = () => rd.read().then(({ done, value }) => {
-        if (done) return new Blob(parts, { type: r.headers.get('content-type') || '' });
-        parts.push(value); got += value.length; onPct(Math.min(99, Math.round(got / total * 100))); return pump();
-      });
-      return pump();
-    }).then((b) => { onPct(100); return URL.createObjectURL(b); }).catch((e) => { delete blobCache[url]; throw e; });
-    return blobCache[url];
+    let c = blobCache[url];
+    if (!c) {
+      c = blobCache[url] = { pct: 0, subs: new Set(), done: null };
+      const tell = (n) => { c.pct = n; c.subs.forEach((f) => f(n)); };
+      c.done = fetch(url).then((r) => {
+        if (!r.ok) throw new Error(r.status);
+        const total = +r.headers.get('content-length') || 0;
+        if (!r.body || !total) { tell(-1); return r.blob(); }
+        const rd = r.body.getReader(); const parts = []; let got = 0;
+        const pump = () => rd.read().then(({ done, value }) => {
+          if (done) return new Blob(parts, { type: r.headers.get('content-type') || '' });
+          parts.push(value); got += value.length; tell(Math.min(99, Math.round(got / total * 100))); return pump();
+        });
+        return pump();
+      }).then((b) => { tell(100); c.subs.clear(); return URL.createObjectURL(b); })
+        .catch((e) => { c.subs.clear(); delete blobCache[url]; throw e; });
+    }
+    onPct(c.pct); c.subs.add(onPct);
+    return c.done;
   }
   const pctIO = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { pctIO.unobserve(x.target); x.target._go && x.target._go(); } }), { rootMargin: '300px' });
 
@@ -265,16 +271,25 @@
 
   /* lightbox */
   let lbList = [], lbI = 0;
+  let lbTok = 0;
   function lbShow() {
-    const lb = $('#lb'); const img = lbList[lbI];
+    const lb = $('#lb'); const img = lbList[lbI]; const tok = ++lbTok;
     const fig = img.closest('figure'); const cap = fig && fig.querySelector('figcaption');
     lb.querySelector('.lb-c').textContent = cap ? cap.textContent : '';
     const holder = lb.querySelector('.ph'); holder.classList.remove('ld', 'bad');
-    const big = holder.querySelector('img'); big.onload = () => holder.classList.add('ld'); big.onerror = () => holder.classList.add('bad');
     let pc = holder.querySelector('.pct'); if (!pc) { pc = document.createElement('b'); pc.className = 'pct'; holder.appendChild(pc); }
-    const orig = img.dataset.orig || img.getAttribute('src'); big.alt = img.alt; big.removeAttribute('src'); pc.textContent = '0%';
-    const want = lbI;
-    loadPct(orig, (n) => { if (want === lbI) pc.textContent = n < 0 ? '' : n + '%'; }).then((u) => { if (want === lbI) big.src = u; }).catch(() => { if (want === lbI) big.src = orig; });
+    const old = holder.querySelector('img'); const big = document.createElement('img'); big.alt = img.alt; old.replaceWith(big);
+    const ready = () => { if (tok === lbTok) holder.classList.add('ld'); };
+    big.addEventListener('load', ready); big.addEventListener('error', () => { if (tok === lbTok) holder.classList.add('bad'); });
+    const orig = img.dataset.orig || img.getAttribute('src');
+    const have = img.getAttribute('src');
+    if (have && img.complete && img.naturalWidth) { pc.textContent = ''; big.src = have; }
+    else {
+      pc.textContent = '0%';
+      loadPct(orig, (n) => { if (tok === lbTok) pc.textContent = n < 0 ? '' : n + '%'; })
+        .then((u) => { if (tok === lbTok) big.src = u; })
+        .catch(() => { if (tok === lbTok) big.src = orig; });
+    }
     lb.querySelector('.lb-p').hidden = lb.querySelector('.lb-n').hidden = lbList.length < 2;
   }
   function lbOpen(img) {
