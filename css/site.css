@@ -280,3 +280,28 @@ body[data-view=contact] .top-contact{border-color:var(--gold);color:var(--gold)}
 .c-meta .dot{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:700}
 .c-meta .dot i{width:8px;height:8px;border-radius:50%;background:var(--w)}
 @media(max-width:860px){.top-back{padding:0 12px}}
+
+/* v9: top bar = Home · Projects (dropdown) · About · Contacts · languages */
+.top-tabs{display:none}
+.top-nav{display:flex;align-items:center;gap:4px}
+.tn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:99px;background:none;color:rgba(255,255,255,.72);font:inherit;font-weight:700;font-size:13px;text-decoration:none;cursor:pointer;transition:color .25s,background .25s}
+.tn:hover,.dd.open .dd-btn{color:#fff;background:rgba(255,255,255,.07)}
+.dd-btn svg{transition:transform .3s}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+body[data-view=home] .tn-home,body[data-view=case] .dd-btn,body[data-view=contact] .tn-contact{color:#fff;box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+.dd{position:relative}
+.dd-menu{position:absolute;left:50%;top:100%;padding-top:10px;min-width:300px;transform:translate(-50%,8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),visibility .25s;z-index:5}
+.dd.open .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd-in{display:flex;flex-direction:column;padding:8px;border-radius:16px;background:rgba(20,18,27,.96);border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);backdrop-filter:blur(10px)}
+.dd-in button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:0;border-radius:10px;background:none;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.dd-in button:hover{background:rgba(255,255,255,.07)}
+.dd-in button i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--w)}
+.dd-in button span{flex:1;display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:15px}
+.dd-in button em{font-style:normal;font-weight:500;font-size:12px;color:rgba(255,255,255,.5)}
+.dd-in button small{font-size:12px;color:rgba(255,255,255,.5)}
+.dd-in button[aria-selected=true] span{color:var(--w)}
+.dd-in button:first-child{border-bottom:1px solid rgba(255,255,255,.06);border-radius:10px 10px 0 0}
+@media(max-width:860px){.top-mid{flex-wrap:nowrap;overflow:visible}.top-nav{gap:0}.tn{padding:0 10px;font-size:12.5px}.dd-menu{left:0;transform:translate(0,8px);min-width:270px}.dd.open .dd-menu{transform:none}}
+@media(max-width:400px){.tn-about{display:none}}
+.tn{white-space:nowrap}
+@media(max-width:480px){.langs button{min-width:30px;min-height:32px;font-size:11px}.tn{padding:0 8px;font-size:12px}.top-mid{justify-content:space-between}}

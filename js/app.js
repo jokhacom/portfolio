@@ -78,7 +78,7 @@
     const t = U[lang];
     $('#topTabs').innerHTML = [{ id: 'all', name: t.all, color: '#F3EEE4' }, ...S.tabs].map((w) => {
       const n = (w.id === 'all' ? S.projects : S.projects.filter((p) => p.tab === w.id)).length;
-      return `<button type="button" role="tab" aria-selected="${world === w.id}" data-world="${w.id}" style="--w:${w.color}" data-hover><i></i>${esc(tx(w.name))} <small>${n}</small></button>`; }).join('');
+      return `<button type="button" role="menuitem" aria-selected="${world === w.id}" data-world="${w.id}" style="--w:${w.color}" data-hover><i></i><span>${esc(tx(w.name))}${w.sub ? `<em>${esc(tx(w.sub))}</em>` : ''}</span><small>${n}</small></button>`; }).join('');
     const list = featured.filter((p) => world === 'all' || p.tab === world);
     $('#cards').innerHTML = list.map((p, i) => `<a class="card rv${i === 0 ? ' wide' : ''}" href="#${p.slug}" style="--w:${color(p)};transition-delay:${Math.min(i, 6) * 70}ms" data-hover>
       <div class="cov">${coverHtml(p)}</div>
@@ -401,6 +401,18 @@
     if (e.target.closest && e.target.closest('input,textarea')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); galGo(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); galGo(-1); }
   });
+
+  /* «Projects» dropdown in the top bar */
+  const dd = $('#dd'), ddBtn = $('#dd .dd-btn');
+  let ddT = 0;
+  const ddSet = (on) => { clearTimeout(ddT); dd.classList.toggle('open', on); ddBtn.setAttribute('aria-expanded', on); };
+  if (matchMedia('(hover: hover)').matches) {
+    dd.addEventListener('pointerenter', () => ddSet(true));
+    dd.addEventListener('pointerleave', () => { ddT = setTimeout(() => ddSet(false), 220); });
+  }
+  ddBtn.addEventListener('click', (e) => { e.stopPropagation(); ddSet(!dd.classList.contains('open')); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#dd') || e.target.closest('[data-world]')) ddSet(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ddSet(false); });
 
   /* animated tab switch */
   function setTab(id, now) {

@@ -16,13 +16,17 @@
 <div id="curtain" aria-hidden="true"><svg viewBox="0 0 100 100"><polygon points="50,4 62,22 83,17 78,38 96,50 78,62 83,83 62,78 50,96 38,78 17,83 22,62 4,50 22,38 17,17 38,22"/></svg></div>
 
 <header class="top">
-  <div class="top-left">
-    <a href="#top" class="logo mag" data-hover>Java</a>
-    <a href="#top" class="top-back" data-hover>← <span data-t="home">Главная</span></a>
-  </div>
+  <a href="#top" class="logo mag" data-hover>Java</a>
   <div class="top-mid">
-    <div class="top-tabs" id="topTabs" role="tablist"></div>
-    <a href="#contacts" class="top-contact" data-t="contact" data-hover>Контакт</a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#top" class="tn tn-home" data-t="home" data-hover>Главная</a>
+      <div class="dd" id="dd">
+        <button type="button" class="tn dd-btn" aria-expanded="false" aria-haspopup="true" data-hover><span data-t="projects">Проекты</span><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+        <div class="dd-menu"><div class="dd-in" id="topTabs" role="menu"></div></div>
+      </div>
+      <a href="#about" class="tn tn-about" data-t="about" data-hover>Обо мне</a>
+      <a href="#contacts" class="tn tn-contact" data-t="contact" data-hover>Контакты</a>
+    </nav>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="uz">UZ</button>
     </div>

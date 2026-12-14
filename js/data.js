@@ -332,7 +332,7 @@ window.SITE = {
 
 window.UI = {
   ru: {
-    menu: 'Меню', close: 'Закрыть', work: 'Работы', about: 'Обо мне', contact: 'Контакты', contactTitle: 'Контакты', contactLead: 'Напишите мне — отвечу в Telegram быстрее всего.', home: 'Главная',
+    menu: 'Меню', close: 'Закрыть', work: 'Работы', projects: 'Проекты', about: 'Обо мне', contact: 'Контакты', contactTitle: 'Контакты', contactLead: 'Напишите мне — отвечу в Telegram быстрее всего.', home: 'Главная',
     hover: 'наведите', manifestoTr: 'Ты не как все.', finaleTr: 'Всё к лучшему.',
     scroll: 'Вниз', aboutLabel: 'Кто я',
     aboutText: 'Учусь на последнем курсе по направлению «Маркетинг» в Ташкентском государственном транспортном университете (автомобильный транспорт).\n\nТакже руковожу группой цифрового обслуживания в AVO Bank, а в свободное время заставляю ИИ воплощать мои идеи в жизнь. Иногда даже получается 😄',
@@ -344,7 +344,7 @@ window.UI = {
     cta: 'Начать проект вместе', contactsSoon: 'Контакты скоро появятся здесь.', langs: 'Языки: узбекский, русский'
   },
   en: {
-    menu: 'Menu', close: 'Close', work: 'Work', about: 'About', contact: 'Contacts', contactTitle: 'Contacts', contactLead: 'Write to me — Telegram is the fastest way to reach me.', home: 'Home',
+    menu: 'Menu', close: 'Close', work: 'Work', projects: 'Projects', about: 'About', contact: 'Contacts', contactTitle: 'Contacts', contactLead: 'Write to me — Telegram is the fastest way to reach me.', home: 'Home',
     hover: 'hover', manifestoTr: 'You are not like everyone.', finaleTr: 'Everything is for the better.',
     scroll: 'Scroll', aboutLabel: 'Who I am',
     aboutText: 'I am in my final year studying Marketing at Tashkent State Transport University (automobile transport).\n\nI also lead the Digital Service Group at AVO Bank, and in my free time I make AI bring my ideas to life. Sometimes it even works 😄',
@@ -356,7 +356,7 @@ window.UI = {
     cta: 'Start a project together', contactsSoon: 'Contacts are coming soon.', langs: 'Languages: Uzbek, Russian'
   },
   uz: {
-    menu: 'Menyu', close: 'Yopish', work: 'Ishlar', about: 'Men haqimda', contact: 'Aloqa', contactTitle: 'Aloqa', contactLead: 'Menga yozing — Telegram orqali eng tez javob beraman.', home: 'Bosh sahifa',
+    menu: 'Menyu', close: 'Yopish', work: 'Ishlar', projects: 'Loyihalar', about: 'Men haqimda', contact: 'Aloqa', contactTitle: 'Aloqa', contactLead: 'Menga yozing — Telegram orqali eng tez javob beraman.', home: 'Bosh sahifa',
     hover: 'kursorni olib keling', manifestoTr: 'You are not like everyone.', finaleTr: 'Всё к лучшему · Everything is for the better.',
     scroll: 'Pastga', aboutLabel: 'Men kimman',
     aboutText: 'Toshkent davlat transport universitetida (avtomobil transporti) Marketing yo‘nalishi bo‘yicha so‘nggi kursda tahsil olaman.\n\nBundan tashqari, AVO Bank’da raqamli xizmat ko‘rsatish guruhiga rahbarlik qilaman. Bo‘sh vaqtimda esa AI yordamida g‘oyalarimni amalga oshiraman. Ba’zan hatto uddasidan ham chiqaman 😄',
