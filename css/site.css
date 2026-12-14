@@ -305,3 +305,8 @@ body[data-view=home] .tn-home,body[data-view=case] .dd-btn,body[data-view=contac
 @media(max-width:400px){.tn-about{display:none}}
 .tn{white-space:nowrap}
 @media(max-width:480px){.langs button{min-width:30px;min-height:32px;font-size:11px}.tn{padding:0 8px;font-size:12px}.top-mid{justify-content:space-between}}
+
+/* v10: solid bar on scroll */
+.top{transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+body.scrolled .top{background:rgba(11,10,15,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.06)}
+@media(max-width:860px){html{scroll-padding-top:130px}}

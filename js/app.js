@@ -85,10 +85,6 @@
       <div class="txt"><div class="meta"><b>${esc(tabName(p))}</b><span>${esc(tx(p.status))}</span></div>
       <h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.short))}</p></div></a>`).join('');
     const all = S.projects.filter((p) => world === 'all' || p.tab === world);
-    $('#index').innerHTML = all.map((p) => {
-      const inner = `<strong>${esc(tx(p.title))}</strong><em>${esc(tabName(p))}</em><span>${esc(tx(p.short))}</span>`;
-      return `<li style="--w:${color(p)}">${p.featured ? `<a href="#${p.slug}" data-hover>${inner}</a>` : `<div>${inner}</div>`}</li>`;
-    }).join('');
     reveal(); enhanceCards();
   }
 
@@ -401,6 +397,10 @@
     if (e.target.closest && e.target.closest('input,textarea')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); galGo(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); galGo(-1); }
   });
+
+  /* solid top bar once the page is scrolled, so it never sits on top of headings */
+  const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* «Projects» dropdown in the top bar */
   const dd = $('#dd'), ddBtn = $('#dd .dd-btn');
