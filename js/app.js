@@ -295,7 +295,7 @@
     lb.hidden = false; lbShow(); requestAnimationFrame(() => lb.classList.add('on'));
     document.documentElement.style.overflow = 'hidden';
   }
-  function lbClose() { const lb = $('#lb'); if (!lb) return; lb.classList.remove('on'); document.documentElement.style.overflow = ''; setTimeout(() => { lb.hidden = true; }, 300); }
+  function lbClose() { const lb = $('#lb'); if (!lb) return; lb.classList.remove('on'); const cu = $('#cursor'); if (cu) cu.classList.remove('big'); document.documentElement.style.overflow = ''; setTimeout(() => { lb.hidden = true; }, 300); }
   document.addEventListener('click', (e) => {
     const img = e.target.closest('#case .gal-s img, #case .c-cover img'); if (img) { e.preventDefault(); lbOpen(img); }
   });

@@ -255,3 +255,6 @@ h1,h2,h3,.logo,.statement,.big,.menu-main a{font-family:Unbounded,system-ui,sans
 .ph:not(.ld){min-height:220px}
 .c-cover .ph,.card .cov .ph{height:100%}
 .gal-s .ph:not(.ld){aspect-ratio:var(--ar,16/9);min-height:0}
+/* v7: lightbox + custom cursor fixes */
+#lb[hidden]{display:none!important}
+#cursor{z-index:500}
