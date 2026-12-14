@@ -230,7 +230,7 @@ window.SITE = {
       },
       cover: 'img/tstu-travel/nd/1.jpg',
       videos: [
-        { src: 'media/blob/552628112b6868091d43ac1775e9f989.mp4', poster: 'img/tstu-travel/v/promo-62s.jpg', title: { ru: 'Промо сайта, 62 с', en: 'Site promo, 62 s', uz: 'Sayt promosi, 62 soniya' }, cap: { ru: 'Моушн-дизайн «модерн + история»: города, страницы сайта, курсы валют и финальная кнопка «Turni bron qilish». На узбекском.', en: 'Motion design, “modern meets history”: cities, site pages, currency rates and a final “Book a tour” button. In Uzbek.', uz: '«Zamonaviylik + tarix» moushn-dizayni: shaharlar, sayt sahifalari, valyuta kurslari va «Turni bron qilish» tugmasi.' } },
+        { src: 'video/tstu-travel/promo-62s-v2.mp4', poster: 'img/tstu-travel/v/promo-62s-v2.jpg', title: { ru: 'Промо сайта, 62 с', en: 'Site promo, 62 s', uz: 'Sayt promosi, 62 soniya' }, cap: { ru: 'Моушн-дизайн «модерн + история»: города, страницы сайта, курсы валют и финальная кнопка «Turni bron qilish». На узбекском.', en: 'Motion design, “modern meets history”: cities, site pages, currency rates and a final “Book a tour” button. In Uzbek.', uz: '«Zamonaviylik + tarix» moushn-dizayni: shaharlar, sayt sahifalari, valyuta kurslari va «Turni bron qilish» tugmasi.' } },
       ],
       decks: [
         { title: { ru: 'Флаер-трифолд с турами (UZ)', en: 'Tri-fold tour flyer (UZ)', uz: 'Turlar haqida uch buklamali flayer' }, ar: '303/216', slides: [
