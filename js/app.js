@@ -7,6 +7,7 @@
   try { lang = localStorage.getItem('jokha-lang') || (navigator.language || '').slice(0, 2); } catch (e) {}
   if (!U[lang]) lang = 'ru';
 
+  const nm = () => (lang === 'uz' ? 'Javoxir' : 'Java');
   const tx = (v) => (v == null ? '' : typeof v === 'string' ? v : v[lang] || v.en || v.ru);
   const T = Object.fromEntries(S.tabs.map((w) => [w.id, w]));
   const bySlug = Object.fromEntries(S.projects.map((p) => [p.slug, p]));
@@ -54,6 +55,7 @@
   /* static text */
   function texts() {
     const t = U[lang]; document.documentElement.lang = lang;
+    $('.logo').textContent = nm(); $('#name').textContent = nm().toUpperCase(); if (typeof Hero !== 'undefined') { Hero.setWord(nm().toUpperCase()); if (typeof heroSize === 'function' && $('.hero')) heroSize(); }
     $$('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
     $$('.langs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('#statement').textContent = tx(S.person.statement);
@@ -114,7 +116,7 @@
         ${p.links || p.files ? `<div class="rv">${p.links ? `<h2>${esc(t.links)}</h2><ul class="lnk">${p.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" data-hover><span>${esc(tx(l.label))}${l.note ? `<small>${esc(tx(l.note))}</small>` : ''}</span><span>↗</span></a></li>`).join('')}</ul>` : ''}${p.files ? `<h2>${esc(t.files)}</h2><ul class="lnk">${p.files.map((f) => `<li><a href="${esc(f.src)}" target="_blank" data-file="${esc(f.src)}" data-name="${esc(f.name)}" data-hover><span>${esc(tx(f.label))}${f.note ? `<small>${esc(tx(f.note))}</small>` : ''}</span><span>↓</span></a></li>`).join('')}</ul>` : ''}</div>` : ''}
       </div></div>
       <a class="next" href="#${nx.slug}" style="--w:${color(nx)}" data-hover><small>${esc(t.next)}</small><strong>${esc(tx(nx.title))}</strong></a>`;
-    document.title = `${tx(p.title)} — Java`;
+    document.title = `${tx(p.title)} — ${nm()}`;
     enhanceCase(p);
     reveal();
   }
@@ -271,7 +273,7 @@
       <ul class="ct-list">${S.person.contacts.map((c, i) => `<li class="rv on" style="transition-delay:${i * 80}ms"><a href="${esc(c.url)}" target="_blank" rel="noopener" data-hover><small>${esc(c.label)}</small><strong>${esc(c.handle || c.label)}</strong><span>↗</span></a></li>`).join('')}</ul>
       <p class="ct-big">Xammasi yaxshilikka.</p>
     </div>`;
-    document.title = `${t.contactTitle} — Java`;
+    document.title = `${t.contactTitle} — ${nm()}`;
   }
 
   /* routing on plain #name */
@@ -286,7 +288,7 @@
       if (isC) { renderContact(); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
       else if (p) { renderCase(p); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
       else {
-        document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = 'Java — Javokhirmirzo Mirkomilov';
+        document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = `${nm()} — ${tx(S.person.full)}`;
         $('#case').hidden = true; $('#home').hidden = false; Hero.resume();
         const el = id && document.getElementById(id); if (el) el.scrollIntoView({ behavior: first || view !== 'home' ? 'auto' : 'smooth' }); else if (view !== 'home') window.scrollTo(0, 0);
       }
@@ -361,7 +363,7 @@
   }
 
   /* hero */
-  function heroSize() { const h = $('.hero'); let fs = Math.min(h.clientWidth * (h.clientWidth < 700 ? 0.26 : 0.2), h.clientHeight * 0.42); fs = Math.min(fs, h.clientWidth * 0.92 / 3.4); h.style.setProperty("--nh", fs * 0.92 + "px"); }
+  function heroSize() { const h = $('.hero'); let fs = Math.min(h.clientWidth * (h.clientWidth < 700 ? 0.26 : 0.2), h.clientHeight * 0.42); fs = Math.min(fs, h.clientWidth * 0.92 / (nm().length * 0.85)); h.style.setProperty("--nh", fs * 0.92 + "px"); }
   heroSize(); addEventListener('resize', heroSize);
   const startHero = () => { if (!Hero.start($('#kod'))) document.body.classList.add('no-gl'); };
   (document.fonts && document.fonts.load ? document.fonts.load('800 100px Unbounded').catch(() => {}) : Promise.resolve()).then(startHero);

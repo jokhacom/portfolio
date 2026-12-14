@@ -115,5 +115,6 @@ void main(){ vec2 p = gl_PointCoord * 2.0 - 1.0; float c = cos(vRot), s = sin(vR
     return true;
   }
 
-  return { start, pause() { cancelAnimationFrame(raf); }, resume() { if (!reduced && gl) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } } };
+  function setWord(w) { if (w === word) return; word = w; if (gl && W > 1) { started = performance.now(); build(); } }
+  return { start, setWord, word: () => word, pause() { cancelAnimationFrame(raf); }, resume() { if (!reduced && gl) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); } } };
 })();
