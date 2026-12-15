@@ -61,6 +61,7 @@
     $('#statement').textContent = tx(S.person.statement);
     $('#manTr').textContent = t.manifestoTr; $('#manHint').textContent = t.hover;
     $('#aboutText').textContent = t.aboutText;
+    { const b = $('#cvBtn'); if (b) { b.href = cvUrl(); b.textContent = t.cv + ' · PDF ↓'; } }
     $('#finaleTr').textContent = t.finaleTr; 
     $('#cta').textContent = t.cta;
     $('#contacts').innerHTML = S.person.contacts.length
@@ -328,6 +329,7 @@
   }, true);
 
   /* contacts page */
+  function cvUrl() { return 'files/resume/Mirkomilov-resume-' + (lang === 'en' ? 'EN' : 'RU') + '.pdf'; }
   function renderContact() {
     const t = U[lang];
     document.documentElement.style.setProperty('--acc', '#E8B04B');
@@ -335,6 +337,7 @@
       <h1 class="c-title rv on">${esc(t.contactTitle)}</h1>
       <p class="c-lead rv on">${esc(t.contactLead)}</p>
       <ul class="ct-list">${S.person.contacts.map((c, i) => `<li class="rv on" style="transition-delay:${i * 80}ms"><a href="${esc(c.url)}" target="_blank" rel="noopener" data-hover><small>${esc(c.label)}</small><strong>${esc(c.handle || c.label)}</strong><span>↗</span></a></li>`).join('')}</ul>
+      <p class="rv on"><a class="cv-btn" href="${cvUrl()}" target="_blank" rel="noopener" data-hover>${esc(t.cv)} · PDF ↓</a></p>
       <p class="ct-big">Xammasi yaxshilikka.</p>
     </div>`;
     document.title = `${t.contactTitle} — ${nm()}`;
