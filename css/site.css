@@ -310,3 +310,11 @@ body[data-view=home] .tn-home,body[data-view=case] .dd-btn,body[data-view=contac
 .top{transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 body.scrolled .top{background:rgba(11,10,15,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.06)}
 @media(max-width:860px){html{scroll-padding-top:130px}}
+
+/* v11: photo next to the full name */
+.about-id{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin:12px 0 28px}
+.about-id .about-name{margin:0}
+.about-photo{flex:none;margin:0;width:clamp(96px,13vw,190px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 8px rgba(255,255,255,.03),0 20px 60px rgba(0,0,0,.45);transform:rotate(-4deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:saturate(.95)}
+.about-id:hover .about-photo{transform:rotate(0) scale(1.04)}
+@media(max-width:600px){.about-id{flex-direction:column;align-items:flex-start;gap:18px}.about-photo{width:120px}}

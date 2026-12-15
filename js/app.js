@@ -67,6 +67,7 @@
       ? S.person.contacts.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener" data-hover>${esc(c.label)}</a></li>`).join('')
       : `<li>${esc(t.contactsSoon)}</li>`;
     $('#aboutName').textContent = tx(S.person.full);
+    { const ap = $('.about-photo img'); if (ap) { ap.alt = tx(S.person.full); const M = window.MEDIA || {}; if (M['img/about/javoxir-face.jpg']) ap.src = 'opt/img/about/javoxir-face.jpg.t.webp'; } }
     const items = S.tabs.map((w) => `<span>${esc(tx(w.name))} ✦</span>`).join('');
     $('#band').innerHTML = items.repeat(24);
     $('#menuContacts').innerHTML = S.person.contacts.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.label)}</b><span>${esc(c.handle || '')} ↗</span></a></li>`).join('');
