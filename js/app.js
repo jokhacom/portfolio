@@ -3,9 +3,9 @@
   const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let lang = 'ru', world = 'all';
-  try { lang = localStorage.getItem('jokha-lang') || (navigator.language || '').slice(0, 2); } catch (e) {}
-  if (!U[lang]) lang = 'ru';
+  let lang = 'uz', world = 'all';
+  try { lang = localStorage.getItem('jokha-lang') || 'uz'; } catch (e) {}
+  if (!U[lang]) lang = 'uz';
 
   const nm = () => (lang === 'uz' ? 'Javoxir' : 'Java');
   const tx = (v) => (v == null ? '' : typeof v === 'string' ? v : v[lang] || v.en || v.ru);
