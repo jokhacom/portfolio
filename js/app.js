@@ -59,7 +59,7 @@
     $$('[data-t]').forEach((el) => { el.textContent = t[el.dataset.t]; });
     $$('.langs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('#statement').textContent = tx(S.person.statement);
-    $('#manTr').textContent = t.manifestoTr; $('#manHint').textContent = t.hover;
+    $('#manTr').textContent = t.manifestoTr; $('#manHint').textContent = matchMedia('(hover: none)').matches ? (t.touch || t.hover) : t.hover;
     $('#aboutText').textContent = t.aboutText;
     { const b = $('#cvBtn'); if (b) { b.href = cvUrl(); b.textContent = t.cv + ' · PDF ↓'; } }
     $('#finaleTr').textContent = t.finaleTr; 
@@ -351,7 +351,7 @@
     const isC = id === 'contacts';
     const next = p ? 'case' : isC ? 'contact' : 'home';
     const apply = () => {
-      closeMenu();
+      closeMenu(); if (typeof ddSet === 'function') ddSet(false);
       if (isC) { renderContact(); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
       else if (p) { renderCase(p); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
       else {
