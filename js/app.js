@@ -7,7 +7,7 @@
   try { lang = localStorage.getItem('jokha-lang') || 'uz'; } catch (e) {}
   if (!U[lang]) lang = 'uz';
 
-  const nm = () => (lang === 'uz' ? 'Javoxir' : 'Java');
+  const nm = () => (lang === 'uz' ? 'Javoxir' : 'Javokhir');
   const tx = (v) => (v == null ? '' : typeof v === 'string' ? v : v[lang] || v.en || v.ru);
   const T = Object.fromEntries(S.tabs.map((w) => [w.id, w]));
   const bySlug = Object.fromEntries(S.projects.map((p) => [p.slug, p]));

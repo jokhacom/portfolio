@@ -3,7 +3,7 @@
 // Texts are { ru, en, uz }. Optional fields are simply left out.
 window.SITE = {
   person: {
-    name: 'Java',
+    name: 'Javokhir',
     full: { ru: 'Жавохирмирзо Миркомилов', en: 'Javokhirmirzo Mirkomilov', uz: 'Javoxirmirzo Mirkomilov' },
     // His own words for the first screen
     statement: { ru: 'Жавохирмирзо. Не дизайнер. Не программист. Не копирайтер. Просто творческий Человек, который совмещает свои работы с ИИ 😎', en: 'Javokhirmirzo. Not a designer. Not a programmer. Not a copywriter. Just a creative Person who combines his work with AI 😎', uz: 'Javoxirmirzo - dizayner emas, dasturchi emas, kopirayter ham emas. Shunchaki o‘z ishlarini sun’iy intellekt bilan uyg‘unlashtiradigan ijodkor inson 😎' },
