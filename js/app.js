@@ -594,10 +594,15 @@
     if (r.top > innerHeight) { door.armed = true; }
     const near = clamp1((innerHeight - r.top) / innerHeight), t = clamp1(-r.top / (r.height - vh)); door.open = t;
     const k = t * t * (3 - 2 * t), w1 = Math.max(vw * 1.9, vh * 1.1), w0 = Math.min(vw * 0.5, vh * 0.34);
-    const a = { cx: vw / 2, w: mixN(w0 * (0.25 + 0.75 * near), w1, k), top: mixN(vh * 0.16, -w1 * 0.58, k), bot: mixN(vh * 0.74, vh + 60, clamp1(k * 2.2)) };
+    const a = { cx: vw / 2, w: mixN(w0 * (0.25 + 0.75 * near), w1, k), top: mixN(vh * 0.16, -w1 * 0.58, k), bot: mixN(vh * 0.7, vh + 60, clamp1(k * 2.2)) };
     $('.door-img', box).style.clipPath = `path('${dOf(a)}')`;
     const ls = $$('.door-line path', box); ls[0].setAttribute('d', dOf(a, 9)); ls[1].setAttribute('d', dOf(a, 24));
-    const im = $('img', box); if (im) { const f = door.nx.tile && door.nx.tile.f || 50; im.style.objectPosition = f + '% 50%'; im.style.transform = `translateX(${((50 - f) * (1 - k)).toFixed(2)}%) scale(${mixN(1.1, 1, k).toFixed(3)})`; im.style.transformOrigin = f + '% 50%'; }
+    const im = $('img', box); if (im) {
+      /* keep the work's main detail in the middle of the slit, then settle into the full picture */
+      const k2 = tile(door.nx), f = (k2.f || 50) / 100, iw = vh * ((im.naturalWidth / im.naturalHeight) || 1.78), px = parseFloat(k2.pos || '50') / 100;
+      if (iw > vw) { im.style.objectPosition = -mixN(Math.max(0, Math.min(iw - vw, f * iw - vw / 2)), (iw - vw) * px, k).toFixed(1) + 'px 50%'; im.style.transform = ''; }
+      else { im.style.objectPosition = k2.pos || '50% 50%'; im.style.transform = `translateX(${((50 - f * 100) * Math.pow(1 - k, 3)).toFixed(2)}%) scale(${mixN(1.1, 1, k).toFixed(3)})`; im.style.transformOrigin = f * 100 + '% 50%'; }
+    }
     $('.door-txt', box).style.opacity = 1 - clamp1((t - 0.16) / 0.2);
     if (t > 0.985 && door.armed && view === 'case' && !ptEnd) { const s = door.nx.slug; door.armed = false; viaDoor = true; location.hash = '#' + s; }
   }

@@ -32,7 +32,7 @@ window.SITE = {
 
   projects: [
     {
-      slug: 'mirodil', tile: { o: 1, f: 29 }, title: 'Mirodil', tab: 'creative', featured: true, cover: { ru: 'img/mirodil/v2-cover-ru.jpg', en: 'img/mirodil/v2-cover-en.jpg', uz: 'img/mirodil/v2-cover-uz.jpg' },
+      slug: 'mirodil', tile: { o: 1, f: 29, pos: '22% 50%' }, title: 'Mirodil', tab: 'creative', featured: true, cover: { ru: 'img/mirodil/v2-cover-ru.jpg', en: 'img/mirodil/v2-cover-en.jpg', uz: 'img/mirodil/v2-cover-uz.jpg' },
       status: { ru: 'Новая версия на сайте · Google Play впереди', en: 'New version live on the web · Google Play is next', uz: 'Yangi versiya saytda · Google Play navbatda' },
       short: { ru: 'Миродил знает ответ. Но не скажет! ИИ-помощник для 1–4 классов, который учит решать самому.', en: 'Mirodil knows the answer. But won’t tell! An AI study buddy for grades 1–4 that teaches children to solve it themselves.', uz: 'Mirodil javobni biladi. Lekin aytmaydi! 1–4-sinflar uchun o‘zi yechishga o‘rgatadigan sun’iy intellekt yordamchisi.' },
       task: { ru: 'Обычный ИИ сразу даёт готовый ответ. Задание сделано, а тема не понята. Нужен помощник, с которым ребёнок думает сам, а родитель видит, что получается и что пока трудно.', en: 'Ordinary AI gives the answer at once. The homework is done, but the topic is not understood. Children need a helper that makes them think, and parents need to see what goes well and what is still hard.', uz: 'Oddiy sun’iy intellekt darrov tayyor javob beradi. Vazifa bajariladi, mavzu esa tushunilmaydi. Bolani o‘ylashga undaydigan yordamchi kerak. Ota-ona esa nima yaxshi chiqayotganini va nima hali qiyinligini ko‘rib turadi.' },
@@ -60,7 +60,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'unoom', tile: { o: 3, f: 73 }, title: 'UNOOM', tab: 'work', featured: true,
+      slug: 'unoom', tile: { o: 3, f: 73, pos: '81% 50%' }, title: 'UNOOM', tab: 'work', featured: true,
       status: { ru: 'Рабочий прототип (MVP)', en: 'Working prototype (MVP)', uz: 'Ishchi prototip (MVP)' },
       short: { ru: 'Система расчёта KPI и премий вместо ручных таблиц в Excel.', en: 'A KPI and bonus engine that replaces manual Excel sheets.', uz: 'Excel’dagi qo‘lda hisob o‘rniga KPI va mukofot hisoblash tizimi.' },
       task: { ru: 'Убрать ручные расчёты KPI и премий в Excel для отделов продаж, сервиса и производства.', en: 'Remove manual KPI and bonus maths in Excel for sales, service and production teams.', uz: 'Savdo, servis va ishlab chiqarish bo‘limlarida KPI va mukofotni Excel’da qo‘lda hisoblashni yo‘q qilish.' },
@@ -91,7 +91,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'friendship-code', tile: { o: 2, f: 67, ar: 1.5 }, title: { ru: 'Код дружбы', en: 'The Friendship Code', uz: 'Do‘stlik kodi' }, tab: 'study', featured: true,
+      slug: 'friendship-code', tile: { o: 2, f: 67, ar: 1.5, pos: '75% 50%' }, title: { ru: 'Код дружбы', en: 'The Friendship Code', uz: 'Do‘stlik kodi' }, tab: 'study', featured: true,
       cover: 'img/friendship-code/shots/hero-arches.jpg', galleryTitle: { ru: 'Скриншоты сайта', en: 'Website screenshots', uz: 'Sayt skrinshotlari' },
       status: { ru: 'Студтуризм · Калининград · сайт маршрута', en: 'Studturizm · Kaliningrad · route website', uz: 'Studturizm · Kaliningrad · yo‘nalish sayti' },
       short: { ru: 'Студенческий маршрут по пяти странам, от Еревана до Самарканда, и сайт, где его можно посмотреть и забронировать.', en: 'A student route through five countries, from Yerevan to Samarkand, and a website where you can explore and book it.', uz: 'Yerevandan Samarqandgacha besh davlat bo‘ylab talabalar yo‘nalishi va uni ko‘rish hamda bron qilish mumkin bo‘lgan sayt.' },
@@ -280,7 +280,7 @@ window.SITE = {
       tools: ['Web', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
-      slug: 'gco-trainer', tile: { o: 7, f: 76 }, title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
+      slug: 'gco-trainer', tile: { o: 7, f: 76, pos: '85% 50%' }, title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
       status: { ru: 'AVO Bank · работает на dgs.quest', en: 'AVO Bank · live at dgs.quest', uz: 'AVO Bank · dgs.quest’da ishlaydi' },
       short: { ru: 'AI-платформа, которая превращает внутренние документы банка в тесты и игры для сотрудников группы цифрового обслуживания.', en: 'An AI platform that turns the bank’s internal documents into tests and games for the Digital Service Group team.', uz: 'Bankning ichki hujjatlarini raqamli xizmat ko‘rsatish guruhi xodimlari uchun test va o‘yinlarga aylantiradigan AI-platforma.' },
       task: { ru: 'Сотрудники ГЦО отвечают клиентам AVO Bank в восьми каналах: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads и почта. Ответ должен быть по Редполитике и Tone of Voice. Нужно было научить команду этим правилам и проверять знания не на словах, а по результатам.', en: 'The Digital Service Group answers AVO Bank clients in eight channels: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads and email. Every answer must follow the bank’s editorial policy and Tone of Voice. The team needed a way to learn these rules and to show its knowledge in results, not words.', uz: 'Raqamli xizmat ko‘rsatish guruhi AVO Bank mijozlariga sakkizta kanalda javob beradi: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads va pochta. Javob Redsiyosat va Tone of Voice qoidalariga mos bo‘lishi kerak. Jamoaga bu qoidalarni o‘rgatish va bilimni so‘z bilan emas, natija bilan tekshirish kerak edi.' },

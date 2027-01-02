@@ -413,5 +413,5 @@ html.hold,html.hold body{overflow:hidden}
 .door-img img{width:100%;height:100%;object-fit:cover;display:block}
 .door-txt{position:absolute;left:0;right:0;bottom:6svh;padding:0 clamp(18px,4vw,56px);text-align:center}
 .door-txt small{display:block;color:var(--w);font-weight:700;font-size:15px;margin-bottom:8px}
-.door-txt strong{display:block;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(26px,5vw,72px);letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+.door-txt strong{display:block;font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,54px);letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 @media (prefers-reduced-motion:reduce){.door{height:auto}.door-in{position:relative;height:70svh}.door-img{inset:0 0 34%}.door-line{display:none}.pc{opacity:1!important}}
