@@ -83,7 +83,7 @@
       const n = (w.id === 'all' ? S.projects : S.projects.filter((p) => p.tab === w.id)).length;
       return `<button type="button" role="menuitem" aria-selected="${world === w.id}" data-world="${w.id}" style="--w:${w.color}" data-hover><i></i><span>${esc(tx(w.name))}${w.sub ? `<em>${esc(tx(w.sub))}</em>` : ''}</span><small>${n}</small></button>`; }).join('');
   }
-  function renderWork() { renderTabs(); buildTable(); reveal(); }
+  function renderWork() { renderTabs(); buildTable(); if (allv.innerHTML) renderAll(); reveal(); }
 
   /* case page */
   function renderCase(p) {
@@ -255,6 +255,9 @@
   /* stops alternate left / right; w = width in % of the road's field, in = inset from the outer edge */
   const STOPS = [{ w: 50 }, { w: 29, in: 4 }, { w: 33, in: 3 }, { w: 45 }, { w: 37 }, { w: 27, in: 7 }, { w: 42 }, { w: 36 }, { w: 29, in: 5 }, { w: 43 }];
   const STOPS_S = [88, 80, 84, 86, 80];
+  /* the home page keeps a short road; everything else waits behind the gate */
+  const SHORT = 4;
+  const GATE = { ru: 'Показать все', en: 'Show all', uz: 'Hammasini ko‘rish' };
   const tb = $('#table'); let pcs = [], tbW = 0, road = null;
   const tile = (p) => p.tile || {};
 
@@ -267,7 +270,8 @@
           <span class="pc-cov" style="aspect-ratio:${k.ar || 16 / 9};--zoom:${k.zoom || 1}">${coverHtml(p)}</span>
           <span class="pc-txt"><small>${esc(tabName(p))}</small><strong>${esc(tx(p.title))}</strong><em>${esc(tx(p.short))}</em></span></a>
         ${sl.length ? `<a class="pc-open" href="${esc(sl[0].url)}" target="_blank" rel="noopener" data-hover>${esc(xt('open'))} ↗</a>` : ''}</div>`;
-    }).join('');
+    }).join('') + `<a class="gate" href="#all" data-hover><span class="gate-in">${featured.slice(SHORT, SHORT + 6).map((p) => `<span>${p.cover ? `<img src="${esc(pageSrc(tx(p.cover)))}" alt="" loading="lazy" decoding="async">` : ''}</span>`).join('')}</span>
+      <svg viewBox="0 0 100 125" aria-hidden="true"><path d="M2 124V56C2 27 31 14 50 2C69 14 98 27 98 56V124Z"/></svg><b>${esc(GATE[lang])} <i>${featured.length}</i></b></a>`;
     pcs = $$('.pc', tb).map((el) => ({ el, cov: $('.pc-cov', el), p: bySlug[el.dataset.slug], on: true }));
     pcs.forEach((c) => { const img = $('.pc-cov img', c.el); if (img) photo(img); });
     layoutTable(true);
@@ -277,7 +281,8 @@
     const W = tb.clientWidth; if (!W) { tbW = -1; return; } tbW = W;
     const slim = W < 720;
     if (still) tb.classList.add('still');
-    const live = pcs.filter((c) => { c.on = world === 'all' || c.p.tab === world; c.el.classList.toggle('off', !c.on); c.el.inert = !c.on; return c.on; });
+    let left = world === 'all' ? SHORT : pcs.length;
+    const live = pcs.filter((c) => { c.on = (world === 'all' || c.p.tab === world) && left-- > 0; c.el.classList.toggle('off', !c.on); c.el.inert = !c.on; return c.on; });
     live.forEach((c, i) => {
       const s = STOPS[i % STOPS.length]; c.right = i % 2 === 1;
       c.w = (slim ? STOPS_S[i % STOPS_S.length] : s.w) * W / 100;
@@ -288,9 +293,10 @@
     });
     live.forEach((c) => { c.h = c.el.offsetHeight; c.ch = c.cov.offsetHeight; });
     const f = (n) => n.toFixed(1); let d = '', end = 0;
+    const gate = $('.gate', tb), gw = slim ? Math.min(230, W * 0.62) : Math.min(300, W * 0.22), gh = gw * 1.25; let gx = W / 2, gy = 0;
     if (slim) {
       /* phone: the road goes round every stop, in the free strip beside it */
-      const gap = 92; let y = 44;
+      const gap = 76; let y = 44;
       live.forEach((c) => { c.y = y; y += c.h + gap; });
       const lane = (c) => (c.right ? (W - c.w) / 2 - 5 : W - (W - c.w) / 2 + 5);
       live.forEach((c, i) => {
@@ -300,7 +306,7 @@
         c.sx = x; c.sy = c.y + c.ch * 0.5;
       });
       const l = live[live.length - 1];
-      if (l) { const y0 = l.y + l.h - 6; end = y0 + 120; d += `L${f(lane(l))} ${f(y0)}C${f(lane(l))} ${f(y0 + 80)} ${f(W / 2)} ${f(y0 + 40)} ${f(W / 2)} ${f(end)}`; }
+      if (l) { const y0 = l.y + l.h - 6; gy = y0 + 96; d += `L${f(lane(l))} ${f(y0)}C${f(lane(l))} ${f(y0 + 84)} ${f(gx)} ${f(y0 + 40)} ${f(gx)} ${f(gy)}`; }
     } else {
       /* wide: the road crosses the field from stop to stop and hides behind each picture */
       const col = [0, 0], gap = Math.max(64, W * 0.055), IN = 0.3, OUT = 0.74;
@@ -318,9 +324,18 @@
         c.sx = edge - dir * 16; c.sy = yi;
       });
       const l = live[live.length - 1];
-      if (l) { const e0 = l.right ? l.x : l.x + l.w, y0 = l.y + l.ch * OUT; end = Math.max(...live.map((c) => c.y + c.h), y0) + 110; d += `C${f(W / 2)} ${f(y0)} ${f(W / 2)} ${f(y0 + 60)} ${f(W / 2)} ${f(end)}`; }
+      if (l) {
+        /* the gate stands on the free side of the last stop */
+        const e0 = l.right ? l.x : l.x + l.w, y0 = l.y + l.ch * OUT, far = l.right ? 0 : W;
+        const n = live[live.length - 2], k = l.right ? 0 : 1, xm = n ? (e0 + (n.right ? n.x : n.x + n.w)) / 2 : (e0 + W - far) / 2;
+        const yc = Math.max(y0 + 50, n ? col[k] - gap + 6 : 0);
+        gx = far + (e0 - far) * 0.52; gy = yc + 92;
+        d += `C${f(e0 + (xm - e0) * 0.75)} ${f(y0)} ${f(xm)} ${f(y0 + 8)} ${f(xm)} ${f(yc)}C${f(xm)} ${f(yc + 66)} ${f(gx)} ${f(yc + 26)} ${f(gx)} ${f(gy)}`;
+      }
     }
     live.forEach((c) => { c.el.style.setProperty('--x', f(c.x) + 'px'); c.el.style.setProperty('--y', f(c.y) + 'px'); });
+    end = Math.max(gy + gh + 40, ...live.map((c) => c.y + c.h));
+    gate.style.width = gw + 'px'; gate.style.setProperty('--x', f(gx - gw / 2) + 'px'); gate.style.setProperty('--y', f(gy) + 'px');
     tb.style.height = end + 'px';
     drawRoad(d, live, still);
     if (still) { void tb.offsetWidth; requestAnimationFrame(() => tb.classList.remove('still')); }
@@ -357,6 +372,33 @@
     r.live.forEach((c, i) => { const on = reduced || y >= c.sy - 24; r.marks[i].classList.toggle('lit', on); c.el.classList.toggle('lit', on); });
     if (r.at !== goal) roadGo();
   }
+
+  /* ---- all works: compact uneven rows, nearly one screen ---- */
+  const allv = $('#allv'); let allTab = 'all';
+  const AROWS = { wide: { 1: [[1]], 2: [[1.3, 1], [1, 1.3]], 3: [[1.45, 1, 1.2], [1.1, 1.5, 1]], 4: [[1, 1.4, 1, 1.2]] }, slim: { 1: [[1]], 2: [[1.25, 1], [1, 1.15], [1.1, 1], [1, 1.3]] } };
+  function renderAll() {
+    const t = U[lang], W = innerWidth, slim = W < 720, set = AROWS[slim ? 'slim' : 'wide'];
+    const list = featured.filter((p) => allTab === 'all' || p.tab === allTab), rows = [], used = {};
+    const plan = slim ? [2] : list.length === 5 ? [2, 3] : [3, 4, 3];
+    for (let i = 0, k = 0; i < list.length; k++) { const n = Math.min(plan[k % plan.length], list.length - i); const v = set[n]; used[n] = (used[n] || 0) + 1; rows.push([list.slice(i, i + n), v[(used[n] - 1) % v.length]]); i += n; }
+    const n = { v: 0 };
+    allv.innerHTML = `<div class="all-in"><div class="all-h"><h2>${esc(t.back)}</h2>
+      <div class="all-f" role="group" aria-label="${esc(t.projects)}">${[{ id: 'all', name: t.all, color: '#F3EEE4' }, ...S.tabs].map((w) => `<button type="button" data-all="${w.id}" aria-pressed="${w.id === allTab}" style="--w:${w.color}" data-hover>${esc(tx(w.name))}</button>`).join('')}</div>
+      <button type="button" class="all-x" data-hover aria-label="${esc(t.close)}"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 2l16 16M18 2L2 18" stroke="currentColor" stroke-width="2"/></svg></button></div>
+      ${rows.map(([ps, w], ri) => `<div class="all-r r${ri % 3}">${ps.map((p, k) => `<a class="al" href="#${p.slug}" data-slug="${p.slug}" style="--g:${w[k]};--c:${color(p)};--i:${n.v++}" data-hover><span class="pc-cov" style="--zoom:${tile(p).zoom || 1}">${coverHtml(p)}</span><span class="al-t"><strong>${esc(tx(p.title))}</strong><small>${esc(tabName(p))}</small></span></a>`).join('')}</div>`).join('')}</div>`;
+    /* these pictures are already warm from the road and the gate, so no loader here */
+    $$('.pc-cov img', allv).forEach((im) => { im.loading = 'eager'; im.decoding = 'async'; im.src = pageSrc(im.getAttribute('src')); });
+    allv.classList.add('fresh'); clearTimeout(renderAll.t); renderAll.t = setTimeout(() => allv.classList.remove('fresh'), 1600);
+  }
+  const shutAll = () => { clicked = null; if (location.hash === '#all') location.hash = '#work'; };
+  allv.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-all]');
+    if (b) { allTab = b.dataset.all; renderAll(); const f = $(`[data-all="${allTab}"]`, allv); if (f) f.focus({ preventScroll: true }); }
+    else if (e.target.closest('.all-x')) shutAll();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && view === 'all' && menu.hidden) shutAll(); });
+  let allSlim = innerWidth < 720;
+  addEventListener('resize', () => { const k = innerWidth < 720; if (k !== allSlim) { allSlim = k; if (allv.innerHTML) renderAll(); } });
 
   function initTable() {
     let rt = 0; new ResizeObserver(() => { if (tb.clientWidth && Math.abs(tb.clientWidth - tbW) > 1) { clearTimeout(rt); rt = setTimeout(() => layoutTable(true), 60); } }).observe(tb);
@@ -481,7 +523,10 @@
     ptLines[0].setAttribute('d', dOf(a, 9)); ptLines[1].setAttribute('d', dOf(a, 22 + a.w * 0.03));
     return d;
   }
-  const covRect = (slug) => { const c = pcs.find((x) => x.p.slug === slug); return c && c.on ? $('.pc-cov', c.el).getBoundingClientRect() : null; };
+  const gateRect = () => $('.gate', tb).getBoundingClientRect();
+  const covRect = (slug) => {
+    if (!allv.hidden) { const a = $(`.al[data-slug="${slug}"] .pc-cov`, allv); return a ? a.getBoundingClientRect() : null; }
+    const c = pcs.find((x) => x.p.slug === slug); return c && c.on ? $('.pc-cov', c.el).getBoundingClientRect() : null; };
   const inSight = (r) => r && r.width && r.bottom > 40 && r.top < innerHeight - 40;
 
   /* table -> work: the page itself is already alive inside the growing arch */
@@ -499,7 +544,7 @@
   function leaveToTable(p, done) {
     caseEl.style.setProperty('--sy', -scrollY + 'px'); caseEl.classList.add('in-portal', 'leaving');
     done();
-    let r = covRect(p.slug);
+    let r = covRect(p.slug) || ($('#home').hidden ? null : gateRect());
     if (r && r.width && !inSight(r)) { jump(scrollY + r.top + r.height / 2 - innerHeight / 2); r = covRect(p.slug); }
     ptSet(p);
     const end = () => { caseEl.classList.remove('in-portal', 'leaving'); caseEl.style.clipPath = ''; caseEl.hidden = true; pt.hidden = true; };
@@ -509,6 +554,19 @@
       const k = ease(t), a = archMix(a1, a0, k); caseEl.style.clipPath = `path('${ptArch(a)}')`;
       ptPicture(r, 1 - k); ptImg.style.opacity = clamp1((t - 0.25) / 0.35); pt.style.opacity = 1 - clamp1((t - 0.88) / 0.12);
     }, end);
+  }
+  /* road -> all works and back: the same arch, growing out of the gate */
+  function gatePass(open, done) {
+    if (!open) { allv.style.setProperty('--sy', -scrollY + 'px'); allv.classList.add('in-portal', 'leaving'); done(); }
+    let r = gateRect();
+    if (!open && !inSight(r)) { jump(scrollY + r.top + r.height / 2 - innerHeight / 2); r = gateRect(); }
+    const a0 = { cx: r.left + r.width / 2, top: r.top, w: r.width, bot: r.bottom }, a1 = fullArch();
+    pt.style.setProperty('--w', '#E8B04B'); ptImg.style.opacity = 0; pt.style.opacity = 1; pt.hidden = false;
+    if (open) { allv.hidden = false; allv.classList.add('in-portal'); }
+    ptRun(open ? 900 : 680, (t) => {
+      allv.style.clipPath = `path('${ptArch(archMix(a0, a1, open ? ease(t) : 1 - ease(t)))}')`;
+      if (!open) { allv.style.opacity = pt.style.opacity = 1 - clamp1((t - 0.8) / 0.2); }
+    }, () => { allv.classList.remove('in-portal', 'leaving'); allv.style.clipPath = allv.style.opacity = ''; pt.hidden = true; if (open) done(); else allv.hidden = true; });
   }
   /* work -> work: the next world grows over the current one (from the door it already fills the screen) */
   function enterNext(p, swap, fromDoor) {
@@ -552,43 +610,53 @@
   addEventListener('resize', () => { if (door) doorTick(); });
 
   /* routing on plain #name */
-  let view = 'home', first = true, curP = null, homeY = 0, clicked = null, viaDoor = false;
+  let view = 'home', first = true, curP = null, homeY = 0, allY = 0, clicked = null, viaDoor = false;
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) clicked = a.getAttribute('href'); }, true);
   const jump = (y) => window.scrollTo({ top: y, behavior: 'instant' });
   function route() {
     ptFinish();
     const id = decodeURIComponent(location.hash.slice(1));
     const p = bySlug[id] && bySlug[id].featured ? bySlug[id] : null;
-    const isC = id === 'contacts';
-    const next = p ? 'case' : isC ? 'contact' : 'home', prev = view, from = curP;
+    const isC = id === 'contacts', isAll = id === 'all';
+    const next = p ? 'case' : isC ? 'contact' : isAll ? 'all' : 'home', prev = view, from = curP;
     const back = clicked !== location.hash; clicked = null;
     const fromDoor = viaDoor || (p && door && door.nx === p && door.open > 0.9); viaDoor = false;
     const mark = () => { view = next; curP = p; document.body.dataset.view = next; document.body.dataset.tab = p ? p.tab : ''; };
     const shut = () => { closeMenu(); if (typeof ddSet === 'function') ddSet(false); };
-    const toCase = (ready) => { if (!ready) renderCase(p); $('#home').hidden = true; caseEl.hidden = false; Hero.pause(); jump(0); };
+    const off = (el) => { if (!el.classList.contains('leaving')) el.hidden = true; };
+    const toCase = (ready) => { if (!ready) renderCase(p); $('#home').hidden = allv.hidden = true; caseEl.hidden = false; Hero.pause(); jump(0); };
     const toHome = () => {
       document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = `${nm()} — ${tx(S.person.full)}`;
-      door = null; if (!caseEl.classList.contains('leaving')) caseEl.hidden = true;
+      door = null; off(caseEl); off(allv);
       $('#home').hidden = false; Hero.resume();
       if (tb.clientWidth !== tbW) layoutTable(true);
       const el = id && document.getElementById(id);
-      if (prev === 'case' && back) jump(homeY);
+      if ((prev === 'case' || prev === 'all') && back) jump(homeY);
       else if (el) el.scrollIntoView({ behavior: first || prev !== 'home' ? 'instant' : 'smooth' });
       else if (prev !== 'home') jump(0);
     };
+    const toAll = () => {
+      document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = `${U[lang].back} — ${nm()}`;
+      door = null; off(caseEl); if (!allv.innerHTML) renderAll();
+      $('#home').hidden = true; allv.hidden = false; Hero.pause(); jump(prev === 'case' && back ? allY : 0);
+    };
     const apply = () => {
       shut();
-      if (isC) { door = null; renderContact(); $('#home').hidden = true; caseEl.hidden = false; Hero.pause(); jump(0); }
-      else if (p) toCase(); else toHome();
+      if (isC) { door = null; renderContact(); $('#home').hidden = allv.hidden = true; caseEl.hidden = false; Hero.pause(); jump(0); }
+      else if (p) toCase(); else if (isAll) toAll(); else toHome();
       mark();
     };
-    if (prev === 'home' && next !== 'home') { homeY = scrollY; }
+    if (prev === 'home' && next !== 'home') homeY = scrollY;
+    if (prev === 'all' && next !== 'all') allY = scrollY;
+    if (!first && prev === 'all' && isAll) { document.title = `${U[lang].back} — ${nm()}`; return; }
     try { history.scrollRestoration = next === 'home' ? 'auto' : 'manual'; } catch (e) {}
     if (first || reduced || (prev === 'home' && next === 'home')) { apply(); first = false; return; }
-    if (prev === 'home' && p) { shut(); const s = scrollY; enterFromTable(p, () => { toCase(true); homeY = s; requestAnimationFrame(doorTick); }); mark(); return; }
+    if ((prev === 'home' || prev === 'all') && p) { shut(); enterFromTable(p, () => { toCase(true); requestAnimationFrame(doorTick); }); mark(); return; }
+    if (prev === 'home' && isAll) { shut(); allTab = 'all'; renderAll(); gatePass(true, toAll); mark(); return; }
+    if (prev === 'all' && next === 'home' && back) { shut(); gatePass(false, () => { toHome(); mark(); }); return; }
     if (prev === 'case' && p && p !== from) { shut(); enterNext(p, apply, fromDoor); return; }
     if (prev === 'case' && p) { const y = scrollY; renderCase(p); jump(y); return; }
-    if (prev === 'case' && next === 'home' && back) { shut(); leaveToTable(from, () => { toHome(); mark(); }); return; }
+    if (prev === 'case' && (next === 'home' || isAll) && back) { shut(); leaveToTable(from, () => { if (isAll) toAll(); else toHome(); mark(); }); return; }
     const cur = $('#curtain'); cur.className = 'in';
     setTimeout(() => { apply(); cur.className = 'out'; setTimeout(() => { cur.className = ''; }, 600); }, 560);
   }
