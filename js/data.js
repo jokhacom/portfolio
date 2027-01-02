@@ -10,7 +10,7 @@ window.SITE = {
     now: { ru: 'Руководитель группы цифрового обслуживания AVO Bank · Студент ТГТУ', en: 'Head of the Digital Service Group at AVO Bank · Student at Tashkent State Transport University', uz: 'AVO Bank raqamli xizmat ko‘rsatish guruhi rahbari · TDTU talabasi' },
     // Fill in real links: { label: 'Telegram', url: 'https://t.me/...' }
     contacts: [
-      { label: 'Telegram', handle: '@djavokhirmirzo', url: 'https://t.me/djavokhirmirzo' },
+      { label: 'Telegram', handle: '@mirkomilovuz', url: 'https://t.me/mirkomilovuz' },
       { label: 'Instagram', handle: '@javoxirmirzo_mirkomilov', url: 'https://www.instagram.com/javoxirmirzo_mirkomilov/' },
       { label: 'LinkedIn', handle: 'Javoxirmirzo Mirkomilov', url: 'https://www.linkedin.com/in/javoxirmirzo-mirkomilov-9b4973324/' }
     ]
