@@ -364,7 +364,7 @@ window.UI = {
     menu: 'Menyu', cv: 'Rezyumeni yuklab olish', close: 'Yopish', work: 'Ishlar', projects: 'Loyihalar', about: 'Men haqimda', contact: 'Aloqa', contactTitle: 'Aloqa', contactLead: 'Menga yozing — Telegram orqali eng tez javob beraman.', home: 'Bosh sahifa',
     hover: 'kursorni olib keling', touch: 'barmog‘ingiz bilan teging va suring', manifestoTr: '', finaleTr: '',
     scroll: 'Pastga', aboutLabel: 'Men kimman',
-    aboutText: 'Besh yil rassomlikka o‘qiganman. Hozir shu badiiy asosni AI bilan birlashtiryapman: g‘oya va postanovka meniki, ijro esa AI bilan birga.\n\nToshkent davlat transport universitetida (avtomobil transporti) Marketing yo‘nalishi bo‘yicha so‘nggi kursda tahsil olaman.\n\nBundan tashqari, AVO Bank’da raqamli xizmat ko‘rsatish guruhiga rahbarlik qilaman. Bo‘sh vaqtimda esa AI yordamida g‘oyalarimni amalga oshiraman. Ba’zan hatto uddasidan ham chiqaman 😄',
+    aboutText: 'Besh yil tasviriy san’at bo‘yicha tahsil olganman. Hozir uni AI bilan uyg‘unlashtiryapman.\n\nToshkent davlat transport universitetida (avtomobil transporti) Marketing yo‘nalishi bo‘yicha so‘nggi kursda tahsil olaman.\n\nBundan tashqari, AVO Bank’da raqamli xizmat ko‘rsatish guruhiga rahbarlik qilaman. Bo‘sh vaqtimda esa AI yordamida g‘oyalarimni amalga oshiraman. Ba’zan hatto uddasidan ham chiqaman 😄',
     skills: ['G‘oya — meniki', 'Vazifa qo‘yish — meniki', 'Ijro — SI bilan birga', 'O‘qish', 'Ish', 'Ijod'],
     worldsTitle: 'Ishlar', roleLine: 'G‘oya va vazifa — meniki · ijro — SI bilan', all: 'Hammasi', featuredTitle: 'Asosiy hikoyalar', indexTitle: 'Barcha loyihalar',
     task: 'Vazifa', idea: 'G‘oya', result: 'Natija', scene: 'Sahna', facts: 'Ichida nima bor', tools: 'Vositalar',
