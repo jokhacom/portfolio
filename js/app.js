@@ -329,7 +329,7 @@
   }, true);
 
   /* contacts page */
-  function cvUrl() { return 'files/resume/Mirkomilov-resume-' + lang.toUpperCase() + '.pdf'; }
+  function cvUrl() { return 'files/resume/Mirkomilov-resume-' + lang.toUpperCase() + '.pdf?v=20270102'; }
   function renderContact() {
     const t = U[lang];
     document.documentElement.style.setProperty('--acc', '#E8B04B');
