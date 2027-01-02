@@ -96,7 +96,7 @@
       <div class="c-top c-meta"><span class="dot" style="--w:${c}"><i></i>${esc(tabName(p))}</span>${p.status ? `<span>${esc(tx(p.status))}</span>` : ''}</div>
       <h1 class="c-title rv">${esc(tx(p.title))}</h1>
       <p class="c-lead rv">${esc(tx(p.short))}</p>
-      <div class="c-cover${p.coverFull ? ' full' : ''} rv">${coverHtml(p)}</div>
+      ${p.model ? `<figure class="c-model rv" data-src="${esc(p.model.src)}?lang=${lang}"><div class="cm-box"><img src="${esc(pageSrc(p.model.poster))}" alt="" decoding="async"><button type="button" class="site-btn" data-hover>${esc(tx(p.model.start))}</button></div>${p.model.cap ? `<figcaption class="wrap">${esc(tx(p.model.cap))}</figcaption>` : ''}</figure>` : `<div class="c-cover${p.coverFull ? ' full' : ''} rv">${coverHtml(p)}</div>`}
       <div class="scenes">${scenes.map((s, k) => `<div class="scene rv"><small>${esc(t.scene)} ${k + 1}</small><h3>${esc(t[s[0]])}</h3><p>${esc(tx(s[1]))}</p></div>`).join('')}</div>
       ${p.gallery ? `<div class="gal rv"><div class="gal-h"><h2>${esc(p.galleryTitle ? tx(p.galleryTitle) : t.frames)}</h2><div class="gal-nav"><button type="button" data-gal="-1" aria-label="${esc(t.prev)}" data-hover>←</button><button type="button" data-gal="1" aria-label="${esc(t.nextImg)}" data-hover>→</button></div></div><div class="gal-s" tabindex="0">${p.gallery.map((g) => `<figure><img src="${esc(tx(g.src))}" alt="${esc(tx(g.cap))}" loading="lazy"><figcaption>${g.n ? `<b>${esc(g.n)}</b>` : ''}${esc(tx(g.cap))}</figcaption></figure>`).join('')}</div></div>` : ''}
       ${p.video && !Array.isArray(p.video) && p.video.src ? `<figure class="c-video rv">${p.video.title ? `<h2>${esc(tx(p.video.title))}</h2>` : ''}<video src="${esc(tx(p.video.src))}"${p.video.poster ? ` poster="${esc(p.video.poster)}"` : ''} controls playsinline preload="metadata"></video>${p.video.cap ? `<figcaption>${esc(tx(p.video.cap))}</figcaption>` : ''}</figure>` : ''}
@@ -208,6 +208,31 @@
     return w;
   }
 
+  /* optional p.model: an interactive 3D page in a frame. A computer starts it when it comes into view, a phone on tap */
+  let model = null;
+  function modelInit(el) {
+    model = null; if (!el) return;
+    const box = $('.cm-box', el), btn = $('button', el), m = model = { el, box, fr: null };
+    const go = () => {
+      if (m.fr || !el.isConnected) return;
+      const f = m.fr = document.createElement('iframe');
+      f.src = el.dataset.src; f.title = btn.textContent; f.allow = 'fullscreen'; f.allowFullscreen = true;
+      /* the page's own cursor cannot follow into the frame */
+      const cu = $('#cursor'); f.addEventListener('pointerenter', () => { cu.style.opacity = 0; });
+      btn.disabled = true; el.classList.add('wait'); box.prepend(f);
+    };
+    btn.addEventListener('click', go);
+    const net = navigator.connection;
+    if (reduced || innerWidth <= 820 || !matchMedia('(pointer:fine)').matches || (net && net.saveData)) return;
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); setTimeout(go, 1200); } }, { threshold: 0.35 });
+    io.observe(box);
+  }
+  addEventListener('message', (e) => {
+    const m = model, d = e.data; if (!m || !m.fr || e.source !== m.fr.contentWindow || !d) return;
+    if (d.maket === 'live') m.el.classList.add('live');
+    if (d.maket === 'size') m.box.style.height = d.h > 0 ? Math.min(2000, +d.h) + 'px' : '';
+  });
+
   function enhanceCase(p) {
     const box = $('#case'); if (!box) return;
     /* one-click open website */
@@ -218,6 +243,7 @@
       d.innerHTML = sl.map((l) => `<a class="site-btn" href="${esc(l.url)}" target="_blank" rel="noopener" data-hover>${esc(xt('open'))} <small>${esc(host(l.url))}</small> ↗</a>`).join('');
       lead.after(d);
     }
+    modelInit($('.c-model', box));
     /* photos: loader + zoom */
     $$('.gal-s img, .c-cover img', box).forEach((img) => {
       const w = photo(img); if (!w) return;
@@ -375,11 +401,11 @@
 
   /* ---- all works: compact uneven rows, nearly one screen ---- */
   const allv = $('#allv'); let allTab = 'all';
-  const AROWS = { wide: { 1: [[1]], 2: [[1.3, 1], [1, 1.3]], 3: [[1.45, 1, 1.2], [1.1, 1.5, 1]], 4: [[1, 1.4, 1, 1.2]] }, slim: { 1: [[1]], 2: [[1.25, 1], [1, 1.15], [1.1, 1], [1, 1.3]] } };
+  const AROWS = { wide: { 1: [[1]], 2: [[1.3, 1], [1, 1.3]], 3: [[1.45, 1, 1.2], [1.1, 1.5, 1]], 4: [[1, 1.4, 1, 1.2], [1.35, 1, 1.25, 1], [1, 1.15, 1, 1.45]] }, slim: { 1: [[1]], 2: [[1.25, 1], [1, 1.15], [1.1, 1], [1, 1.3]] } };
   function renderAll() {
     const t = U[lang], W = innerWidth, slim = W < 720, set = AROWS[slim ? 'slim' : 'wide'];
     const list = featured.filter((p) => allTab === 'all' || p.tab === allTab), rows = [], used = {};
-    const plan = slim ? [2] : list.length === 5 ? [2, 3] : list.length === 11 ? [4, 3, 4] : [3, 4, 3];
+    const plan = slim ? [2] : list.length === 5 ? [2, 3] : list.length === 11 ? [4, 3, 4] : list.length === 12 ? [4] : [3, 4, 3];
     for (let i = 0, k = 0; i < list.length; k++) { const n = Math.min(plan[k % plan.length], list.length - i); const v = set[n]; used[n] = (used[n] || 0) + 1; rows.push([list.slice(i, i + n), v[(used[n] - 1) % v.length]]); i += n; }
     const n = { v: 0 };
     allv.innerHTML = `<div class="all-in"><div class="all-h"><h2>${esc(t.back)}</h2>
@@ -728,7 +754,7 @@
     const cur = $('#cursor'), dot = cur.firstElementChild, ring = cur.lastElementChild;
     let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
     document.body.classList.add('cur');
-    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`; });
+    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; cur.style.opacity = ''; dot.style.transform = `translate(${mx}px,${my}px)`; });
     document.addEventListener('pointerover', (e) => cur.classList.toggle('big', !!e.target.closest('[data-hover],a,button')));
     (function loop() { rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
     $$('.mag').forEach((m) => {

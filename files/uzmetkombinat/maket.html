@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="uz" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>3D maket</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@500;700&display=swap">
+<style>
+/* Interactive model of the line, shown inside the case page (js/app.js, field "model"). ?lang=ru|en|uz */
+:root{color-scheme:dark;--bg:#0B0A0F;--ink:#F3EEE4;--mute:#B7B1C2;--new:#2EC4B6;--old:#F3EEE4;--line:#2A2733}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+#show{display:flex;flex-direction:column;height:100vh;background:var(--bg)}
+#wrap{position:relative;flex:1;min-height:0}
+#stage{position:relative;height:100%;touch-action:pan-y;cursor:grab;overflow:hidden}
+#stage:active{cursor:grabbing}canvas{display:block;width:100%;height:100%}
+#tags span{position:absolute;left:0;top:0;padding:4px 10px;border-radius:99px;background:var(--old);color:#0B0A0F;font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none}
+#tags span.new{background:var(--new)}
+#tags span.pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:14px;background:inherit}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--mute)}
+#do{position:absolute;left:clamp(18px,4vw,56px);bottom:20px;width:344px;max-height:calc(100% - 40px);overflow-y:auto;padding:20px;background:rgba(11,10,15,.86);border-radius:6px;scrollbar-width:thin}
+#k{margin:0 0 6px;font-weight:700;font-size:14px;color:var(--mute)}#k.new{color:var(--new)}
+#do h2{margin:0 0 12px;font:800 20px/1.2 Unbounded,sans-serif}
+#d p{margin:0 0 14px;color:var(--mute);font-size:15px}#d b{color:var(--ink)}
+#q{list-style:none;counter-reset:a;margin:0 0 16px;padding:0}
+#q li{position:relative;padding:0 0 8px 32px;font-size:14px;line-height:1.4;color:var(--mute);counter-increment:a}
+#q li::before{content:counter(a);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--old);color:#0B0A0F;font-size:12px;font-weight:700;display:grid;place-items:center}
+#q li.new::before{background:var(--new)}#q strong{display:block;color:var(--ink);font-size:15px}
+#step{display:flex;gap:8px}
+button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:700 14px Manrope,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+button:hover{border-color:var(--new);color:var(--new)}
+button[aria-pressed=true],#next{background:var(--ink);border-color:var(--ink);color:#0B0A0F}
+#play{background:var(--new);border-color:var(--new);color:#0B0A0F}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px clamp(18px,4vw,56px)}
+@media(max-width:820px){
+  #show{height:auto}#wrap{display:contents}#stage{flex:none;height:min(96vw,440px)}#do{order:2}nav{order:1}
+  #do{position:static;width:auto;max-height:none;border-radius:0;padding:8px clamp(18px,4vw,56px) 4px;background:none}
+  nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-block:12px}nav::-webkit-scrollbar{display:none}
+  #show:fullscreen{overflow-y:auto}
+}
+</style></head><body>
+<div id="show"><div id="wrap"><div id="stage" role="img"><div id="tags"></div><div id="msg"></div></div>
+<div id="do" aria-live="polite"><p id="k"></p><h2 id="t"></h2><div id="d"></div><ol id="q"></ol><div id="step"><button id="prev"></button><button id="next"></button></div></div></div>
+<nav id="nav"></nav></div>
+<script src="three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const lang=(new URLSearchParams(location.search).get('lang')||'uz').replace(/[^a-z]/g,'');
+const TX={
+uz:{aria:'3D maket: chang, suyuq shisha idishi, nasos, prokat, purkagich halqasi, qurish va ombor',nav:'Bosqichlar',load:'3D maket yuklanmoqda…',fail:'Bu qurilmada 3D ochilmadi. Izohlarni pastdagi tugmalar orqali o‘qish mumkin.',
+ play:'Avtomatik ko‘rsatish',stop:'To‘xtatish',all:'Umumiy',fs:'To‘liq ekran',fsx:'Ekrandan chiqish',prev:'Oldingi',next:'Keyingi',start:'1-qadamdan boshlash',over:'Umumiy ko‘rinish',step:n=>n+'-qadam',isNew:'yangi qo‘shiladi',isOld:'kombinatda bor',none:'qo‘shimcha uskuna kerak emas',
+ allT:'Changdan himoya qatlamigacha',allD:'<p><b>Moviy raqam</b> yangi uskuna, <b>oq raqam</b> kombinatda bor deb olingan. Sexni aylantiring yoki qadamni tanlang.</p>',
+ S:[['Chang','Changni yig‘amiz','<p>Pech filtrida chang yig‘ilib qoladi. Uning asosiy qismi <b>kremniy oksidi</b>, ya’ni shisha xomashyosi.</p>',[['Filtr','Pech tutunidagi changni ushlab qoladi.'],['Bunker','Ushlangan changni pastga tushiradi.'],['Aravacha','To‘kilgan changni yig‘ib, tashish uchun.'],['Chang quvuri','Changni pishirish idishiga uzatadi.']]],
+ ['Suyuq shisha','Suyuq shisha tayyorlaymiz','<p>Kremniy oksidi ishqorda erib, <b>suyuq shisha</b> hosil bo‘ladi.</p>',[['Pishirish idishi','Chang shu yerda suyuq shishaga aylanadi.'],['Suv quvuri','Idishga suv beradi.'],['Ishqor','Changdagi kremniy oksidini eritadi.'],['Aralashtirgich','Chang cho‘kib qolmasligi uchun aylanadi.'],['Isitkich','Haroratni 70–80 °C da ushlab turadi.']]],
+ ['Nasos','Suyultirib, nasos bilan haydaymiz','<p>Dastlabki hisob bo‘yicha, 1 tonna armaturaga <b>0,5 kg ga yaqin</b> chang ketadi.</p>',[['Tindirish idishi','Cho‘kma ajraladi, eritma suv bilan suyultiriladi.'],['Nasos','Eritmani bosim bilan halqaga haydaydi.'],['Kran','Eritma miqdorini sozlaydi, kerak bo‘lsa to‘xtatadi.'],['Eritma quvuri','Eritmani purkagich halqasiga olib boradi.']]],
+ ['Prokat','Armatura issiq chiqadi','<p>Bu liniya kombinatda bor, unga <b>tegmaymiz</b>.</p>',[['Prokat valiklari','Qizigan po‘latni siqib, armatura shakliga keltiradi.'],['Toblash quvuri','Suv bilan tez sovitib, armaturani mustahkam qiladi.'],['Roliklar','Issiq armaturani purkagich halqasiga olib boradi.']]],
+ ['Purkash','Eritmani issiq armaturaga purkaymiz','<p>G‘oyaning yuragi: <b>bitta purkagich halqasi</b>. U toblashdan keyin turadi, shunda mustahkamlikka ta’sir xavfi kamayadi.</p>',[['Purkagich halqasi','Armaturani o‘rab turadi va eritmani purkagichlarga tarqatadi.'],['Purkagichlar','Eritmani mayda tomchi qilib har tomondan sepadi.'],['Boshqaruv pulti','Purkash miqdorini armatura tezligiga moslaydi.']]],
+ ['Qurish','Armatura o‘zini o‘zi quritadi','<p>Dastlabki hisob bo‘yicha, 12 mm armatura bunda <b>28 °C ga yaqin</b> soviydi. Oldinda qatlam kattalashtirib ko‘rsatilgan.</p>',[['Sovitish roliklari','Armaturani ushlab turadi, shu payt qatlam quriydi.'],['Himoya qatlami','Po‘latni suv va havodan to‘sadi.'],['Kattalashtirilgan namuna','Faqat tushuntirish uchun, zavodda bunday uskuna yo‘q.']]],
+ ['Ombor','Omborga qo‘yib, solishtiramiz','<p>Bu <b>kutilayotgan natija</b>, tajriba hali o‘tkazilmagan. Asosiy savol: qatlam yomg‘irga qancha chidaydi.</p>',[['Tom','Armaturani yomg‘irdan to‘sadi.'],['Tagliklar','Armaturani nam yerdan ko‘tarib turadi.'],['Oddiy armatura','Solishtirish uchun, himoyasiz qo‘yiladi.'],['Himoyalangan armatura','Qatlam ishlashini shunda ko‘ramiz.']]]]},
+ru:{aria:'3D-макет: пыль, бак с жидким стеклом, насос, прокат, кольцо с форсунками, сушка и склад',nav:'Шаги',load:'3D-макет загружается…',fail:'На этом устройстве 3D не открылось. Пояснения можно прочитать по кнопкам ниже.',
+ play:'Показать по шагам',stop:'Остановить',all:'Весь цех',fs:'Во весь экран',fsx:'Выйти',prev:'Назад',next:'Дальше',start:'Начать с шага 1',over:'Весь цех',step:n=>'Шаг '+n,isNew:'добавляется',isOld:'уже есть на комбинате',none:'новое оборудование не нужно',
+ allT:'От пыли до защитного слоя',allD:'<p><b>Бирюзовые номера</b>: новое оборудование. <b>Белые</b>: считаем, что на комбинате уже есть. Покрутите цех или выберите шаг.</p>',
+ S:[['Пыль','Собираем пыль','<p>В фильтре печи копится пыль. В основном это <b>оксид кремния</b>, сырьё для стекла.</p>',[['Фильтр','Задерживает пыль из дыма печи.'],['Бункер','Спускает пойманную пыль вниз.'],['Тележка','Собрать и отвезти просыпавшуюся пыль.'],['Труба для пыли','Подаёт пыль в варочный бак.']]],
+ ['Жидкое стекло','Варим жидкое стекло','<p>Оксид кремния растворяется в щёлочи, получается <b>жидкое стекло</b>.</p>',[['Варочный бак','Здесь пыль превращается в жидкое стекло.'],['Труба с водой','Подаёт воду в бак.'],['Щёлочь','Растворяет оксид кремния из пыли.'],['Мешалка','Крутится, чтобы пыль не осела.'],['Нагреватель','Держит 70–80 °C.']]],
+ ['Насос','Разбавляем и качаем насосом','<p>По предварительному расчёту, на тонну арматуры уходит <b>около 0,5 кг</b> пыли.</p>',[['Отстойник','Осадок отделяется, раствор разбавляют водой.'],['Насос','Гонит раствор к кольцу под давлением.'],['Кран','Регулирует подачу, при необходимости перекрывает.'],['Труба с раствором','Ведёт раствор к кольцу с форсунками.']]],
+ ['Прокат','Арматура выходит горячей','<p>Эта линия на комбинате уже есть, её <b>не трогаем</b>.</p>',[['Прокатные валки','Сжимают раскалённую сталь и придают ей форму арматуры.'],['Труба закалки','Быстро охлаждает водой, арматура становится прочной.'],['Ролики','Ведут горячую арматуру к кольцу.']]],
+ ['Напыление','Напыляем раствор на горячую арматуру','<p>Сердце идеи: <b>одно кольцо с форсунками</b>. Оно стоит после закалки, так меньше риск повлиять на прочность.</p>',[['Кольцо','Охватывает арматуру и раздаёт раствор форсункам.'],['Форсунки','Распыляют мелкие капли со всех сторон.'],['Пульт','Подстраивает подачу под скорость арматуры.']]],
+ ['Сушка','Арматура сушит себя сама','<p>По предварительному расчёту, арматура 12 мм остывает при этом <b>примерно на 28 °C</b>. Впереди слой показан увеличенным.</p>',[['Ролики охлаждения','Держат арматуру, пока слой сохнет.'],['Защитный слой','Закрывает сталь от воды и воздуха.'],['Увеличенный образец','Только для объяснения, на заводе такого нет.']]],
+ ['Склад','Кладём на склад и сравниваем','<p>Это <b>ожидаемый результат</b>, опыт ещё не проведён. Главный вопрос: сколько слой выдержит под дождём.</p>',[['Навес','Закрывает арматуру от дождя.'],['Подкладки','Держат арматуру над сырой землёй.'],['Обычная арматура','Без защиты, для сравнения.'],['Арматура со слоем','По ней увидим, работает ли слой.']]]]},
+en:{aria:'3D model: dust, water-glass tank, pump, rolling mill, spray ring, drying and storage',nav:'Steps',load:'Loading the 3D model…',fail:'3D did not open on this device. You can still read the notes with the buttons below.',
+ play:'Play the steps',stop:'Stop',all:'Whole line',fs:'Full screen',fsx:'Exit',prev:'Back',next:'Next',start:'Start from step 1',over:'Whole line',step:n=>'Step '+n,isNew:'new equipment',isOld:'assumed already at the plant',none:'no new equipment needed',
+ allT:'From dust to a protective layer',allD:'<p><b>Turquoise numbers</b> are new equipment, <b>white</b> ones are assumed to be at the plant already. Turn the workshop or pick a step.</p>',
+ S:[['Dust','Collect the dust','<p>Dust piles up in the furnace filter. Most of it is <b>silicon oxide</b>, the raw material of glass.</p>',[['Filter','Catches the dust in the furnace smoke.'],['Hopper','Drops the collected dust down.'],['Cart','For gathering and moving spilled dust.'],['Dust pipe','Feeds the dust into the cooking tank.']]],
+ ['Water glass','Cook the water glass','<p>Silicon oxide dissolves in alkali and becomes <b>water glass</b>.</p>',[['Cooking tank','Dust turns into water glass here.'],['Water pipe','Feeds water into the tank.'],['Alkali','Dissolves the silicon oxide in the dust.'],['Stirrer','Turns so the dust does not settle.'],['Heater','Keeps it at 70–80 °C.']]],
+ ['Pump','Dilute it and pump it','<p>By a first estimate, one tonne of rebar takes <b>about 0.5 kg</b> of dust.</p>',[['Settling tank','Sediment separates, the solution is diluted with water.'],['Pump','Pushes the solution to the ring under pressure.'],['Valve','Sets the flow and shuts it off when needed.'],['Solution pipe','Carries the solution to the spray ring.']]],
+ ['Rolling','The rebar comes out hot','<p>This line is already at the plant. We <b>leave it alone</b>.</p>',[['Rolls','Squeeze red-hot steel into rebar.'],['Quench pipe','Cools it fast with water, which makes it strong.'],['Rollers','Carry the hot rebar to the ring.']]],
+ ['Spraying','Spray the solution on hot rebar','<p>The heart of the idea: <b>one spray ring</b>. It stands after quenching, to lower the risk of affecting strength.</p>',[['Spray ring','Surrounds the rebar and feeds the nozzles.'],['Nozzles','Spray fine drops from every side.'],['Control panel','Matches the flow to the speed of the rebar.']]],
+ ['Drying','The rebar dries itself','<p>By a first estimate, 12 mm rebar cools by <b>about 28 °C</b>. In front, the layer is shown enlarged.</p>',[['Cooling rollers','Hold the rebar while the layer dries.'],['Protective layer','Keeps water and air off the steel.'],['Enlarged sample','For explanation only, the plant has no such thing.']]],
+ ['Storage','Store it and compare','<p>This is the <b>expected result</b>; the experiment has not been run yet. The main question: how much rain the layer survives.</p>',[['Roof','Keeps rain off the rebar.'],['Supports','Hold the rebar above damp ground.'],['Plain rebar','No protection, for comparison.'],['Coated rebar','Shows whether the layer works.']]]]}};
+const T=TX[lang]||TX.uz;document.documentElement.lang=TX[lang]?lang:'uz';document.title=T.allT;
+$('stage').setAttribute('aria-label',T.aria);$('nav').setAttribute('aria-label',T.nav);$('msg').textContent=T.load;$('prev').textContent=T.prev;
+/* per step: is it new; per part: kind (0 at the plant, 1 new, 2 sample) and the pin position */
+const GEO=[
+[0,[0,-10.6,3,-2.9],[0,-10.35,1.5,-3.2],[0,-8.9,1.1,-2.5],[1,-7.2,3.5,-3.7]],
+[1,[1,-4.9,1.5,-2.1],[1,-5.9,3.4,-4.5],[1,-3.3,3.2,-2.9],[1,-4.6,3.7,-3.4],[1,-4.6,.15,-1.8]],
+[1,[1,.7,2.1,-2.9],[1,2.1,.9,-2.6],[1,2.75,1.2,-2.45],[1,1.6,3.55,-.9]],
+[0,[0,-10.2,3.5,3.2],[0,-6.9,2.4,3.2],[0,-3,1.45,3.2]],
+[1,[1,1.2,2.45,3.2],[1,1.2,.72,3.75],[1,3.1,1.5,1.6]],
+[0,[0,5,1.1,3.9],[1,7.4,2.1,7.1],[2,9.2,2,6.8]],
+[0,[0,9,3.6,-4],[0,9,.3,-2.4],[0,7.45,2.15,-3],[1,10.55,2.15,-3]]];
+const S=T.S.map((s,i)=>({n:s[0],y:GEO[i][0],t:s[1],d:s[2],l:s[3].map((l,k)=>[...l,...GEO[i][k+1]])}));
+let cur=-1,tour=false,since=0;const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('nav').innerHTML=`<button id="play">${T.play}</button><button data-i="-1">${T.all}</button>`+S.map((s,i)=>`<button data-i="${i}">${s.n}</button>`).join('');
+if(document.fullscreenEnabled){const b=document.createElement('button');b.id='fs';b.textContent=T.fs;$('nav').append(b);document.addEventListener('fullscreenchange',()=>b.textContent=document.fullscreenElement?T.fsx:T.fs)}
+$('tags').innerHTML=S.map((s,i)=>`<span hidden class="${s.y?'new':''}">${i+1}. ${s.n}</span>`).join('')+S.map(s=>s.l.map((l,k)=>`<span hidden class="pin${l[2]===1?' new':''}">${k+1}. ${l[0]}</span>`).join('')).join('');
+const tags=[...$('tags').children],pins=S.flatMap((s,i)=>s.l.map(l=>[i,...l.slice(3)]));
+let goal=()=>{};
+function fill(i){const s=S[i];$('t').textContent=s?s.t:T.allT;$('d').innerHTML=s?s.d:T.allD;
+ $('k').hidden=!s;if(s){$('k').textContent=`${T.step(i+1)}: ${s.y?T.isNew:i===5?T.none:T.isOld}`;$('k').className=s.y?'new':''}
+ $('q').innerHTML=s?s.l.map(x=>`<li class="${x[2]===1?'new':''}"><strong>${x[0]}</strong>${x[1]}</li>`).join(''):'';$('prev').hidden=!s;$('next').textContent=!s?T.start:i===6?T.over:T.next}
+function pick(i){cur=i;fill(i);since=performance.now();
+ document.querySelectorAll('[data-i]').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-pressed',on);if(on){const n=$('nav');n.scrollTo({left:i<0?0:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:still?'auto':'smooth'})}});goal(i)}
+function setTour(v){tour=v;$('play').textContent=v?T.stop:T.play}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='fs'){document.fullscreenElement?document.exitFullscreen():$('show').requestFullscreen().catch(()=>b.remove())}else if(b.id==='play'){setTour(!tour);if(tour)pick(Math.max(0,cur))}else{setTour(false);pick(+b.dataset.i)}};
+$('prev').onclick=()=>{setTour(false);pick(cur-1)};$('next').onclick=()=>{setTour(false);pick(cur===6?-1:cur+1)};
+/* phone: keep the text block as tall as its longest step, so the page below never jumps, and tell the page our height */
+let fitW=0;const fit=()=>{if(innerWidth===fitW)return;fitW=innerWidth;const b=$('do');b.style.minHeight='';if(innerWidth<=820){let m=0;for(let i=-1;i<7;i++){fill(i);m=Math.max(m,b.offsetHeight)}b.style.minHeight=m+'px';fill(cur)}
+ if(parent!==window)parent.postMessage({maket:'size',h:innerWidth<=820?$('show').offsetHeight:0},'*')};
+addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(()=>{fitW=0;fit()});
+pick(-1);fit();
+try{
+const st=$('stage'),R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;st.prepend(R.domElement);
+const BG=0x0b0a0f,W=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.3,120);W.background=new THREE.Color(BG);W.fog=new THREE.Fog(BG,34,74);
+const box=(a,b,c)=>new THREE.BoxGeometry(a,b,c),cyl=(a,b,h,n=32)=>new THREE.CylinderGeometry(a,b,h,n),ball=(r,n=20)=>new THREE.SphereGeometry(r,n,n),V=(x,y,z)=>new THREE.Vector3(x,y,z);
+// studiya yorug'ligi: metallda aks etadi
+{const E=new THREE.Scene();E.background=new THREE.Color(0x0c1114);const pl=(c,k,a,b,x,y,z)=>{const o=new THREE.Mesh(box(a,b,.1),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)}));o.position.set(x,y,z);o.lookAt(0,0,0);E.add(o)};
+ pl(0xfff1de,9,9,2,-6,8,5);pl(0xfff1de,7,9,1.6,5,9,-1);pl(0xbfdcff,4,3,8,11,3,3);pl(0xbfdcff,3,10,2,0,3,-11);pl(0xff7a35,3,3,1.5,-11,0,3);pl(0x39464d,1,30,30,0,-9,0);
+ const g=new THREE.PMREMGenerator(R);W.environment=g.fromScene(E,.035).texture;g.dispose()}
+W.add(new THREE.HemisphereLight(0xcfe0ee,0x2a2420,.55));
+const sun=new THREE.DirectionalLight(0xffe6c8,2.9);sun.position.set(-9,19,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-19,right:19,top:15,bottom:-15,far:50});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=3;W.add(sun);
+const fire=new THREE.PointLight(0xff6a22,30,11,2);fire.position.set(-10.2,2.3,5);W.add(fire);
+// takrorlanadigan shovqin teksturasi: kir, zang, beton
+const nT=(()=>{const n=256,f=new Float32Array(n*n);let amp=.5;for(const c of[8,16,32,64]){const L=Array.from({length:c*c},Math.random),s=n/c;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=x/s|0,Y=y/s|0;let u=x/s-X,v=y/s-Y;u=u*u*(3-2*u);v=v*v*(3-2*v);const q=(i,j)=>L[(j%c)*c+i%c];f[y*n+x]+=amp*((q(X,Y)*(1-u)+q(X+1,Y)*u)*(1-v)+(q(X,Y+1)*(1-u)+q(X+1,Y+1)*u)*v)}amp*=.55}
+ const d=new Uint8Array(n*n*4);f.forEach((v,i)=>{d.fill(Math.min(255,Math.max(0,(v/1.01-.5)*330+128)),i*4,i*4+3);d[i*4+3]=255});const t=new THREE.DataTexture(d,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t})();
+const U={uN:{value:nT},uT:{value:0},uR:{value:0}};
+const FX={
+ base:{c:'float g=N(vWp,.23);diffuseColor.rgb*=mix(.68,1.12,g);',r:'roughnessFactor=clamp(roughnessFactor+(g-.5)*.4,.06,1.);'},
+ floor:{c:'float g=N(vWp,.09)*.6+N(vWp,.41)*.4;diffuseColor.rgb*=mix(.6,1.25,g);vec2 q=abs(fract(vWp.xz/4.)-.5);diffuseColor.rgb*=1.-.35*smoothstep(.492,.498,max(q.x,q.y));float ln=(1.-smoothstep(.05,.07,abs(vWp.z-5.35)))+(1.-smoothstep(.05,.07,abs(vWp.z-.55)));ln*=step(abs(vWp.x),13.5)*step(.28,g);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.75,.47,.05),clamp(ln,0.,1.)*.8);',r:'roughnessFactor=clamp(.9-g*.62,.2,1.);'},
+ wall:{c:'float g=N(vWp,.12);float s=abs(fract(vWp.x*1.6)-.5)*2.;diffuseColor.rgb*=mix(.6,1.1,g)*mix(.55,1.,smoothstep(.12,.4,s));',r:''},
+ bar:{c:'float x=vWp.x;vec3 mp=vWp-vec3(uT*1.5,0.,0.);float g=N(mp,.9);float h=x<-7.9?1.:x<-5.8?mix(1.,.5,(x+7.9)/2.1):x<1.2?mix(.5,.36,(x+5.8)/7.):max(0.,.36*(1.-(x-1.2)/2.2));float ct=smoothstep(1.1,1.6,x);diffuseColor.rgb=mix(mix(vec3(.16,.11,.09),vec3(.3,.2,.16),g),vec3(.5,.6,.63),ct);',r:'roughnessFactor=mix(.6+g*.3,.16+g*.1,ct);',m:'metalnessFactor=mix(.35,.85,ct);',e:'totalEmissiveRadiance+=mix(vec3(.5,.018,.002),vec3(3.6,.85,.13),h*h)*pow(h,2.)*(.62+.55*g)*1.35;'},
+ rust:{c:'float g=N(vWp,.55)*.6+N(vWp,1.9)*.4;float k=smoothstep(g-.1,g+.12,uR*1.15-.06);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.085,.02,.007),vec3(.33,.095,.024),N(vWp,2.7)),k);',r:'roughnessFactor=mix(roughnessFactor,.95,k);',m:'metalnessFactor*=1.-k;'},
+ flow:{c:'float s=N(vec3(vUv2.x*9.-uT*.55,0.,vUv2.y),.5);diffuseColor.rgb*=mix(.45,1.7,s);',r:'',e:'totalEmissiveRadiance+=vec3(.02,.2,.21)*s;'},
+ liq:{c:'vec2 q=vWp.xz-vec2(-4.6,-3.4);float l=length(q),a=atan(q.y,q.x)-uT*1.3+l*2.2;float s=N(vec3(cos(a)*l,0.,sin(a)*l),.55);diffuseColor.rgb*=mix(.5,1.6,s);',r:'roughnessFactor=.08+.2*s;',e:'totalEmissiveRadiance+=vec3(.01,.11,.12)*s;'}};
+const M=(c,o={},fx='base')=>{const m=new THREE.MeshStandardMaterial({color:c,roughness:.6,metalness:.1,...o}),f=FX[fx];
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;varying vec2 vUv2;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWp=(modelMatrix*wq).xyz;vUv2=uv;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;varying vec2 vUv2;uniform sampler2D uN;uniform float uT,uR;float N(vec3 p,float k){return texture2D(uN,vec2(p.x+p.y*.71,p.z+p.y*.63)*k).r;}').replace('#include <color_fragment>','#include <color_fragment>\n'+f.c).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n'+f.r).replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n'+(f.m||'')).replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n'+(f.e||''))};
+ m.customProgramCacheKey=()=>fx;return m};
+const m={steel:M(0xaab6bb,{metalness:.9,roughness:.3}),dark:M(0x2b3439,{metalness:.55,roughness:.5}),cu:M(0xc9571c,{metalness:.25,roughness:.38}),waste:M(0x9a9b98,{roughness:1,metalness:0}),white:M(0xdfe3e0,{metalness:.35,roughness:.3}),wall:M(0xb9c3c2,{metalness:.5,roughness:.45}),yellow:M(0xe3a21a,{metalness:.2,roughness:.42}),pad:M(0x4a555b,{roughness:.8}),floor:M(0x59636a,{metalness:.05},'floor'),hall:M(0x3c4a52,{metalness:.35,roughness:.6},'wall'),quench:M(0x3f8c9a,{metalness:.7,roughness:.25}),bar:M(0xffffff,{},'bar'),rust:M(0xaab6bb,{metalness:.9,roughness:.32},'rust'),flow:M(0x2fb5ba,{metalness:.3,roughness:.14},'flow'),liq:M(0x2fb5ba,{metalness:.1,roughness:.1},'liq')};
+const lamp=new THREE.MeshBasicMaterial({color:new THREE.Color(0xfff0d8).multiplyScalar(2.2)}),win=new THREE.MeshBasicMaterial({color:0x6f93a8}),hot=new THREE.MeshBasicMaterial({color:new THREE.Color(0xff5a14).multiplyScalar(1.8)});
+const film=new THREE.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'varying vec3 n,v;void main(){float f=pow(1.-abs(dot(normalize(n),normalize(v))),1.7);gl_FragColor=vec4(mix(vec3(.3,.8,.84),vec3(.85,1.,1.),f),.1+.5*f);}'});
+const add=(g,geo,mat,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);g.add(o);return o};
+const dyn=(g,x,y,z)=>{const o=new THREE.Group();o.position.set(x,y,z);o.userData.dyn=1;g.add(o);return o};
+const spin=[],P=[],G=[],LZ=3.2,BY=1.25,H=Math.PI/2;
+const at=[[-10.5,-3.4],[-4.6,-3.4],[1.2,-3.4],[-9,LZ],[1.2,LZ],[7,LZ],[9,-3.6]];
+S.forEach((s,i)=>{const g=new THREE.Group();g.position.set(at[i][0],0,at[i][1]);W.add(g);G.push(g);P.push(V(at[i][0],.42,at[i][1]))});
+const pad=(g,a,b)=>{add(g,box(a,.12,b),m.pad,0,.03,0);for(const s of[-1,1])add(g,box(a,.125,.07),m.yellow,0,.032,s*(b/2-.06))};
+const pipe=(pts,mat,r)=>{const o=add(W,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V(...p)),false,'catmullrom',.06),110,r,14),mat);for(const p of pts.slice(1,-1)){const q=add(W,ball(r*1.35,12),m.steel,...p)}return o};
+{ // sex binosi
+ const f=add(W,new THREE.PlaneGeometry(90,60),m.floor,0,0,6,-H);add(W,box(40,6.2,.2),m.hall,0,3.1,-7.6);add(W,box(40,.5,.3),m.dark,0,.25,-7.45);
+ for(let k=0;k<9;k++){add(W,box(3.1,1.15,.08),win,-16+k*4,4.9,-7.47);for(const d of[-1.02,0,1.02])add(W,box(.07,1.2,.14),m.dark,-16+k*4+d,4.9,-7.43)}
+ for(let k=0;k<6;k++){const x=-18+k*7.2;add(W,box(.5,7,.1),m.dark,x,3.5,-7);add(W,box(.5,7,.1),m.dark,x,3.5,-6.55);add(W,box(.1,7,.4),m.dark,x,3.5,-6.78)}
+ add(W,box(40,.45,.35),m.yellow,0,6.5,-6.7);
+ for(const x of[-13,-4.5,4.5,13]){add(W,box(1.7,.12,.5),m.dark,x,6.15,-6.3);add(W,box(1.5,.05,.36),lamp,x,6.07,-6.3)}}
+{ // filtr
+ const g=G[0];pad(g,5,4);add(g,box(2.6,1.7,1.9),m.wall,-.5,2.6,-.5);add(g,box(2.8,.12,2.1),m.dark,-.5,3.5,-.5);add(g,box(2.8,.12,2.1),m.dark,-.5,1.72,-.5);for(let k=0;k<4;k++)add(g,box(.14,1.75,.14),m.dark,-.5+(k%2?1.2:-1.2),.88,-.5+(k>1?.85:-.85));
+ for(const x of[-1.15,.15]){add(g,cyl(.72,.15,.85,4),m.steel,x,1.25,-.5,0,Math.PI/4);add(g,new THREE.ConeGeometry(.7,.55,28),m.waste,x,.36,-.5)}for(let k=0;k<7;k++)add(g,box(.2,1.3,.08),m.steel,-1.5+k*.335,2.6,.47);
+ add(g,cyl(.3,.36,3.2),m.steel,-2,4.4,-.9);for(const y of[3.6,4.6,5.6])add(g,cyl(.36,.36,.08),m.dark,-2,y,-.9);add(g,box(1.5,.07,.5),m.dark,-.4,1.72,.85);for(let k=0;k<5;k++)add(g,box(.04,.6,.04),m.yellow,-1.1+k*.35,2.02,1.07);add(g,box(1.5,.04,.05),m.yellow,-.4,2.32,1.07);
+ add(g,box(1.1,.6,.85),m.yellow,1.6,.42,.9);add(g,new THREE.ConeGeometry(.5,.34,24),m.waste,1.6,.88,.9)}
+{ // reaktor
+ const g=G[1];pad(g,4,4);const mt=M(0xaab6bb,{metalness:.9,roughness:.28,side:THREE.DoubleSide});add(g,new THREE.CylinderGeometry(1.35,1.35,2.3,56,1,true,.55,Math.PI*2-1.5),mt,0,1.45,0);for(const y of[.5,2.5])add(g,new THREE.TorusGeometry(1.37,.05,10,56,Math.PI*2-1.5),m.dark,0,y,0,H,0,-H+1.5+.55-.05).rotation.set(H,0,.0+H-.55-(Math.PI*2-1.5)+0);
+ add(g,cyl(1.45,1.45,.2,48),m.dark,0,.25,0);const lq=add(g,cyl(1.3,1.3,1.5,56),m.liq,0,1.12,0);
+ add(g,box(3,.16,.34),m.dark,0,2.78,0);add(g,cyl(.3,.3,.75),m.cu,0,3.22,0);add(g,cyl(.33,.33,.08),m.dark,0,3.62,0);for(const x of[-1.45,1.45])add(g,box(.12,2.7,.3),m.dark,x,1.4,0);
+ const a=dyn(g,0,1.95,0);add(a,cyl(.06,.06,1.6),m.steel);add(a,box(2.1,.1,.24),m.steel,0,-.03,0,.35);add(a,box(.24,.1,2.1),m.steel,0,-.03,0,0,0,.35);spin.push([a,'y',1.5]);
+ for(let k=0;k<4;k++)add(g,box(.42,.1,.1),hot,-.9+k*.6,.17,1.5)}
+{ // idish va nasos
+ const g=G[2];pad(g,4,4);add(g,cyl(.95,.95,2.3,48),m.white,-.5,1.45,-.5);const d=add(g,new THREE.SphereGeometry(.95,40,12,0,Math.PI*2,0,H),m.white,-.5,2.6,-.5);d.scale.y=.35;for(const y of[.45,1.5,2.55])add(g,cyl(.98,.98,.09,48),m.steel,-.5,y,-.5);add(g,cyl(1.02,1.02,.22,48),m.dark,-.5,.2,-.5);add(g,box(.16,1.5,.08),m.flow,-.15,1.45,.42);
+ add(g,cyl(.36,.36,.85),m.cu,.98,.58,.7,0,0,H);for(let k=0;k<5;k++)add(g,cyl(.4,.4,.05),m.cu,.7+k*.14,.58,.7,0,0,H);add(g,cyl(.5,.5,.24),m.steel,.4,.58,.7,0,0,H);add(g,box(1.6,.18,.85),m.dark,.8,.17,.7)}
+pipe([[-9.9,1.1,-3.9],[-7.3,1.1,-3.9],[-7.2,3.3,-3.7],[-5.5,3.3,-3.5],[-5.4,2.5,-3.4]],m.steel,.13);pipe([[-3.3,.7,-3.9],[-1.9,.7,-3.9],[-.2,.7,-3.9]],m.flow,.11);
+pipe([[1.6,.75,-2.7],[1.6,.75,-1.6],[1.6,3.4,-1.4],[1.5,3.4,1.6],[1.2,3.4,LZ],[1.2,2.4,LZ]],m.flow,.12);
+{ // prokat stani va toblash
+ const g=G[3];pad(g,7.2,3.2);for(const x of[-2.2,-.5]){for(const z of[-.85,.85]){add(g,box(.62,2.8,.36),m.cu,x,1.5,z);add(g,box(.3,1.5,.4),m.dark,x,BY,z)}add(g,box(.74,.36,2.2),m.cu,x,3,0);add(g,cyl(.11,.11,.6),m.steel,x,3.4,-.5);add(g,cyl(.11,.11,.6),m.steel,x,3.4,.5);
+  for(const s of[-1,1]){const r=dyn(g,x,BY+s*.43,0);add(r,cyl(.3,.3,1.4,40),m.steel,0,0,0,H);add(r,cyl(.16,.16,2.5,20),m.steel,0,0,0,H);for(const a of[0,H,Math.PI,-H])add(r,box(.07,.07,.12),m.dark,Math.cos(a)*.22,Math.sin(a)*.22,.71);spin.push([r,'z',s*2.6])}}
+ add(g,cyl(.36,.36,2.2,36),m.quench,2.1,BY,0,0,0,H);for(const x of[1.1,2.1,3.1]){add(g,cyl(.45,.45,.14,36),m.steel,x,BY,0,0,0,H);add(g,box(.18,BY,.5),m.dark,x,BY/2,0)}for(const x of[1.6,2.6]){add(g,cyl(.08,.08,.9),m.steel,x,BY+.6,0);add(g,cyl(.16,.16,.1),m.yellow,x,BY+1.05,0)}}
+const noz=[];{ // purkagich halqasi
+ const g=G[4];pad(g,3,3.2);add(g,new THREE.TorusGeometry(1,.14,20,72),m.cu,0,BY,0,0,H);for(const s of[-1,1])add(g,new THREE.TorusGeometry(1,.05,10,72),m.steel,s*.14,BY,0,0,H);add(g,box(.6,.34,1.2),m.dark,0,.2,0);
+ for(let k=0;k<8;k++){const a=k*Math.PI/4+.39;noz.push(a);const c=Math.cos(a),s=Math.sin(a);const o=add(g,cyl(.1,.045,.26,16),m.steel,0,BY+s*.78,c*.78);o.quaternion.setFromUnitVectors(V(0,1,0),V(0,s,c))}}
+const ribG=new THREE.TorusGeometry(.13,.03,8,16,Math.PI*.86);
+const bundle=(g,len,r,mat,n)=>{const I=new THREE.InstancedMesh(ribG,mat,n*2),o=new THREE.Object3D();for(let k=0;k<n;k++)for(const s of[0,1]){o.position.set((k+.5)/n*len-len/2,0,0);o.rotation.set(s*Math.PI,H,0,'XYZ');o.rotateX(0);o.scale.setScalar(r/.13);o.updateMatrix();const t=new THREE.Matrix4().makeShear(0,0,0,0,0,0);I.setMatrixAt(k*2+s,o.matrix)}g.add(I);return I};
+{ // sovitish stoli va kattalashtirilgan kesim
+ const g=G[5];pad(g,5.4,3.2);for(const x of[-2,-1,0,1,2]){const r=dyn(g,x,BY-.29,0);add(r,cyl(.16,.16,1.3,24),m.steel,0,0,0,H);spin.push([r,'z',-3]);for(const z of[-.75,.75])add(g,box(.16,BY-.2,.12),m.dark,x,(BY-.2)/2,z)}
+ const q=new THREE.Group();q.position.set(1.2,1.35,3.9);q.rotation.y=.18;g.add(q);add(q,cyl(.5,.5,3.2,48),m.steel,0,0,0,0,0,H);for(let k=0;k<9;k++)for(const s of[0,1])add(q,new THREE.TorusGeometry(.5,.075,10,30,Math.PI*.9),m.steel,-1.4+k*.35,0,0,s*Math.PI,H+.35);
+ const fs=add(q,new THREE.CylinderGeometry(.66,.66,2,56,1,true),film,-.6,0,0,0,0,H);fs.userData.keep=1;for(const x of[-1.2,1.2]){add(q,box(.2,.9,1),m.dark,x,-.9,0);add(q,box(.5,.1,1.4),m.dark,x,-1.3,0)}}
+{ // ombor
+ const g=G[6];pad(g,6.6,4.6);const stack=(x,mat,cover)=>{for(let r=0;r<4;r++)for(let k=0;k<5-r;k++){const X=x+(k-(4-r)/2)*.43,Y=.42+r*.37;add(g,cyl(.18,.18,3.5,18),mat,X,Y,0,H);for(let j=0;j<13;j++)add(g,new THREE.TorusGeometry(.18,.028,5,14),mat,X,Y,-1.62+j*.27,0,.35);if(cover){const c=add(g,new THREE.CylinderGeometry(.215,.215,3.45,18,1,true),film,X,Y,0,H);c.userData.keep=1}}for(const z of[-1.1,1.1]){add(g,box(2.6,.16,.2),m.dark,x,.16,z);for(const s of[-1,1])add(g,box(.1,1.5,.14),m.yellow,x+s*1.22,.85,z)}};
+ stack(-1.55,m.rust);stack(1.55,m.steel,true);for(const x of[-3.1,3.1])for(const z of[-2,2])add(g,box(.14,z<0?3.6:3.2,.14),m.dark,x,z<0?1.8:1.6,z);const rf=add(g,box(6.7,.08,2.4),m.hall,0,3.5,-1.1,.1)}
+// armatura: harorat rangi shaderda
+add(W,cyl(.13,.13,28,20),m.bar,-.3,BY,LZ,0,0,H);const SP=.3,ribs=new THREE.InstancedMesh(new THREE.TorusGeometry(.132,.026,6,18),m.bar,71);{const o=new THREE.Object3D();for(let k=0;k<71;k++){o.position.set(-7.6+k*SP,BY,LZ);o.rotation.set(0,H+.42,0);o.updateMatrix();ribs.setMatrixAt(k,o.matrix)}}ribs.frustumCulled=false;ribs.userData.dyn=1;W.add(ribs);
+for(const x of[-4.4,-3,-1.6,-.4]){const r=dyn(W,x,BY-.29,LZ);add(r,cyl(.15,.15,1,24),m.steel,0,0,0,H);spin.push([r,'z',-3]);for(const z of[-.6,.6])add(W,box(.14,BY-.2,.12),m.dark,x,(BY-.2)/2,LZ+z)}
+// ishchilar, xomashyo va yo'nalish strelkalari
+const vest=M(0xe8641b,{roughness:.85,metalness:0}),cloth=M(0x24384a,{roughness:.9,metalness:0}),skin=M(0xc58f6c,{roughness:.7,metalness:0}),sack=M(0xe6e0cf,{roughness:.95,metalness:0});const move=[];
+const man=(x,y,z,ry,act)=>{const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;W.add(g);for(const s of[-1,1]){add(g,cyl(.1,.085,.8,14),cloth,s*.13,.42,0);add(g,box(.17,.1,.3),m.dark,s*.13,.05,.05)}
+ add(g,cyl(.25,.2,.62,18),vest,0,1.12,0).scale.z=.72;add(g,cyl(.255,.245,.06,18),m.yellow,0,1.1,0).scale.z=.74;add(g,cyl(.07,.08,.12,12),skin,0,1.48,0);add(g,ball(.135,18),skin,0,1.62,0);add(g,new THREE.SphereGeometry(.165,20,10,0,Math.PI*2,0,H),m.yellow,0,1.65,0);add(g,cyl(.2,.2,.025,20),m.yellow,0,1.655,.04);
+ const A=dyn(g,0,1.36,0);for(const s of[-1,1]){add(A,cyl(.065,.055,.56,12),vest,s*.26,-.14,.2,-1.05);add(A,ball(.065,10),skin,s*.24,-.29,.45)}move.push([A,act]);return A};
+{const A=man(-7.75,0,-2.3,-H-.15,'dig');add(A,cyl(.025,.025,1.3,8),m.dark,0,-.35,.55,1.15);add(A,box(.3,.04,.36),m.steel,0,-.62,1.2,.3)
+ add(W,box(1.5,1.35,1.4),m.dark,-2.55,.68,-2.5);for(let k=0;k<3;k++)add(W,box(.5,.1,1.1),m.steel,-1.65+k*.22,1.1-k*.4,-2.5);
+ const B=man(-2.75,1.35,-2.55,-H-.3,'pour');const q=add(B,box(.42,.62,.3),sack,0,-.28,.62,1.25);
+ for(const[x,z]of[[-2,-1.1],[-2.5,-1]])add(W,box(.5,.3,.7),sack,x,.16,z,0,x);add(W,box(.5,.3,.7),sack,-2.25,.45,-1.05,0,.3);
+ pipe([[-6.6,0,-4.9],[-6.6,3.3,-4.9],[-5.2,3.3,-4.1],[-5.2,2.9,-4.05]],m.quench,.1);add(W,cyl(.06,.075,1.1,12),m.liq,-5.2,2.35,-4.05);
+ add(W,cyl(.05,.05,1,10),m.dark,2.75,.5,-2.45);const vl=dyn(W,2.75,1.1,-2.45);add(vl,new THREE.TorusGeometry(.2,.03,8,24),m.cu,0,0,0,H);add(vl,box(.38,.03,.04),m.cu);add(vl,box(.04,.03,.38),m.cu);spin.push([vl,'y',.9]);man(3.3,0,-2.35,-H,'turn');
+ add(W,box(.9,.9,.35),m.white,3.1,.75,1.55);add(W,box(.8,.35,.3),m.dark,3.1,1.3,1.5,.5);man(3.1,0,.95,0,'press');
+ const C=man(12.9,0,-2.2,-H-.35,'note');add(C,box(.34,.03,.46),sack,0,-.25,.55,.5)}
+const shp=new THREE.Shape([[-.28,-.3],[.06,-.3],[.34,0],[.06,.3],[-.28,.3],[0,0]].map(a=>new THREE.Vector2(...a)));
+const ways=[[[[-10.5,-.95],[-5,-.95],[0,-.95],[1.1,-.5],[1.2,1.3]],0x2fd6da,15],[[[-13,5.0],[-6,5.0],[2,5.0],[5.6,5.0]],0xffa63a,19],[[[11.6,3.3],[11.7,1.6],[11,.2],[9.2,-.7]],0xffa63a,7]].map(([p,c,n])=>{const cv=new THREE.CatmullRomCurve3(p.map(a=>V(a[0],.03,a[1])),false,'catmullrom',.3),I=new THREE.InstancedMesh(new THREE.ShapeGeometry(shp),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}),n);I.frustumCulled=false;I.userData.st=I.userData.dyn=1;W.add(I);return[cv,I,n]}),wo=new THREE.Object3D();
+const flowWays=t=>{for(const[c,I,n]of ways){for(let k=0;k<n;k++){const u=((k+t*.55)/n)%1,p=c.getPointAt(u),d=c.getTangentAt(u);wo.position.copy(p);wo.rotation.set(-H,0,Math.atan2(-d.z,d.x));wo.scale.setScalar(Math.min(1,u*9,(1-u)*9)+.001);wo.updateMatrix();I.setMatrixAt(k,wo.matrix)}I.instanceMatrix.needsUpdate=true}};
+// harakatsiz qismlarni birlashtirish: eski videokartaga yengil
+{W.updateMatrixWorld(true);const by=new Map(),rm=[];W.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;for(let p=o;p;p=p.parent)if(p.userData.dyn)return;if(!by.has(o.material))by.set(o.material,[]);by.get(o.material).push(o);rm.push(o)});
+ for(const[mat,L]of by){const gs=L.map(o=>{const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();return g.applyMatrix4(o.matrixWorld)}),n=gs.reduce((s,g)=>s+g.attributes.position.count,0),out=new THREE.BufferGeometry();
+  for(const[a,k]of[['position',3],['normal',3],['uv',2]]){const A=new Float32Array(n*k);let i=0;for(const g of gs){A.set(g.attributes[a].array,i);i+=g.attributes[a].array.length}out.setAttribute(a,new THREE.BufferAttribute(A,k))}
+  const o=new THREE.Mesh(out,mat);o.userData.st=1;const solid=mat.isMeshStandardMaterial;o.receiveShadow=solid;o.castShadow=solid&&mat!==m.floor&&mat!==m.hall;o.renderOrder=mat===film?2:0;W.add(o)}
+ rm.forEach(o=>{o.parent.remove(o);o.geometry.dispose()});W.traverse(o=>{if(o.isMesh&&!o.userData.st)o.castShadow=o.receiveShadow=true})}
+// bosish uchun ko'rinmas qutilar
+const HB=[[5,5.6,4],[4,3.8,4],[4,3.4,4],[7.2,3.4,3.2],[3,3,3.2],[5.4,2.4,5],[6.6,3.7,4.6]],hits=HB.map((b,i)=>{const o=new THREE.Mesh(box(...b));o.position.set(at[i][0],b[1]/2,at[i][1]+(i===5?1:0));o.userData.i=i;o.updateMatrixWorld();return o});
+// zarralar: hammasi videokartada hisoblanadi
+const pts=(n,f,vs,fs,bl)=>{const g=new THREE.BufferGeometry(),A=new Float32Array(n*3),B=new Float32Array(n);for(let k=0;k<n;k++){const a=f(k);A.set(a,k*3);B[k]=Math.random()}g.setAttribute('position',new THREE.BufferAttribute(A,3));g.setAttribute('s',new THREE.BufferAttribute(B,1));const u={uT:U.uT,uP:{value:600}};const o=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:bl||THREE.NormalBlending,vertexShader:'attribute float s;uniform float uT,uP;varying float a;varying float r;'+vs,fragmentShader:'varying float a;varying float r;void main(){vec2 q=gl_PointCoord-.5;float d=length(q)*2.;if(d>1.)discard;'+fs+'}'}));o.frustumCulled=false;o.renderOrder=3;W.add(o);return o};
+const steam=pts(90,k=>k%3?[1.7+Math.random()*4.2,BY,LZ]:[-5.6+Math.random()*.5,BY,LZ],'void main(){float u=fract(uT*.22+s*7.3);vec3 p=position;p.x+=u*.9+sin(uT*.7+s*40.)*.15;p.y+=.1+u*(1.5+s);p.z+=sin(s*50.+uT*.5)*(.15+u*.5);vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=min(220.,uP*(.28+u*1.15)/-v.z);a=smoothstep(0.,.15,u)*(1.-u)*(1.-u);r=s;}','float f=1.-d;gl_FragColor=vec4(.86,.92,.95,a*f*f*.3);');
+const spray=pts(520,k=>[noz[k%8],Math.random(),Math.random()],'void main(){float u=fract(uT*1.9+s);float c=cos(position.x),z=sin(position.x);float d=mix(.66,.14,u);vec3 p=vec3(1.2+(position.y-.5)*.75*u,1.25+z*d+(position.z-.5)*.22*u*c,3.2+c*d-(position.z-.5)*.22*u*z);p.y-=u*u*.03;vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=max(1.5,uP*.042/-v.z);a=.9-.4*u;r=s;}','gl_FragColor=vec4(mix(vec3(.35,.85,.9),vec3(.9,1.,1.),r),a*(1.-d*.6));');
+const spark=pts(46,k=>[k%2?-11.2:-9.5,BY,LZ],'void main(){float u=fract(uT*1.1+s*9.);float t=s*43.;vec3 p=position+vec3(cos(t)*.5+.9,1.3+sin(t*2.)*.7,sin(t)*1.3)*u;p.y-=u*u*2.2;vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=max(1.5,uP*.05*(1.-u)/-v.z);a=1.-u;r=s;}','gl_FragColor=vec4(1.,.55+.35*r,.2,a*(1.-d));',THREE.AdditiveBlending);
+const fall=(n,x,y0,y1,z,r,c)=>pts(n,()=>[x+(Math.random()-.5)*r,y0,z+(Math.random()-.5)*r],`void main(){float u=fract(uT*.9+s*11.);vec3 p=position;p.y-=u*u*${(y0-y1).toFixed(2)};vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=max(1.5,uP*.085/-v.z);a=.85;r=s;}`,`gl_FragColor=vec4(${c}*(.75+.3*r),a*(1.-d*d));`);
+const falls=[fall(70,-11.65,1.2,.55,-3.9,.3,'vec3(.72,.72,.7)'),fall(70,-10.35,1.2,.55,-3.9,.3,'vec3(.72,.72,.7)'),fall(110,-5.4,2.6,1.9,-3.4,.22,'vec3(.72,.72,.7)'),fall(110,-3.62,2.62,1.9,-2.85,.26,'vec3(.98,.97,.92)')];
+// issiq metall atrofidagi nur
+{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);
+ const gl=(X,Y,Z,w,h,col,o)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,color:col,opacity:o,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));s.position.set(X,Y,Z);s.scale.set(w,h,1);W.add(s)};
+ gl(-13,BY,LZ,4.5,2.6,0xff5a18,.5);gl(-10.4,BY,LZ,4.5,2.6,0xff5a18,.5);gl(-3,BY,LZ,6,1.3,0xff3a10,.16);gl(-4.6,1.9,-3.4,4,2.6,0x2fd0d4,.13);for(const x of[-13,-4.5,4.5,13])gl(x,6,-6,5,2.6,0xffe2b8,.3)}
+// kamera
+let w=1,h=1,off=0;const c0={x:0,y:1,z:0,D:still?30:46,az:still?.16:-.5,el:still?.46:.16},c1={...c0},cv={x:0,y:0,z:0,D:0,az:0,el:0};let lag=1,touched=-1e9;
+const wide=()=>Math.max(1,1.78/(w/h));
+const view=[[3.2,11.5,.34,.3],[1.5,9.5,.3,.5],[1.4,10.5,.42,.4],[1.4,11.5,-.42,.26],[1.25,7.4,.62,.24],[1.1,9.6,-.3,.3],[1.3,10.5,.16,.36]];
+goal=i=>{lag=i<0?1.1:.85;if(i<0)Object.assign(c1,{x:0,y:1.1,z:0,D:(w>820?34:28.5)*wide(),az:.16,el:.42});else{const p=P[i],q=view[i];Object.assign(c1,{x:p.x+(i===5?.8:0),y:q[0],z:p.z+(i===5?1.6:0),D:q[1]*Math.min(1.5,wide()),az:q[2],el:q[3]})}};
+const steps=[1.5,1.25,1,.8,.65];let qi=0;const size=()=>{const r=Math.min(devicePixelRatio,steps[qi]);R.setPixelRatio(r);R.setSize(w,h,false);for(const o of[steam,spray,spark,...falls])o.material.uniforms.uP.value=h*r/(2*Math.tan(cam.fov*Math.PI/360))};
+new ResizeObserver(()=>{w=st.clientWidth;h=st.clientHeight;cam.aspect=w/h;cam.updateProjectionMatrix();size();goal(cur);if(still)Object.assign(c0,c1)}).observe(st);
+let moved=0;const fing=new Map(),lim=()=>{c1.D=Math.min(50*wide(),Math.max(5,c1.D));c1.az=Math.min(1.25,Math.max(-1.25,c1.az));c1.el=Math.min(1.3,Math.max(.08,c1.el));lag=.16;touched=performance.now()};
+st.onpointerdown=e=>{fing.set(e.pointerId,[e.clientX,e.clientY]);moved=0;st.setPointerCapture(e.pointerId)};
+st.onpointermove=e=>{const a=fing.get(e.pointerId);if(!a)return;if(fing.size===2){const o=[...fing].find(q=>q[0]!==e.pointerId)[1];c1.D*=Math.hypot(a[0]-o[0],a[1]-o[1])/Math.max(20,Math.hypot(e.clientX-o[0],e.clientY-o[1]));moved=99}else{const x=e.clientX-a[0],y=e.clientY-a[1];moved+=Math.abs(x)+Math.abs(y);c1.az-=x*.006;c1.el+=y*.004}fing.set(e.pointerId,[e.clientX,e.clientY]);if(moved>6)lim()};
+const ray=new THREE.Raycaster();
+st.onpointerup=e=>{fing.delete(e.pointerId);if(moved>6)return;const r=st.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);const x=ray.intersectObjects(hits)[0];if(x){setTour(false);pick(x.object.userData.i)}};
+st.onpointercancel=e=>fing.delete(e.pointerId);
+st.addEventListener('wheel',e=>{if(!e.ctrlKey&&!document.fullscreenElement)return; /* plain wheel belongs to the page around the model */e.preventDefault();c1.D*=1+e.deltaY*.001;lim()},{passive:false});
+let live=0;const top=[6.3,4,3.5,3.9,4,2.3,4.1],v=V(0,0,0);let last=performance.now(),clock=0,seen=true,run=false,acc=0,cnt=0;
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen&&!run){run=true;last=performance.now();requestAnimationFrame(frame)}}).observe(st);
+function frame(now){if(!seen){run=false;return}requestAnimationFrame(frame);const raw=now-last,dt=Math.max(0,Math.min(.05,raw/1000));last=now;const go=!still||tour;if(go)clock+=dt;
+ if(raw>0&&raw<250){acc+=raw;if(++cnt===45){if(acc/cnt>23&&qi<steps.length-1){while(steps[++qi]>=devicePixelRatio&&qi<steps.length-1);size()}acc=cnt=0}}
+ if(tour&&now-since>9000)pick((cur+1)%7);
+ if(still)Object.assign(c0,c1);else for(const k in c0){const o=2/lag,x=o*dt,e=1/(1+x+.48*x*x+.235*x*x*x),d=c0[k]-c1[k],t=(cv[k]+o*d)*dt;cv[k]=(cv[k]-o*t)*e;c0[k]=c1[k]+(d+t)*e}
+ const calm=still?0:Math.min(1,Math.max(0,(now-touched-2500)/2500)),az=c0.az+Math.sin(clock*.16)*.09*calm,D=c0.D*(tour?1-.1*Math.min(1,(now-since)/9000):1),el=c0.el+Math.sin(clock*.11)*.02*calm;
+ {const g=w>820?(cur<0?-.15:-.13):0;off+=(g-off)*(still?1:1-Math.exp(-dt*3));cam.setViewOffset(w,h,off*w,0,w,h)}
+ cam.position.set(c0.x+D*Math.cos(el)*Math.sin(az),c0.y+D*Math.sin(el),c0.z+D*Math.cos(el)*Math.cos(az));cam.lookAt(c0.x,c0.y,c0.z);
+ W.fog.near=D+8;W.fog.far=D+44;
+ if(go)for(const[o,a,s]of spin)o.rotation[a]+=dt*s;
+ U.uT.value=still&&!tour?3.3:clock;ribs.position.x=(clock*1.5)%SP;U.uR.value=still&&!tour?1:Math.min(1,(clock%14)/9);
+ flowWays(U.uT.value);for(const[o,a]of move){const t=U.uT.value;o.rotation.x=a==='dig'?.15+.4*Math.sin(t*2.4):a==='pour'?.12+.07*Math.sin(t*2):a==='press'?.05*Math.sin(t*5):a==='note'?-.1+.04*Math.sin(t*2):.05;if(a==='turn'||a==='dig')o.rotation.y=.18*Math.sin(t*2.4+1)}
+ fire.intensity=30+5*Math.sin(clock*11)*Math.sin(clock*3.7);
+ R.render(W,cam);if(!live){live=1;parent!==window&&parent.postMessage({maket:'live'},'*')}
+ const put=[],edge=cur>=0&&w>820?$('do').offsetLeft+$('do').offsetWidth+10:6;
+ tags.forEach((s,i)=>{const q=i<7?null:pins[i-7];if(q)v.set(q[1],q[2],q[3]);else v.set(P[i].x,top[i],P[i].z);v.project(cam);const show=v.z<1&&Math.abs(v.x)<1.02&&Math.abs(v.y)<1.05&&(q?q[0]===cur:cur<0&&w>820);if(s.hidden===show)s.hidden=!show;if(show){const b=s.offsetWidth,x=Math.min(w-b-6,Math.max(edge,(v.x+1)/2*w-b/2));let y=Math.max(4,(1-v.y)/2*h-(q?44:28));if(q){for(let n=0;n<4;n++){const c=put.find(c=>x<c[0]+c[2]+4&&c[0]<x+b+4&&Math.abs(y-c[1])<32);if(!c)break;y=c[1]>40?c[1]-34:c[1]+34}put.push([x,y,b])}s.style.transform=`translate(${x}px,${y}px)`}})}
+$('msg').remove();
+}catch(e){console.warn(e);const q=$('msg');if(q)q.textContent=T.fail}
+}</script></body></html>

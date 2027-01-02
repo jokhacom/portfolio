@@ -61,6 +61,30 @@ window.SITE = {
       ]
     },
     {
+      slug: 'uzmetkombinat', tile: { o: 5, f: 47, pos: '47% 50%' }, title: { ru: 'Пыль против ржавчины', en: 'Dust Against Rust', uz: 'Chang zangga qarshi' }, tab: 'study', featured: true, cover: 'img/uzmetkombinat/cover.jpg',
+      status: { ru: 'Инновационный хакатон ТГТУ и АО «Узметкомбинат» · 2027 · идея, опыт впереди', en: 'Innovation hackathon by TSTU and Uzmetkombinat JSC · 2027 · an idea, not tested yet', uz: 'TDTU va “O‘zmetkombinat” AJ innovatsion xakatoni · 2027 · g‘oya, tajriba oldinda' },
+      short: { ru: 'Идея: защитить сталь завода его же пылью. Цех можно покрутить прямо здесь.', en: 'The idea: protect a plant’s steel with the plant’s own dust. You can turn the workshop right here.', uz: 'G‘oya: zavod po‘latini zavodning o‘z changi bilan himoyalash. Sexni shu yerning o‘zida aylantirib ko‘ring.' },
+      model: { src: 'files/uzmetkombinat/maket.html', poster: 'img/uzmetkombinat/start.jpg', start: { ru: 'Запустить 3D-цех', en: 'Start the 3D workshop', uz: '3D sexni ishga tushirish' },
+        cap: { ru: 'Тяните, чтобы повернуть. Нажмите на участок, чтобы подойти ближе. Форма и размеры условные.', en: 'Drag to turn. Tap a section to come closer. Shapes and sizes are schematic.', uz: 'Aylantirish uchun suring. Yaqinroq borish uchun uskunani bosing. Shakl va o‘lchamlar shartli.' } },
+      task: { ru: 'Арматура ржавеет, пока ждёт на складе и едет к покупателю. Рядом в фильтрах печи копится пыль. Нужно было найти простое решение: без нового цеха и без остановки проката.', en: 'Rebar rusts while it waits in storage and travels to the buyer. Nearby, dust piles up in the furnace filters. The goal was a simple answer: no new workshop and no stop to the rolling line.', uz: 'Armatura omborda yotganda va yo‘lda zanglaydi. Yonginasida esa pech filtrlarida chang yig‘iladi. Oddiy yechim kerak edi: yangi sexsiz, prokatni to‘xtatmasdan.' },
+      idea: { ru: 'Соединить две проблемы. В пыли много оксида кремния, а это сырьё для стекла. Её растворяют в щёлочи, получают жидкое стекло и напыляют на арматуру, пока она горячая после проката. Вода испаряется от тепла самой стали, остаётся тонкий слой.', en: 'Connect the two problems. The dust is rich in silicon oxide, the raw material of glass. Dissolve it in alkali to get water glass, then spray it on the rebar while it is still hot from rolling. The steel’s own heat drives off the water and a thin layer remains.', uz: 'Ikki muammoni bir-biriga ulash. Changda kremniy oksidi ko‘p, u esa shisha xomashyosi. Changni ishqorda eritib, suyuq shisha olinadi va prokatdan chiqqan issiq armaturaga purkaladi. Suv po‘latning o‘z issig‘ida bug‘lanadi, yupqa qatlam qoladi.' },
+      result: { ru: 'Заявка, презентация и 3D-цех, где весь путь виден за семь шагов. Это идея и предварительный расчёт: опыт ещё не проведён. Главный вопрос к нему: сколько слой выдержит под дождём.', en: 'An application, a presentation and a 3D workshop that shows the whole path in seven steps. This is an idea with a first estimate; the experiment has not been run yet. Its main question: how much rain the layer survives.', uz: 'Ariza, taqdimot va butun yo‘lni yetti qadamda ko‘rsatadigan 3D sex. Bu g‘oya va dastlabki hisob, tajriba hali o‘tkazilmagan. Asosiy savol: qatlam yomg‘irga qancha chidaydi.' },
+      facts: {
+        ru: ['Новый цех не нужен: бак, насос и одно кольцо с форсунками', 'Кольцо стоит после закалки, чтобы не рисковать прочностью', 'Предварительный расчёт: около 0,5 кг пыли на тонну арматуры', 'Силикатные покрытия и напыление на горячую арматуру известны и раньше. Здесь соединены своя пыль и своё тепло завода', 'Сделано вместе с ИИ'],
+        en: ['No new workshop: a tank, a pump and one spray ring', 'The ring stands after quenching, so as not to put strength at risk', 'First estimate: about 0.5 kg of dust per tonne of rebar', 'Silicate coatings and spraying hot rebar were known before. Here the plant’s own dust meets its own heat', 'Made together with AI'],
+        uz: ['Yangi sex kerak emas: idish, nasos va bitta purkagich halqasi', 'Halqa toblashdan keyin turadi, mustahkamlikni xavf ostiga qo‘ymaslik uchun', 'Dastlabki hisob: 1 tonna armaturaga 0,5 kg ga yaqin chang', 'Silikatli qoplama va issiq armaturaga purkash avvaldan ma’lum. Bu yerda zavodning o‘z changi va o‘z issig‘i birlashadi', 'Sun’iy intellekt bilan birga qilingan']
+      },
+      tools: ['3D', 'Three.js', 'WebGL', { ru: 'Презентация', en: 'Presentation', uz: 'Taqdimot' }, 'AI'],
+      galleryTitle: { ru: 'Крупным планом', en: 'Close up', uz: 'Yaqindan' },
+      gallery: [
+        { src: 'img/uzmetkombinat/cover.jpg', cap: { ru: 'Кольцо с форсунками. Слева арматура ещё горячая, справа уже со слоем', en: 'The spray ring. Hot rebar on the left, coated on the right', uz: 'Purkagich halqasi. Chapda armatura hali issiq, o‘ngda qatlam bilan' } },
+        { src: 'img/uzmetkombinat/g-dust.jpg', cap: { ru: 'Пыль из фильтра печи: отсюда всё начинается', en: 'Dust from the furnace filter: where it all starts', uz: 'Pech filtridagi chang: hammasi shundan boshlanadi' } },
+        { src: 'img/uzmetkombinat/g-glass.jpg', cap: { ru: 'Пыль, вода и щёлочь превращаются в жидкое стекло', en: 'Dust, water and alkali turn into water glass', uz: 'Chang, suv va ishqor suyuq shishaga aylanadi' } },
+        { src: 'img/uzmetkombinat/g-layer.jpg', cap: { ru: 'Защитный слой. Для наглядности сильно увеличен', en: 'The protective layer, greatly enlarged to make it visible', uz: 'Himoya qatlami. Ko‘rinishi uchun juda kattalashtirilgan' } },
+        { src: 'img/uzmetkombinat/g-store.jpg', cap: { ru: 'Ожидаемый результат на складе: без слоя и со слоем. Это макет, а не снимок опыта', en: 'Expected result in storage: without the layer and with it. A model, not a photo of an experiment', uz: 'Ombordagi kutilayotgan natija: qatlamsiz va qatlam bilan. Bu maket, tajriba surati emas' } }
+      ]
+    },
+    {
       slug: 'mirodil', tile: { o: 1, f: 29, pos: '22% 50%' }, title: 'Mirodil', tab: 'creative', featured: true, cover: { ru: 'img/mirodil/v2-cover-ru.jpg', en: 'img/mirodil/v2-cover-en.jpg', uz: 'img/mirodil/v2-cover-uz.jpg' },
       status: { ru: 'Новая версия на сайте · Google Play впереди', en: 'New version live on the web · Google Play is next', uz: 'Yangi versiya saytda · Google Play navbatda' },
       short: { ru: 'Миродил знает ответ. Но не скажет! ИИ-помощник для 1–4 классов, который учит решать самому.', en: 'Mirodil knows the answer. But won’t tell! An AI study buddy for grades 1–4 that teaches children to solve it themselves.', uz: 'Mirodil javobni biladi. Lekin aytmaydi! 1–4-sinflar uchun o‘zi yechishga o‘rgatadigan sun’iy intellekt yordamchisi.' },
@@ -162,7 +186,7 @@ window.SITE = {
       ],
     },
     {
-      slug: "bolam-dema", tile: { o: 9, f: 83 },
+      slug: "bolam-dema", tile: { o: 10, f: 83 },
       title: {"ru":"Yantoq · Bolam dema Vatanim meni","en":"Yantoq · Bolam dema Vatanim meni","uz":"Yantoq · Bolam dema Vatanim meni"},
       tab: "creative",
       featured: true,
@@ -178,7 +202,7 @@ window.SITE = {
       tools: ["Script","Stage","ChatGPT","Kling","syntx.ai"]
     },
     {
-      slug: 'artistbek', tile: { o: 7, f: 60 }, title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
+      slug: 'artistbek', tile: { o: 8, f: 60 }, title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
       status: { ru: 'Пилот: кадры готовы, видео в работе', en: 'Pilot: frames done, video in progress', uz: 'Pilot: kadrlar tayyor, video ustida ish ketmoqda' },
       short: { ru: 'YouTube-канал «What if?» на узбекском, полностью снятый ИИ, без камеры.', en: 'A “What if?” YouTube channel in Uzbek, made entirely with AI, no camera.', uz: 'O‘zbek tilidagi «What if?» YouTube kanali, to‘liq sun’iy intellekt bilan, kamerasiz.' },
       task: { ru: 'Необычные вопросы о мире для узбекоязычной аудитории, с английскими субтитрами и короткими версиями для Reels и Shorts.', en: 'Unusual questions about the world for an Uzbek-speaking audience, with English subtitles and short cuts for Reels and Shorts.', uz: 'O‘zbek tilidagi auditoriya uchun dunyo haqida g‘ayrioddiy savollar, inglizcha subtitrlar, Reels va Shorts uchun qisqa versiyalar.' },
@@ -213,7 +237,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'halol-kadrlar', tile: { o: 10, zoom: 1.24 }, title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
+      slug: 'halol-kadrlar', tile: { o: 11, zoom: 1.24 }, title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
       status: { ru: 'Подан на конкурс ТГТрУ · дальше пилот', en: 'Submitted to the TSTU contest · pilot next', uz: 'TDTrU tanloviga topshirildi · keyingi qadam pilot' },
       short: { ru: '«Лавозимни сотиб бўлмайди» — должность нельзя купить. Сайт для честных конкурсов на должность, где балл комиссии нельзя тихо изменить.', en: '“Lavozimni sotib bo‘lmaydi” — a position can’t be bought. A website for fair job competitions where the committee’s score can’t be silently changed.', uz: '«Lavozimni sotib bo‘lmaydi». Lavozimga halol tanlov sayti: komissiya bahosini hech kim jimgina o‘zgartira olmaydi.' },
       task: { ru: 'Конкурс студенческих антикоррупционных проектов Ташкентского государственного транспортного университета (ТГТрУ). Цель — честный отбор на должность, в котором оценку комиссии нельзя незаметно подправить.', en: 'A student anti-corruption projects contest at Tashkent State Transport University (TSTU). The goal: fair selection for a position, where nobody can quietly adjust the committee’s score.', uz: 'Toshkent davlat transport universiteti (TDTrU) talabalarining korrupsiyaga qarshi loyihalari tanlovi. Maqsad — lavozimga halol tanlov, unda komissiya bahosini hech kim sezdirmasdan o‘zgartira olmaydi.' },
@@ -252,7 +276,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'tstu-travel', tile: { o: 5, f: 58, ar: 1.607 }, title: 'TSTU Travel', tab: 'study', featured: true,
+      slug: 'tstu-travel', tile: { o: 6, f: 58, ar: 1.607 }, title: 'TSTU Travel', tab: 'study', featured: true,
       status: { ru: 'Студенческое турагентство ТГТУ', en: 'Student travel agency of TSTU', uz: 'TDTU talabalar turagentligi' },
       short: { ru: 'Студенческое турагентство ТГТУ: новый дизайн сайта, промо-ролик и флаер с турами.', en: 'A student travel agency of the Tashkent transport university: a new site design, a promo video and a tour flyer.', uz: 'TDTU talabalar turagentligi: saytning yangi dizayni, promo-rolik va turlar haqida flayer.' },
       task: { ru: 'Дать сайту агентства новый UX-дизайн и сделать видео, которое приведёт посетителей и превратит их в клиентов.', en: 'Give the agency site a new UX design and make a video that brings visitors and turns them into clients.', uz: 'Agentlik saytiga yangi UX-dizayn berish va tashrif buyuruvchilarni mijozga aylantiradigan video yaratish.' },
@@ -284,7 +308,7 @@ window.SITE = {
       tools: ['Web', 'UX', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
-      slug: 'legacy-of-temur', tile: { o: 6, ar: 1.6 }, title: { ru: 'По следам Тамерлана', en: 'The Legacy of Temur', uz: 'Temur izidan' }, tab: 'study', featured: true,
+      slug: 'legacy-of-temur', tile: { o: 7, ar: 1.6 }, title: { ru: 'По следам Тамерлана', en: 'The Legacy of Temur', uz: 'Temur izidan' }, tab: 'study', featured: true,
       status: { ru: 'TSTU Travel · сайт работает · t2t.asia', en: 'TSTU Travel · live · t2t.asia', uz: 'TSTU Travel · sayt ishlayapti · t2t.asia' },
       short: { ru: 'Тур «По следам Тамерлана»: 90-секундный фильм о Темуре, сайт с бронированием, презентация и билборды.', en: 'The “Legacy of Temur” tour: a 90-second film about Temur, a booking website, a deck and billboards.', uz: '«Temur izidan» turi: Temur haqida 90 soniyalik film, bron qilish mumkin bo‘lgan sayt, taqdimot va bilbordlar.' },
       task: { ru: 'Привлечь студентов в исторический тур по Узбекистану и довести их до бронирования.', en: 'Bring students to a historical tour of Uzbekistan and lead them all the way to booking.', uz: 'Talabalarni O‘zbekiston bo‘ylab tarixiy turga jalb qilish va bron qilishgacha olib borish.' },
@@ -309,7 +333,7 @@ window.SITE = {
       tools: ['Web', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
-      slug: 'gco-trainer', tile: { o: 8, f: 76, pos: '85% 50%' }, title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
+      slug: 'gco-trainer', tile: { o: 9, f: 76, pos: '85% 50%' }, title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
       status: { ru: 'AVO Bank · работает на dgs.quest', en: 'AVO Bank · live at dgs.quest', uz: 'AVO Bank · dgs.quest’da ishlaydi' },
       short: { ru: 'AI-платформа, которая превращает внутренние документы банка в тесты и игры для сотрудников группы цифрового обслуживания.', en: 'An AI platform that turns the bank’s internal documents into tests and games for the Digital Service Group team.', uz: 'Bankning ichki hujjatlarini raqamli xizmat ko‘rsatish guruhi xodimlari uchun test va o‘yinlarga aylantiradigan AI-platforma.' },
       task: { ru: 'Сотрудники ГЦО отвечают клиентам AVO Bank в восьми каналах: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads и почта. Ответ должен быть по Редполитике и Tone of Voice. Нужно было научить команду этим правилам и проверять знания не на словах, а по результатам.', en: 'The Digital Service Group answers AVO Bank clients in eight channels: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads and email. Every answer must follow the bank’s editorial policy and Tone of Voice. The team needed a way to learn these rules and to show its knowledge in results, not words.', uz: 'Raqamli xizmat ko‘rsatish guruhi AVO Bank mijozlariga sakkizta kanalda javob beradi: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads va pochta. Javob Redsiyosat va Tone of Voice qoidalariga mos bo‘lishi kerak. Jamoaga bu qoidalarni o‘rgatish va bilimni so‘z bilan emas, natija bilan tekshirish kerak edi.' },
@@ -332,7 +356,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'studturizm-2026', tile: { o: 11 }, title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
+      slug: 'studturizm-2026', tile: { o: 12 }, title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
       status: { ru: 'Мини-фильм · 1:55 · Full HD', en: 'Short film · 1:55 · Full HD', uz: 'Mini-film · 1:55 · Full HD' },
       short: { ru: 'Кинематографический мини-фильм о том, как команда ТГТУ представила Узбекистан на международном форуме «Студтуризм — 2026» в Калининграде.', en: 'A cinematic short film about the Tashkent transport university team representing Uzbekistan at the international Studturizm 2026 forum in Kaliningrad.', uz: 'TDTU jamoasi Kaliningraddagi «Studturizm — 2026» xalqaro forumida O‘zbekiston nomidan qatnashgani haqida kinematografik mini-film.' },
       task: { ru: 'Сделать из фото и видео с форума не отчёт, а эмоциональный фильм на 1,5–2 минуты: путешествие, международная дружба, командная работа и гордость за Узбекистан и университет. Субтитры на узбекском (латиница).', en: 'Turn photos and videos from the forum into an emotional 1.5–2 minute film rather than a report: the journey, international friendship, teamwork and pride in Uzbekistan and the university. Subtitles in Uzbek (Latin).', uz: 'Forumdagi foto va videolardan hisobot emas, 1,5–2 daqiqalik ta’sirli film yaratish: sayohat, xalqaro do‘stlik, jamoaviy ish, O‘zbekiston va universitet bilan faxr. Subtitrlar o‘zbek tilida (lotin).' },
