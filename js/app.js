@@ -11,7 +11,7 @@
   const tx = (v) => (v == null ? '' : typeof v === 'string' ? v : v[lang] || v.en || v.ru);
   const T = Object.fromEntries(S.tabs.map((w) => [w.id, w]));
   const bySlug = Object.fromEntries(S.projects.map((p) => [p.slug, p]));
-  /* order on the table and in the chain of portals: tile.o first, the rest in data order */
+  /* order along the road and in the chain of portals: tile.o first, the rest in data order */
   const featured = S.projects.filter((p) => p.featured).map((p, i) => [p.tile && p.tile.o ? p.tile.o : 100 + i, p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const color = (p) => T[p.tab].color;
   const tabName = (p) => tx(T[p.tab].name);
@@ -251,175 +251,117 @@
     });
   }
 
-  /* ---- the table: works lie like prints on an artist's table, loose but composed ---- */
-  const TB = {
-    ru: { mix: 'Переложить', hint: 'Работы можно двигать' },
-    en: { mix: 'Rearrange', hint: 'Drag the works around' },
-    uz: { mix: 'Qayta joylash', hint: 'Ishlarni surib ko‘ring' }
-  };
-  /* each row: relative widths, drop from the row line (% of table width), tilt in degrees */
-  const ROWS = {
-    wide: {
-      1: [{ w: [62], dy: [0], r: [-1.4] }],
-      2: [{ w: [58, 42], dy: [0, 8], r: [-1.6, 2.6] }, { w: [41, 59], dy: [7, 0], r: [-2.8, 1.5] }],
-      3: [{ w: [36, 32, 40], dy: [5, 0, 8], r: [2.2, -1.8, -2.4] }, { w: [42, 29, 35], dy: [2, 0, 4], r: [-1.8, 2.4, -2.2] }]
-    },
-    slim: {
-      1: [{ w: [100], dy: [0], r: [-1.6] }, { w: [88], dy: [0], r: [1.8], x: 12 }, { w: [90], dy: [0], r: [-1.4], x: 0 }],
-      2: [{ w: [54, 50], dy: [0, 13], r: [-2.4, 2.2] }, { w: [49, 55], dy: [11, 0], r: [2.4, -2] }]
-    }
-  };
-  const tb = $('#table'); let pcs = [], mix = 0, zTop = 10, tbW = 0, tbSeen = false;
+  /* ---- the caravan road: one winding line, works are stops of different size along it ---- */
+  /* stops alternate left / right; w = width in % of the road's field, in = inset from the outer edge */
+  const STOPS = [{ w: 50 }, { w: 29, in: 4 }, { w: 33, in: 3 }, { w: 45 }, { w: 37 }, { w: 27, in: 7 }, { w: 42 }, { w: 36 }, { w: 29, in: 5 }, { w: 43 }];
+  const STOPS_S = [88, 80, 84, 86, 80];
+  const tb = $('#table'); let pcs = [], tbW = 0, road = null;
   const tile = (p) => p.tile || {};
-  const SKETCH = (() => {
-    const one = (cx, cy, r) => {
-      const sq = (a) => [0, 1, 2, 3].map((k) => { const t = a + k * Math.PI / 2; return (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); }).join(' ');
-      let g = `<circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="${(r * 0.765).toFixed(1)}"/><polygon points="${sq(0)}"/><polygon points="${sq(Math.PI / 4)}"/><polygon points="${star(cx, cy, r * 0.54, 0)}"/>`;
-      for (let k = 0; k < 8; k++) { const t = Math.PI * k / 8; g += `<line x1="${(cx - r * 1.25 * Math.cos(t)).toFixed(1)}" y1="${(cy - r * 1.25 * Math.sin(t)).toFixed(1)}" x2="${(cx + r * 1.25 * Math.cos(t)).toFixed(1)}" y2="${(cy + r * 1.25 * Math.sin(t)).toFixed(1)}"/>`; }
-      return g.replace(/<(circle|polygon|line)/g, '<$1 pathLength="1"');
-    };
-    return `<svg class="tb-sketch" viewBox="0 0 1000 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${one(610, 330, 300)}${one(300, 1010, 360)}</svg>`;
-  })();
 
   function buildTable() {
-    const t = TB[lang] || TB.ru;
-    $('#tbHint').textContent = t.hint; $('#tbMix').textContent = t.mix;
-    tb.innerHTML = SKETCH + featured.map((p) => {
+    const st = (r, cls) => `<polygon class="${cls}" points="${star(0, 0, r, 0)}"/>`;
+    tb.innerHTML = `<svg class="road" aria-hidden="true"><path class="rd-bed"/><path class="rd-dots"/><path class="rd-glow"/><path class="rd-line"/><g class="rd-stops"></g><g class="rd-van">${[5, 6.5, 8, 15].map((r) => `<g>${st(r, 'van')}</g>`).join('')}</g></svg>` + featured.map((p) => {
       const k = tile(p), sl = siteLinks(p);
-      return `<div class="pc${k.arch ? ' arch' : ''}" data-slug="${p.slug}" style="--c:${color(p)}"><div class="pc-in">
-        <a href="#${p.slug}" draggable="false" data-hover>
-          <span class="pc-cov" style="aspect-ratio:${k.ar || 16 / 9};--pos:${k.pos || '50% 50%'};--zoom:${k.zoom || 1}">${coverHtml(p)}</span>
+      return `<div class="pc" data-slug="${p.slug}" style="--c:${color(p)}">
+        <a href="#${p.slug}" data-hover>
+          <span class="pc-cov" style="aspect-ratio:${k.ar || 16 / 9};--zoom:${k.zoom || 1}">${coverHtml(p)}</span>
           <span class="pc-txt"><small>${esc(tabName(p))}</small><strong>${esc(tx(p.title))}</strong><em>${esc(tx(p.short))}</em></span></a>
-        ${sl.length ? `<a class="pc-open" href="${esc(sl[0].url)}" target="_blank" rel="noopener" draggable="false" data-hover>${esc(xt('open'))} ↗</a>` : ''}</div></div>`;
+        ${sl.length ? `<a class="pc-open" href="${esc(sl[0].url)}" target="_blank" rel="noopener" data-hover>${esc(xt('open'))} ↗</a>` : ''}</div>`;
     }).join('');
-    pcs = $$('.pc', tb).map((el) => ({ el, p: bySlug[el.dataset.slug], x: 0, y: 0, dx: 0, dy: 0, w: 0, h: 0, r: 0, on: true }));
-    pcs.forEach((c) => { const img = $('.pc-cov img', c.el); if (img) { img.draggable = false; photo(img); } });
+    pcs = $$('.pc', tb).map((el) => ({ el, cov: $('.pc-cov', el), p: bySlug[el.dataset.slug], on: true }));
+    pcs.forEach((c) => { const img = $('.pc-cov img', c.el); if (img) photo(img); });
     layoutTable(true);
-    if (tbSeen) tb.classList.add('dealt');
-  }
-
-  function rowsFor(n, slim) {
-    const out = []; let left = n, i = 0;
-    const seq = slim ? [1, 1, 2] : [2, 3];
-    while (left > 0) {
-      let k = slim && i > 2 ? (i % 2 ? 1 : 2) : seq[i % seq.length];
-      if (!slim && n === 4) k = 2;
-      k = Math.min(k, left); out.push(k); left -= k; i++;
-    }
-    return out;
-  }
-
-  function put(c) {
-    c.el.style.setProperty('--x', (c.x + c.dx).toFixed(1) + 'px'); c.el.style.setProperty('--y', (c.y + c.dy).toFixed(1) + 'px'); c.el.style.setProperty('--r', c.r + 'deg');
   }
 
   function layoutTable(still) {
     const W = tb.clientWidth; if (!W) { tbW = -1; return; } tbW = W;
-    const slim = W < 700, set = ROWS[slim ? 'slim' : 'wide'];
+    const slim = W < 720;
     if (still) tb.classList.add('still');
     const live = pcs.filter((c) => { c.on = world === 'all' || c.p.tab === world; c.el.classList.toggle('off', !c.on); c.el.inert = !c.on; return c.on; });
-    let i = 0; const used = { 1: mix, 2: mix, 3: mix };
-    const rows = rowsFor(live.length, slim).map((n) => {
-      const row = live.slice(i, i + n); i += n;
-      const v = set[n][used[n]++ % set[n].length], lap = slim ? 3 : n > 2 ? 2.5 : 3.5;
-      let ws = row.map((c, k) => v.w[k] * (n > 1 ? Math.pow(Math.min(1.9, tile(c.p).ar || 1.78) / 1.78, 0.55) : 1));
-      if (n > 1) { const f = (100 + lap * (n - 1)) / ws.reduce((a, b) => a + b, 0); ws = ws.map((w) => w * f); }
-      let x = n > 1 ? 0 : v.x != null ? v.x : slim ? 0 : (used[1] % 2 ? 24 : 12);
-      row.forEach((c, k) => {
-        c.w = ws[k] * W / 100; c.x = x * W / 100; x += ws[k] - lap; c.r = v.r[k]; c.off = v.dy[k] * W / 100; c.dx = c.dy = 0;
-        c.el.style.width = c.w.toFixed(1) + 'px'; c.el.classList.toggle('sm', c.w < (slim ? 240 : 400)); c.el.classList.toggle('lg', c.w > 560);
-      });
-      /* captions step aside from the neighbour's picture where the two overlap */
-      const low = (c) => c.off + c.w / (tile(c.p).ar || 1.78), side = (lap + 1.6) * W / 100;
-      row.forEach((c, k) => {
-        c.el.style.setProperty('--pl', (k && low(row[k - 1]) > low(c) - 8 ? side : 4) + 'px');
-        c.el.style.setProperty('--pr', (k < n - 1 ? side + 4 : 4) + 'px');
-      });
-      return row;
+    live.forEach((c, i) => {
+      const s = STOPS[i % STOPS.length]; c.right = i % 2 === 1;
+      c.w = (slim ? STOPS_S[i % STOPS_S.length] : s.w) * W / 100;
+      const inset = slim ? 0 : (s.in || 0) * W / 100;
+      c.x = c.right ? W - c.w - inset : inset;
+      c.el.style.width = c.w.toFixed(1) + 'px';
+      c.el.classList.toggle('sm', !slim && c.w < 420); c.el.classList.toggle('lg', c.w > 540);
     });
-    live.forEach((c) => { c.h = c.el.offsetHeight; });
-    /* skyline: a work goes under everything that is really above it; only edges may overlap */
-    const lean = (c) => c.w / 2 * Math.sin(Math.abs(c.r) * Math.PI / 180);
-    const done = [], gap = slim ? 30 : Math.max(36, W * 0.035), edge = W * 0.05;
-    rows.forEach((row) => {
-      const base = row.map((c) => Math.max(0, ...done.filter((d) => Math.min(d.x + d.w, c.x + c.w) - Math.max(d.x, c.x) > edge).map((d) => d.y + d.h + lean(d) + lean(c) + gap)));
-      const lo = Math.min(...base);
-      row.forEach((c, k) => { c.y = Math.max(base[k], lo + c.off); });
-      done.push(...row);
-    });
-    /* smaller works lie on top of the bigger ones */
-    [...live].sort((a, b) => !!tile(a.p).top - !!tile(b.p).top || b.w - a.w).forEach((c, k) => { c.el.style.zIndex = k + 1; put(c); });
-    zTop = live.length + 1;
-    tb.style.height = Math.max(0, ...live.map((c) => c.y + c.h)) + 'px';
+    live.forEach((c) => { c.h = c.el.offsetHeight; c.ch = c.cov.offsetHeight; });
+    const f = (n) => n.toFixed(1); let d = '', end = 0;
+    if (slim) {
+      /* phone: the road goes round every stop, in the free strip beside it */
+      const gap = 92; let y = 44;
+      live.forEach((c) => { c.y = y; y += c.h + gap; });
+      const lane = (c) => (c.right ? (W - c.w) / 2 - 5 : W - (W - c.w) / 2 + 5);
+      live.forEach((c, i) => {
+        const x = lane(c), a = live[i - 1];
+        if (!a) d = `M${f(W / 2)} 0C${f(W / 2)} 30 ${f(x)} -6 ${f(x)} ${f(c.y + 16)}`;
+        else { const y0 = a.y + a.h - 6, y1 = c.y + 14; d += `L${f(lane(a))} ${f(y0)}C${f(lane(a))} ${f(y0 + (y1 - y0) * 0.72)} ${f(x)} ${f(y1 - (y1 - y0) * 0.72)} ${f(x)} ${f(y1)}`; }
+        c.sx = x; c.sy = c.y + c.ch * 0.5;
+      });
+      const l = live[live.length - 1];
+      if (l) { const y0 = l.y + l.h - 6; end = y0 + 120; d += `L${f(lane(l))} ${f(y0)}C${f(lane(l))} ${f(y0 + 80)} ${f(W / 2)} ${f(y0 + 40)} ${f(W / 2)} ${f(end)}`; }
+    } else {
+      /* wide: the road crosses the field from stop to stop and hides behind each picture */
+      const col = [0, 0], gap = Math.max(64, W * 0.055), IN = 0.3, OUT = 0.74;
+      live.forEach((c, i) => {
+        const a = live[i - 1], k = c.right ? 1 : 0;
+        c.y = Math.max(i ? col[k] : 70, a ? a.y + a.ch * OUT + W * 0.085 - c.ch * IN : 0);
+        col[k] = c.y + c.h + gap;
+      });
+      live.forEach((c, i) => {
+        const edge = c.right ? c.x : c.x + c.w, dir = c.right ? 1 : -1, yi = c.y + c.ch * IN, yo = c.y + c.ch * OUT, q = c.w * 0.45;
+        const a = live[i - 1];
+        if (!a) { const x0 = W * 0.72; d = `M${f(x0)} -40C${f(x0)} ${f(yi * 0.9)} ${f(edge + (x0 - edge) * 0.7)} ${f(yi)} ${f(edge)} ${f(yi)}`; }
+        else { const e0 = a.right ? a.x : a.x + a.w, y0 = a.y + a.ch * OUT, dx = edge - e0; d += `C${f(e0 + dx * 0.74)} ${f(y0)} ${f(edge - dx * 0.74)} ${f(yi)} ${f(edge)} ${f(yi)}`; }
+        d += `C${f(edge + dir * q)} ${f(yi)} ${f(edge + dir * q)} ${f(yo)} ${f(edge)} ${f(yo)}`;
+        c.sx = edge - dir * 16; c.sy = yi;
+      });
+      const l = live[live.length - 1];
+      if (l) { const e0 = l.right ? l.x : l.x + l.w, y0 = l.y + l.ch * OUT; end = Math.max(...live.map((c) => c.y + c.h), y0) + 110; d += `C${f(W / 2)} ${f(y0)} ${f(W / 2)} ${f(y0 + 60)} ${f(W / 2)} ${f(end)}`; }
+    }
+    live.forEach((c) => { c.el.style.setProperty('--x', f(c.x) + 'px'); c.el.style.setProperty('--y', f(c.y) + 'px'); });
+    tb.style.height = end + 'px';
+    drawRoad(d, live, still);
     if (still) { void tb.offsetWidth; requestAnimationFrame(() => tb.classList.remove('still')); }
   }
 
+  function drawRoad(d, live, still) {
+    const svg = $('.road', tb); $$('path', svg).forEach((p) => p.setAttribute('d', d));
+    $('.rd-stops', svg).innerHTML = live.map((c) => `<g style="--c:${color(c.p)}" transform="translate(${c.sx.toFixed(1)} ${c.sy.toFixed(1)})"><circle r="17"/><polygon points="${star(0, 0, 10, 0)}"/></g>`).join('');
+    const line = $('.rd-line', svg), len = line.getTotalLength(), n = 400, ys = [];
+    for (let i = 0; i <= n; i++) ys.push(line.getPointAtLength(len * i / n).y);
+    road = { line, glow: $('.rd-glow', svg), van: $$('.rd-van>g', svg), marks: [...$('.rd-stops', svg).children], live, len, ys, n, at: road && !still ? road.at : null };
+    [road.line, road.glow].forEach((p) => { p.style.strokeDasharray = len + ' ' + len; });
+    if (!still) { svg.classList.remove('fresh'); void svg.getBoundingClientRect(); svg.classList.add('fresh'); }
+    roadGo();
+  }
+  /* the head of the road keeps a constant height on the screen, so scrolling is walking */
+  function roadLen() {
+    const y = innerHeight * 0.66 - tb.getBoundingClientRect().top, r = road;
+    if (reduced || y >= r.ys[r.n]) return r.len; if (y <= r.ys[0]) return 0;
+    let a = 0, b = r.n; while (b - a > 1) { const m = (a + b) >> 1; if (r.ys[m] <= y) a = m; else b = m; }
+    return r.len * (a + (y - r.ys[a]) / Math.max(0.01, r.ys[b] - r.ys[a])) / r.n;
+  }
+  let roadRaf = 0, roadT = 0;
+  function roadGo() { if (!roadRaf) roadRaf = requestAnimationFrame(roadStep); }
+  function roadStep(now) {
+    const dt = Math.min(100, now - roadT); roadT = now; roadRaf = 0; const r = road; if (!r || !tb.clientWidth) return;
+    const goal = roadLen(); if (r.at == null) r.at = goal;
+    /* after a long jump the road is already there, otherwise it catches up within a third of a second */
+    if (Math.abs(goal - r.at) > innerHeight * 1.6) r.at = goal;
+    r.at += (goal - r.at) * (1 - Math.exp(-Math.max(8, dt) / 95)); if (Math.abs(goal - r.at) < 0.5) r.at = goal;
+    r.line.style.strokeDashoffset = r.glow.style.strokeDashoffset = (r.len - r.at).toFixed(1);
+    let y = 0;
+    r.van.forEach((g, i) => { const l = Math.max(0, r.at - [70, 50, 29, 0][i]), p = r.line.getPointAtLength(l); y = p.y; g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(l * 0.35).toFixed(1)})`); });
+    r.live.forEach((c, i) => { const on = reduced || y >= c.sy - 24; r.marks[i].classList.toggle('lit', on); c.el.classList.toggle('lit', on); });
+    if (r.at !== goal) roadGo();
+  }
+
   function initTable() {
-    const of = (e) => { const el = e.target.closest && e.target.closest('.pc'); return el && pcs.find((c) => c.el === el); };
-    /* the hovered work straightens up and its neighbours make room */
-    const lift = (c) => pcs.forEach((d) => {
-      d.el.classList.toggle('up', d === c);
-      let px = 0, py = 0;
-      if (c && d !== c && d.on) {
-        const ax = d.x + d.dx + d.w / 2 - c.x - c.dx - c.w / 2, ay = d.y + d.dy + d.h / 2 - c.y - c.dy - c.h / 2;
-        if (Math.abs(ax) < (c.w + d.w) / 2 + 20 && Math.abs(ay) < (c.h + d.h) / 2 + 20) { const l = Math.hypot(ax, ay) || 1; px = ax / l * 16; py = ay / l * 16; }
-      }
-      d.el.style.setProperty('--px', px.toFixed(1) + 'px'); d.el.style.setProperty('--py', py.toFixed(1) + 'px');
-    });
-    if (matchMedia('(hover:hover)').matches) {
-      tb.addEventListener('pointerover', (e) => { if (!drag) lift(of(e)); });
-      tb.addEventListener('pointerleave', () => { if (!drag) lift(null); });
-    }
-    tb.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) lift(of(e)); });
-    tb.addEventListener('focusout', () => lift(null));
-    tb.addEventListener('dragstart', (e) => e.preventDefault());
-
-    let drag = null, block = false;
-    tb.addEventListener('pointerdown', (e) => {
-      const c = of(e); if (!c || e.button || !e.isPrimary) return;
-      block = false; drag = { c, id: e.pointerId, sx: e.clientX, sy: e.clientY, dx: c.dx, dy: c.dy, moved: false, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, r: c.r };
-    });
-    addEventListener('pointermove', (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const d = drag, mx = e.clientX - d.sx, my = e.clientY - d.sy;
-      if (!d.moved) {
-        if (Math.hypot(mx, my) < 7) return;
-        d.moved = true; d.c.el.classList.add('held'); d.c.el.style.zIndex = ++zTop; tb.classList.add('dragging'); lift(null);
-        try { d.c.el.setPointerCapture(d.id); } catch (err) {}
-      }
-      d.vx = e.clientX - d.lx; d.vy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY;
-      d.c.dx = d.dx + mx; d.c.dy = d.dy + my; d.c.r = Math.max(-9, Math.min(9, d.r + d.vx * 0.35)); put(d.c);
-    });
-    const drop = (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const d = drag, c = d.c; drag = null; if (!d.moved) return;
-      block = e.type === 'pointerup'; setTimeout(() => { block = false; }, 60);
-      c.el.classList.remove('held'); tb.classList.remove('dragging');
-      /* a short throw, kept on the table */
-      const H = tb.offsetHeight;
-      c.dx = Math.max(-c.w * 0.3, Math.min(tbW - c.w * 0.7, c.x + c.dx + d.vx * 5)) - c.x;
-      c.dy = Math.max(-40, Math.min(H - c.h * 0.6, c.y + c.dy + d.vy * 5)) - c.y;
-      c.r = Math.max(-5, Math.min(5, d.r + d.vx * 0.12)); put(c);
-    };
-    addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
-    tb.addEventListener('click', (e) => { if (block) { e.preventDefault(); e.stopPropagation(); } }, true);
-
-    $('#tbMix').addEventListener('click', () => { mix++; layoutTable(); });
     let rt = 0; new ResizeObserver(() => { if (tb.clientWidth && Math.abs(tb.clientWidth - tbW) > 1) { clearTimeout(rt); rt = setTimeout(() => layoutTable(true), 60); } }).observe(tb);
     if (document.fonts) document.fonts.ready.then(() => layoutTable(true));
-    new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); tbSeen = true; tb.classList.add('dealt'); } }, { rootMargin: '0px 0px -12% 0px' }).observe(tb);
-
-    /* depth: works drift at slightly different speeds, construction lines draw themselves */
-    let tick = false;
-    const drift = () => {
-      tick = false; if (view !== 'home') return;
-      const r = tb.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      tb.style.setProperty('--draw', Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height + innerHeight * 0.2))).toFixed(3));
-      if (tbW < 700) return;
-      pcs.forEach((c, i) => { if (c.on) c.el.style.setProperty('--par', ((r.top + c.y + c.h / 2 - innerHeight / 2) * [0.018, -0.02, 0.01][i % 3]).toFixed(1) + 'px'); });
-    };
-    if (reduced) tb.style.setProperty('--draw', 1);
-    else addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(drift); } }, { passive: true });
+    addEventListener('scroll', () => { if (tb.clientWidth) roadGo(); }, { passive: true });
   }
 
   document.addEventListener('click', (e) => {
@@ -703,7 +645,7 @@
   document.addEventListener('click', (e) => { if (!e.target.closest('#dd') || e.target.closest('[data-world]')) ddSet(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ddSet(false); });
 
-  /* tab switch: the works that stay slide to new places, the rest leave the table */
+  /* tab switch: the works that stay slide to new places, the rest leave the road */
   function setTab(id) {
     if (id === world) return;
     world = id; renderTabs(); layoutTable();

@@ -1,6 +1,6 @@
 // Content of the site. One object per project: this maps 1:1 to future Astro
 // content-collection Markdown files (src/content/projects/<slug>.md).
-// tile (optional) = how the work lies on the table: o order, f focus x % for the door, ar width/height, pos crop, zoom, arch, top.
+// tile (optional) = the work's stop on the road: o order, ar cover width/height (16:9 if absent), zoom trims the frame; f and pos = focus and crop in the door.
 // Texts are { ru, en, uz }. Optional fields are simply left out.
 window.SITE = {
   person: {
@@ -133,7 +133,7 @@ window.SITE = {
       ],
     },
     {
-      slug: "bolam-dema", tile: { o: 8, f: 83, ar: 2.1, pos: '50% 70%' },
+      slug: "bolam-dema", tile: { o: 8, f: 83 },
       title: {"ru":"Yantoq · Bolam dema Vatanim meni","en":"Yantoq · Bolam dema Vatanim meni","uz":"Yantoq · Bolam dema Vatanim meni"},
       tab: "creative",
       featured: true,
@@ -149,7 +149,7 @@ window.SITE = {
       tools: ["Script","Stage","ChatGPT","Kling","syntx.ai"]
     },
     {
-      slug: 'artistbek', tile: { o: 6, f: 60, ar: 1.15, pos: '62% 50%' }, title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
+      slug: 'artistbek', tile: { o: 6, f: 60 }, title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
       status: { ru: 'Пилот: кадры готовы, видео в работе', en: 'Pilot: frames done, video in progress', uz: 'Pilot: kadrlar tayyor, video ustida ish ketmoqda' },
       short: { ru: 'YouTube-канал «What if?» на узбекском, полностью снятый ИИ, без камеры.', en: 'A “What if?” YouTube channel in Uzbek, made entirely with AI, no camera.', uz: 'O‘zbek tilidagi «What if?» YouTube kanali, to‘liq sun’iy intellekt bilan, kamerasiz.' },
       task: { ru: 'Необычные вопросы о мире для узбекоязычной аудитории, с английскими субтитрами и короткими версиями для Reels и Shorts.', en: 'Unusual questions about the world for an Uzbek-speaking audience, with English subtitles and short cuts for Reels and Shorts.', uz: 'O‘zbek tilidagi auditoriya uchun dunyo haqida g‘ayrioddiy savollar, inglizcha subtitrlar, Reels va Shorts uchun qisqa versiyalar.' },
@@ -184,7 +184,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'halol-kadrlar', tile: { o: 9, ar: 1.3, zoom: 1.14 }, title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
+      slug: 'halol-kadrlar', tile: { o: 9, zoom: 1.24 }, title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
       status: { ru: 'Подан на конкурс ТГТрУ · дальше пилот', en: 'Submitted to the TSTU contest · pilot next', uz: 'TDTrU tanloviga topshirildi · keyingi qadam pilot' },
       short: { ru: '«Лавозимни сотиб бўлмайди» — должность нельзя купить. Сайт для честных конкурсов на должность, где балл комиссии нельзя тихо изменить.', en: '“Lavozimni sotib bo‘lmaydi” — a position can’t be bought. A website for fair job competitions where the committee’s score can’t be silently changed.', uz: '«Lavozimni sotib bo‘lmaydi». Lavozimga halol tanlov sayti: komissiya bahosini hech kim jimgina o‘zgartira olmaydi.' },
       task: { ru: 'Конкурс студенческих антикоррупционных проектов Ташкентского государственного транспортного университета (ТГТрУ). Цель — честный отбор на должность, в котором оценку комиссии нельзя незаметно подправить.', en: 'A student anti-corruption projects contest at Tashkent State Transport University (TSTU). The goal: fair selection for a position, where nobody can quietly adjust the committee’s score.', uz: 'Toshkent davlat transport universiteti (TDTrU) talabalarining korrupsiyaga qarshi loyihalari tanlovi. Maqsad — lavozimga halol tanlov, unda komissiya bahosini hech kim sezdirmasdan o‘zgartira olmaydi.' },
@@ -223,7 +223,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'tstu-travel', tile: { o: 4, f: 58, ar: 0.8, pos: '64% 50%', arch: true }, title: 'TSTU Travel', tab: 'study', featured: true,
+      slug: 'tstu-travel', tile: { o: 4, f: 58, ar: 1.607 }, title: 'TSTU Travel', tab: 'study', featured: true,
       status: { ru: 'Студенческое турагентство ТГТУ', en: 'Student travel agency of TSTU', uz: 'TDTU talabalar turagentligi' },
       short: { ru: 'Студенческое турагентство ТГТУ: новый дизайн сайта, промо-ролик и флаер с турами.', en: 'A student travel agency of the Tashkent transport university: a new site design, a promo video and a tour flyer.', uz: 'TDTU talabalar turagentligi: saytning yangi dizayni, promo-rolik va turlar haqida flayer.' },
       task: { ru: 'Дать сайту агентства новый UX-дизайн и сделать видео, которое приведёт посетителей и превратит их в клиентов.', en: 'Give the agency site a new UX design and make a video that brings visitors and turns them into clients.', uz: 'Agentlik saytiga yangi UX-dizayn berish va tashrif buyuruvchilarni mijozga aylantiradigan video yaratish.' },
@@ -303,7 +303,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'studturizm-2026', tile: { o: 10, ar: 1.5, top: true }, title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
+      slug: 'studturizm-2026', tile: { o: 10 }, title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
       status: { ru: 'Мини-фильм · 1:55 · Full HD', en: 'Short film · 1:55 · Full HD', uz: 'Mini-film · 1:55 · Full HD' },
       short: { ru: 'Кинематографический мини-фильм о том, как команда ТГТУ представила Узбекистан на международном форуме «Студтуризм — 2026» в Калининграде.', en: 'A cinematic short film about the Tashkent transport university team representing Uzbekistan at the international Studturizm 2026 forum in Kaliningrad.', uz: 'TDTU jamoasi Kaliningraddagi «Studturizm — 2026» xalqaro forumida O‘zbekiston nomidan qatnashgani haqida kinematografik mini-film.' },
       task: { ru: 'Сделать из фото и видео с форума не отчёт, а эмоциональный фильм на 1,5–2 минуты: путешествие, международная дружба, командная работа и гордость за Узбекистан и университет. Субтитры на узбекском (латиница).', en: 'Turn photos and videos from the forum into an emotional 1.5–2 minute film rather than a report: the journey, international friendship, teamwork and pride in Uzbekistan and the university. Subtitles in Uzbek (Latin).', uz: 'Forumdagi foto va videolardan hisobot emas, 1,5–2 daqiqalik ta’sirli film yaratish: sayohat, xalqaro do‘stlik, jamoaviy ish, O‘zbekiston va universitet bilan faxr. Subtitrlar o‘zbek tilida (lotin).' },
