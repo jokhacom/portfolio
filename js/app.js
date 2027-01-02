@@ -11,7 +11,8 @@
   const tx = (v) => (v == null ? '' : typeof v === 'string' ? v : v[lang] || v.en || v.ru);
   const T = Object.fromEntries(S.tabs.map((w) => [w.id, w]));
   const bySlug = Object.fromEntries(S.projects.map((p) => [p.slug, p]));
-  const featured = S.projects.filter((p) => p.featured);
+  /* order on the table and in the chain of portals: tile.o first, the rest in data order */
+  const featured = S.projects.filter((p) => p.featured).map((p, i) => [p.tile && p.tile.o ? p.tile.o : 100 + i, p]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const color = (p) => T[p.tab].color;
   const tabName = (p) => tx(T[p.tab].name);
 
@@ -76,19 +77,13 @@
     renderWork();
   }
 
-  function renderWork() {
+  function renderTabs() {
     const t = U[lang];
     $('#topTabs').innerHTML = [{ id: 'all', name: t.all, color: '#F3EEE4' }, ...S.tabs].map((w) => {
       const n = (w.id === 'all' ? S.projects : S.projects.filter((p) => p.tab === w.id)).length;
       return `<button type="button" role="menuitem" aria-selected="${world === w.id}" data-world="${w.id}" style="--w:${w.color}" data-hover><i></i><span>${esc(tx(w.name))}${w.sub ? `<em>${esc(tx(w.sub))}</em>` : ''}</span><small>${n}</small></button>`; }).join('');
-    const list = featured.filter((p) => world === 'all' || p.tab === world);
-    $('#cards').innerHTML = list.map((p, i) => `<a class="card rv${i === 0 ? ' wide' : ''}" href="#${p.slug}" style="--w:${color(p)};transition-delay:${Math.min(i, 6) * 70}ms" data-hover>
-      <div class="cov">${coverHtml(p)}</div>
-      <div class="txt"><div class="meta"><b>${esc(tabName(p))}</b><span>${esc(tx(p.status))}</span></div>
-      <h3>${esc(tx(p.title))}</h3><p>${esc(tx(p.short))}</p></div></a>`).join('');
-    const all = S.projects.filter((p) => world === 'all' || p.tab === world);
-    reveal(); enhanceCards();
   }
+  function renderWork() { renderTabs(); buildTable(); reveal(); }
 
   /* case page */
   function renderCase(p) {
@@ -113,10 +108,13 @@
         ${rel ? `<a class="rel" href="#${rel.slug}" data-hover><small>${esc(t.related)}</small><strong>${esc(tx(rel.title))}</strong></a>` : ''}</div>
         ${p.links || p.files ? `<div class="rv">${p.links ? `<h2>${esc(t.links)}</h2><ul class="lnk">${p.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" data-hover><span>${esc(tx(l.label))}${l.note ? `<small>${esc(tx(l.note))}</small>` : ''}</span><span>↗</span></a></li>`).join('')}</ul>` : ''}${p.files ? `<h2>${esc(t.files)}</h2><ul class="lnk">${p.files.map((f) => `<li><a href="${esc(f.src)}" target="_blank" data-file="${esc(f.src)}" data-name="${esc(f.name)}" data-hover><span>${esc(tx(f.label))}${f.note ? `<small>${esc(tx(f.note))}</small>` : ''}</span><span>↓</span></a></li>`).join('')}</ul>` : ''}</div>` : ''}
       </div></div>
-      <a class="next" href="#${nx.slug}" style="--w:${color(nx)}" data-hover><small>${esc(t.next)}</small><strong>${esc(tx(nx.title))}</strong></a>`;
+      <a class="door" href="#${nx.slug}" style="--w:${color(nx)}" data-hover><span class="door-in">
+        <span class="door-img">${nx.cover ? `<img src="${esc(pageSrc(tx(nx.cover)))}" alt="" decoding="async">` : ''}</span>
+        <svg class="door-line" aria-hidden="true"><path/><path/></svg>
+        <span class="door-txt"><small>${esc(t.next)}</small><strong>${esc(tx(nx.title))}</strong></span></span></a>`;
     document.title = `${tx(p.title)} — ${nm()}`;
     enhanceCase(p);
-    reveal();
+    reveal(); doorInit(nx);
   }
 
   /* ---- enhancements: open-site buttons, photo loading + lightbox, video/file availability ---- */
@@ -253,16 +251,177 @@
     });
   }
 
-  function enhanceCards() {
-    $$('#cards .card').forEach((c) => {
-      const p = bySlug[c.getAttribute('href').slice(1)]; if (!p) return;
-      const img = $('.cov img', c); if (img) photo(img);
-      const sl = siteLinks(p); if (!sl.length || $('.card-open', c)) return;
-      const b = document.createElement('span'); b.className = 'card-open'; b.setAttribute('role', 'link'); b.tabIndex = 0;
-      b.dataset.open = sl[0].url; b.innerHTML = `${esc(xt('open'))} ↗`;
-      $('.txt', c).appendChild(b);
-    });
+  /* ---- the table: works lie like prints on an artist's table, loose but composed ---- */
+  const TB = {
+    ru: { mix: 'Переложить', hint: 'Работы можно двигать' },
+    en: { mix: 'Rearrange', hint: 'Drag the works around' },
+    uz: { mix: 'Qayta joylash', hint: 'Ishlarni surib ko‘ring' }
+  };
+  /* each row: relative widths, drop from the row line (% of table width), tilt in degrees */
+  const ROWS = {
+    wide: {
+      1: [{ w: [62], dy: [0], r: [-1.4] }],
+      2: [{ w: [58, 42], dy: [0, 8], r: [-1.6, 2.6] }, { w: [41, 59], dy: [7, 0], r: [-2.8, 1.5] }],
+      3: [{ w: [36, 32, 40], dy: [5, 0, 8], r: [2.2, -1.8, -2.4] }, { w: [42, 29, 35], dy: [2, 0, 4], r: [-1.8, 2.4, -2.2] }]
+    },
+    slim: {
+      1: [{ w: [100], dy: [0], r: [-1.6] }, { w: [88], dy: [0], r: [1.8], x: 12 }, { w: [90], dy: [0], r: [-1.4], x: 0 }],
+      2: [{ w: [54, 50], dy: [0, 13], r: [-2.4, 2.2] }, { w: [49, 55], dy: [11, 0], r: [2.4, -2] }]
+    }
+  };
+  const tb = $('#table'); let pcs = [], mix = 0, zTop = 10, tbW = 0, tbSeen = false;
+  const tile = (p) => p.tile || {};
+  const SKETCH = (() => {
+    const one = (cx, cy, r) => {
+      const sq = (a) => [0, 1, 2, 3].map((k) => { const t = a + k * Math.PI / 2; return (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); }).join(' ');
+      let g = `<circle cx="${cx}" cy="${cy}" r="${r}"/><circle cx="${cx}" cy="${cy}" r="${(r * 0.765).toFixed(1)}"/><polygon points="${sq(0)}"/><polygon points="${sq(Math.PI / 4)}"/><polygon points="${star(cx, cy, r * 0.54, 0)}"/>`;
+      for (let k = 0; k < 8; k++) { const t = Math.PI * k / 8; g += `<line x1="${(cx - r * 1.25 * Math.cos(t)).toFixed(1)}" y1="${(cy - r * 1.25 * Math.sin(t)).toFixed(1)}" x2="${(cx + r * 1.25 * Math.cos(t)).toFixed(1)}" y2="${(cy + r * 1.25 * Math.sin(t)).toFixed(1)}"/>`; }
+      return g.replace(/<(circle|polygon|line)/g, '<$1 pathLength="1"');
+    };
+    return `<svg class="tb-sketch" viewBox="0 0 1000 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${one(610, 330, 300)}${one(300, 1010, 360)}</svg>`;
+  })();
+
+  function buildTable() {
+    const t = TB[lang] || TB.ru;
+    $('#tbHint').textContent = t.hint; $('#tbMix').textContent = t.mix;
+    tb.innerHTML = SKETCH + featured.map((p) => {
+      const k = tile(p), sl = siteLinks(p);
+      return `<div class="pc${k.arch ? ' arch' : ''}" data-slug="${p.slug}" style="--c:${color(p)}"><div class="pc-in">
+        <a href="#${p.slug}" draggable="false" data-hover>
+          <span class="pc-cov" style="aspect-ratio:${k.ar || 16 / 9};--pos:${k.pos || '50% 50%'};--zoom:${k.zoom || 1}">${coverHtml(p)}</span>
+          <span class="pc-txt"><small>${esc(tabName(p))}</small><strong>${esc(tx(p.title))}</strong><em>${esc(tx(p.short))}</em></span></a>
+        ${sl.length ? `<a class="pc-open" href="${esc(sl[0].url)}" target="_blank" rel="noopener" draggable="false" data-hover>${esc(xt('open'))} ↗</a>` : ''}</div></div>`;
+    }).join('');
+    pcs = $$('.pc', tb).map((el) => ({ el, p: bySlug[el.dataset.slug], x: 0, y: 0, dx: 0, dy: 0, w: 0, h: 0, r: 0, on: true }));
+    pcs.forEach((c) => { const img = $('.pc-cov img', c.el); if (img) { img.draggable = false; photo(img); } });
+    layoutTable(true);
+    if (tbSeen) tb.classList.add('dealt');
   }
+
+  function rowsFor(n, slim) {
+    const out = []; let left = n, i = 0;
+    const seq = slim ? [1, 1, 2] : [2, 3];
+    while (left > 0) {
+      let k = slim && i > 2 ? (i % 2 ? 1 : 2) : seq[i % seq.length];
+      if (!slim && n === 4) k = 2;
+      k = Math.min(k, left); out.push(k); left -= k; i++;
+    }
+    return out;
+  }
+
+  function put(c) {
+    c.el.style.setProperty('--x', (c.x + c.dx).toFixed(1) + 'px'); c.el.style.setProperty('--y', (c.y + c.dy).toFixed(1) + 'px'); c.el.style.setProperty('--r', c.r + 'deg');
+  }
+
+  function layoutTable(still) {
+    const W = tb.clientWidth; if (!W) { tbW = -1; return; } tbW = W;
+    const slim = W < 700, set = ROWS[slim ? 'slim' : 'wide'];
+    if (still) tb.classList.add('still');
+    const live = pcs.filter((c) => { c.on = world === 'all' || c.p.tab === world; c.el.classList.toggle('off', !c.on); c.el.inert = !c.on; return c.on; });
+    let i = 0; const used = { 1: mix, 2: mix, 3: mix };
+    const rows = rowsFor(live.length, slim).map((n) => {
+      const row = live.slice(i, i + n); i += n;
+      const v = set[n][used[n]++ % set[n].length], lap = slim ? 3 : n > 2 ? 2.5 : 3.5;
+      let ws = row.map((c, k) => v.w[k] * (n > 1 ? Math.pow(Math.min(1.9, tile(c.p).ar || 1.78) / 1.78, 0.55) : 1));
+      if (n > 1) { const f = (100 + lap * (n - 1)) / ws.reduce((a, b) => a + b, 0); ws = ws.map((w) => w * f); }
+      let x = n > 1 ? 0 : v.x != null ? v.x : slim ? 0 : (used[1] % 2 ? 24 : 12);
+      row.forEach((c, k) => {
+        c.w = ws[k] * W / 100; c.x = x * W / 100; x += ws[k] - lap; c.r = v.r[k]; c.off = v.dy[k] * W / 100; c.dx = c.dy = 0;
+        c.el.style.width = c.w.toFixed(1) + 'px'; c.el.classList.toggle('sm', c.w < (slim ? 240 : 400)); c.el.classList.toggle('lg', c.w > 560);
+      });
+      /* captions step aside from the neighbour's picture where the two overlap */
+      const low = (c) => c.off + c.w / (tile(c.p).ar || 1.78), side = (lap + 1.6) * W / 100;
+      row.forEach((c, k) => {
+        c.el.style.setProperty('--pl', (k && low(row[k - 1]) > low(c) - 8 ? side : 4) + 'px');
+        c.el.style.setProperty('--pr', (k < n - 1 ? side + 4 : 4) + 'px');
+      });
+      return row;
+    });
+    live.forEach((c) => { c.h = c.el.offsetHeight; });
+    /* skyline: a work goes under everything that is really above it; only edges may overlap */
+    const lean = (c) => c.w / 2 * Math.sin(Math.abs(c.r) * Math.PI / 180);
+    const done = [], gap = slim ? 30 : Math.max(36, W * 0.035), edge = W * 0.05;
+    rows.forEach((row) => {
+      const base = row.map((c) => Math.max(0, ...done.filter((d) => Math.min(d.x + d.w, c.x + c.w) - Math.max(d.x, c.x) > edge).map((d) => d.y + d.h + lean(d) + lean(c) + gap)));
+      const lo = Math.min(...base);
+      row.forEach((c, k) => { c.y = Math.max(base[k], lo + c.off); });
+      done.push(...row);
+    });
+    /* smaller works lie on top of the bigger ones */
+    [...live].sort((a, b) => !!tile(a.p).top - !!tile(b.p).top || b.w - a.w).forEach((c, k) => { c.el.style.zIndex = k + 1; put(c); });
+    zTop = live.length + 1;
+    tb.style.height = Math.max(0, ...live.map((c) => c.y + c.h)) + 'px';
+    if (still) { void tb.offsetWidth; requestAnimationFrame(() => tb.classList.remove('still')); }
+  }
+
+  function initTable() {
+    const of = (e) => { const el = e.target.closest && e.target.closest('.pc'); return el && pcs.find((c) => c.el === el); };
+    /* the hovered work straightens up and its neighbours make room */
+    const lift = (c) => pcs.forEach((d) => {
+      d.el.classList.toggle('up', d === c);
+      let px = 0, py = 0;
+      if (c && d !== c && d.on) {
+        const ax = d.x + d.dx + d.w / 2 - c.x - c.dx - c.w / 2, ay = d.y + d.dy + d.h / 2 - c.y - c.dy - c.h / 2;
+        if (Math.abs(ax) < (c.w + d.w) / 2 + 20 && Math.abs(ay) < (c.h + d.h) / 2 + 20) { const l = Math.hypot(ax, ay) || 1; px = ax / l * 16; py = ay / l * 16; }
+      }
+      d.el.style.setProperty('--px', px.toFixed(1) + 'px'); d.el.style.setProperty('--py', py.toFixed(1) + 'px');
+    });
+    if (matchMedia('(hover:hover)').matches) {
+      tb.addEventListener('pointerover', (e) => { if (!drag) lift(of(e)); });
+      tb.addEventListener('pointerleave', () => { if (!drag) lift(null); });
+    }
+    tb.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) lift(of(e)); });
+    tb.addEventListener('focusout', () => lift(null));
+    tb.addEventListener('dragstart', (e) => e.preventDefault());
+
+    let drag = null, block = false;
+    tb.addEventListener('pointerdown', (e) => {
+      const c = of(e); if (!c || e.button || !e.isPrimary) return;
+      block = false; drag = { c, id: e.pointerId, sx: e.clientX, sy: e.clientY, dx: c.dx, dy: c.dy, moved: false, vx: 0, vy: 0, lx: e.clientX, ly: e.clientY, r: c.r };
+    });
+    addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag, mx = e.clientX - d.sx, my = e.clientY - d.sy;
+      if (!d.moved) {
+        if (Math.hypot(mx, my) < 7) return;
+        d.moved = true; d.c.el.classList.add('held'); d.c.el.style.zIndex = ++zTop; tb.classList.add('dragging'); lift(null);
+        try { d.c.el.setPointerCapture(d.id); } catch (err) {}
+      }
+      d.vx = e.clientX - d.lx; d.vy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY;
+      d.c.dx = d.dx + mx; d.c.dy = d.dy + my; d.c.r = Math.max(-9, Math.min(9, d.r + d.vx * 0.35)); put(d.c);
+    });
+    const drop = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const d = drag, c = d.c; drag = null; if (!d.moved) return;
+      block = e.type === 'pointerup'; setTimeout(() => { block = false; }, 60);
+      c.el.classList.remove('held'); tb.classList.remove('dragging');
+      /* a short throw, kept on the table */
+      const H = tb.offsetHeight;
+      c.dx = Math.max(-c.w * 0.3, Math.min(tbW - c.w * 0.7, c.x + c.dx + d.vx * 5)) - c.x;
+      c.dy = Math.max(-40, Math.min(H - c.h * 0.6, c.y + c.dy + d.vy * 5)) - c.y;
+      c.r = Math.max(-5, Math.min(5, d.r + d.vx * 0.12)); put(c);
+    };
+    addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+    tb.addEventListener('click', (e) => { if (block) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    $('#tbMix').addEventListener('click', () => { mix++; layoutTable(); });
+    let rt = 0; new ResizeObserver(() => { if (tb.clientWidth && Math.abs(tb.clientWidth - tbW) > 1) { clearTimeout(rt); rt = setTimeout(() => layoutTable(true), 60); } }).observe(tb);
+    if (document.fonts) document.fonts.ready.then(() => layoutTable(true));
+    new IntersectionObserver((es, o) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); tbSeen = true; tb.classList.add('dealt'); } }, { rootMargin: '0px 0px -12% 0px' }).observe(tb);
+
+    /* depth: works drift at slightly different speeds, construction lines draw themselves */
+    let tick = false;
+    const drift = () => {
+      tick = false; if (view !== 'home') return;
+      const r = tb.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      tb.style.setProperty('--draw', Math.max(0, Math.min(1, (innerHeight - r.top) / (r.height + innerHeight * 0.2))).toFixed(3));
+      if (tbW < 700) return;
+      pcs.forEach((c, i) => { if (c.on) c.el.style.setProperty('--par', ((r.top + c.y + c.h / 2 - innerHeight / 2) * [0.018, -0.02, 0.01][i % 3]).toFixed(1) + 'px'); });
+    };
+    if (reduced) tb.style.setProperty('--draw', 1);
+    else addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(drift); } }, { passive: true });
+  }
+
   document.addEventListener('click', (e) => {
     const o = e.target.closest('[data-open]');
     if (o) { e.preventDefault(); e.stopPropagation(); window.open(o.dataset.open, '_blank', 'noopener'); }
@@ -343,25 +502,146 @@
     document.title = `${t.contactTitle} — ${nm()}`;
   }
 
+  /* ---- portals ---- */
+  /* pointed Central Asian arch as an SVG path: centre x, top y, width, bottom y */
+  function archD(cx, top, w, bot) {
+    const h = w / 2, s = top + w * 0.56, l = cx - h, r = cx + h, f = (n) => n.toFixed(1);
+    return `M${f(l)} ${f(Math.max(bot, s))}L${f(l)} ${f(s)}C${f(l)} ${f(s - w * 0.3)} ${f(cx - w * 0.2)} ${f(top + w * 0.13)} ${f(cx)} ${f(top)}C${f(cx + w * 0.2)} ${f(top + w * 0.13)} ${f(r)} ${f(s - w * 0.3)} ${f(r)} ${f(s)}L${f(r)} ${f(Math.max(bot, s))}Z`;
+  }
+  const mixN = (a, b, t) => a + (b - a) * t, clamp1 = (t) => Math.max(0, Math.min(1, t));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const fullArch = () => { const w = Math.max(innerWidth * 1.9, innerHeight * 1.1); return { cx: innerWidth / 2, top: -w * 0.58, w, bot: innerHeight + 60 }; };
+  const archIn = (r) => { const w = Math.min(r.width * 0.9, r.height * 0.72); return { cx: r.left + r.width / 2, top: r.top, w, bot: r.bottom }; };
+  const archMix = (a, b, t) => ({ cx: mixN(a.cx, b.cx, t), top: mixN(a.top, b.top, t), w: mixN(a.w, b.w, t), bot: mixN(a.bot, b.bot, t) });
+  const dOf = (a, grow = 0) => archD(a.cx, a.top - grow * 1.3, a.w + grow * 2, a.bot + grow);
+
+  const pt = $('#portal'), ptImg = $('.pt-img', pt), ptLines = $$('path', pt), caseEl = $('#case');
+  let ptRaf = 0, ptEnd = null;
+  function ptFinish() { cancelAnimationFrame(ptRaf); const f = ptEnd; ptEnd = null; if (f) f(); }
+  function ptRun(ms, step, end) {
+    let t0 = 0; ptEnd = end;
+    const loop = (now) => { t0 = t0 || now; const t = clamp1((now - t0) / ms); step(t); if (t < 1) ptRaf = requestAnimationFrame(loop); else ptFinish(); };
+    ptRaf = requestAnimationFrame(loop);
+  }
+  function ptSet(p) {
+    const k = tile(p);
+    ptImg.innerHTML = p.cover ? `<img src="${esc(pageSrc(tx(p.cover)))}" alt="">` : '';
+    ptImg.style.setProperty('--pos', k.pos || '50% 50%'); pt.style.setProperty('--w', color(p));
+    ptImg.style.opacity = 1; pt.style.opacity = 1; pt.hidden = false;
+  }
+  /* picture travels from the work's place on the table to the full screen */
+  function ptPicture(r, t) {
+    ptImg.style.left = mixN(r.left, 0, t) + 'px'; ptImg.style.top = mixN(r.top, 0, t) + 'px';
+    ptImg.style.width = mixN(r.width, innerWidth, t) + 'px'; ptImg.style.height = mixN(r.height, innerHeight, t) + 'px';
+  }
+  function ptArch(a) {
+    const d = dOf(a); $('.pt-clip', pt).style.clipPath = `path('${d}')`;
+    ptLines[0].setAttribute('d', dOf(a, 9)); ptLines[1].setAttribute('d', dOf(a, 22 + a.w * 0.03));
+    return d;
+  }
+  const covRect = (slug) => { const c = pcs.find((x) => x.p.slug === slug); return c && c.on ? $('.pc-cov', c.el).getBoundingClientRect() : null; };
+  const inSight = (r) => r && r.width && r.bottom > 40 && r.top < innerHeight - 40;
+
+  /* table -> work: the page itself is already alive inside the growing arch */
+  function enterFromTable(p, done) {
+    let r = covRect(p.slug); if (!inSight(r)) r = { left: innerWidth * 0.35, top: innerHeight * 0.3, width: innerWidth * 0.3, height: innerHeight * 0.4, right: 0, bottom: innerHeight * 0.7 };
+    const a0 = archIn(r), a1 = fullArch(), small = { cx: a0.cx, top: mixN(a0.top, a0.bot, 0.35), w: a0.w * 0.35, bot: a0.bot };
+    renderCase(p); ptSet(p); caseEl.hidden = false; caseEl.classList.add('in-portal');
+    ptRun(1000, (t) => {
+      const a = t < 0.28 ? archMix(small, a0, 1 - Math.pow(1 - t / 0.28, 3)) : archMix(a0, a1, ease((t - 0.28) / 0.72));
+      const d = ptArch(a); caseEl.style.clipPath = `path('${d}')`;
+      const k = ease(clamp1((t - 0.24) / 0.6)); ptPicture(r, k); ptImg.style.opacity = 1 - clamp1((t - 0.55) / 0.3);
+    }, () => { caseEl.classList.remove('in-portal'); caseEl.style.clipPath = ''; pt.hidden = true; done(); });
+  }
+  /* work -> table: the same arch closes back onto the print */
+  function leaveToTable(p, done) {
+    caseEl.style.setProperty('--sy', -scrollY + 'px'); caseEl.classList.add('in-portal', 'leaving');
+    done();
+    let r = covRect(p.slug);
+    if (r && r.width && !inSight(r)) { jump(scrollY + r.top + r.height / 2 - innerHeight / 2); r = covRect(p.slug); }
+    ptSet(p);
+    const end = () => { caseEl.classList.remove('in-portal', 'leaving'); caseEl.style.clipPath = ''; caseEl.hidden = true; pt.hidden = true; };
+    if (!inSight(r)) { end(); return; }
+    const a0 = archIn(r), a1 = fullArch();
+    ptRun(760, (t) => {
+      const k = ease(t), a = archMix(a1, a0, k); caseEl.style.clipPath = `path('${ptArch(a)}')`;
+      ptPicture(r, 1 - k); ptImg.style.opacity = clamp1((t - 0.25) / 0.35); pt.style.opacity = 1 - clamp1((t - 0.88) / 0.12);
+    }, end);
+  }
+  /* work -> work: the next world grows over the current one (from the door it already fills the screen) */
+  function enterNext(p, swap, fromDoor) {
+    ptSet(p); ptPicture({ left: 0, top: 0, width: 0, height: 0 }, 1);
+    const a1 = fullArch(), a0 = { cx: innerWidth / 2, top: innerHeight * 0.45, w: 40, bot: innerHeight * 0.6 };
+    let swapped = false; const sw = () => { if (!swapped) { swapped = true; swap(); } };
+    const grow = fromDoor ? 0.02 : 0.58;
+    document.documentElement.classList.add('hold');
+    ptArch(fromDoor ? a1 : a0);
+    ptRun(fromDoor ? 620 : 1000, (t) => {
+      if (t < grow) { ptArch(archMix(a0, a1, fromDoor ? 1 : ease(t / grow))); return; }
+      if (!swapped) ptArch(a1); sw(); pt.style.opacity = 1 - ease((t - grow) / (1 - grow));
+    }, () => { sw(); pt.hidden = true; document.documentElement.classList.remove('hold'); });
+  }
+
+  /* the door at the end of a case: opens with the scroll, then you are in the next work */
+  let door = null;
+  function doorInit(nx) {
+    const el = $('.door', caseEl); door = el ? { el, nx, armed: false, open: 0 } : null;
+    if (door && !reduced) requestAnimationFrame(doorTick);
+  }
+  function doorTick() {
+    if (!door || !door.el.isConnected || reduced || caseEl.classList.contains('in-portal')) return;
+    const box = door.el.firstElementChild, vh = box.offsetHeight, vw = box.offsetWidth, r = door.el.getBoundingClientRect();
+    if (r.top > innerHeight) { door.armed = true; }
+    const near = clamp1((innerHeight - r.top) / innerHeight), t = clamp1(-r.top / (r.height - vh)); door.open = t;
+    const k = t * t * (3 - 2 * t), w1 = Math.max(vw * 1.9, vh * 1.1), w0 = Math.min(vw * 0.5, vh * 0.34);
+    const a = { cx: vw / 2, w: mixN(w0 * (0.25 + 0.75 * near), w1, k), top: mixN(vh * 0.16, -w1 * 0.58, k), bot: mixN(vh * 0.74, vh + 60, clamp1(k * 2.2)) };
+    $('.door-img', box).style.clipPath = `path('${dOf(a)}')`;
+    const ls = $$('.door-line path', box); ls[0].setAttribute('d', dOf(a, 9)); ls[1].setAttribute('d', dOf(a, 24));
+    const im = $('img', box); if (im) { const f = door.nx.tile && door.nx.tile.f || 50; im.style.objectPosition = f + '% 50%'; im.style.transform = `translateX(${((50 - f) * (1 - k)).toFixed(2)}%) scale(${mixN(1.1, 1, k).toFixed(3)})`; im.style.transformOrigin = f + '% 50%'; }
+    $('.door-txt', box).style.opacity = 1 - clamp1((t - 0.16) / 0.2);
+    if (t > 0.985 && door.armed && view === 'case' && !ptEnd) { const s = door.nx.slug; door.armed = false; viaDoor = true; location.hash = '#' + s; }
+  }
+  addEventListener('scroll', () => { if (door) doorTick(); }, { passive: true });
+  addEventListener('resize', () => { if (door) doorTick(); });
+
   /* routing on plain #name */
-  let view = 'home', first = true;
+  let view = 'home', first = true, curP = null, homeY = 0, clicked = null, viaDoor = false;
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) clicked = a.getAttribute('href'); }, true);
+  const jump = (y) => window.scrollTo({ top: y, behavior: 'instant' });
   function route() {
+    ptFinish();
     const id = decodeURIComponent(location.hash.slice(1));
     const p = bySlug[id] && bySlug[id].featured ? bySlug[id] : null;
     const isC = id === 'contacts';
-    const next = p ? 'case' : isC ? 'contact' : 'home';
-    const apply = () => {
-      closeMenu(); if (typeof ddSet === 'function') ddSet(false);
-      if (isC) { renderContact(); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
-      else if (p) { renderCase(p); $('#home').hidden = true; $('#case').hidden = false; Hero.pause(); window.scrollTo(0, 0); }
-      else {
-        document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = `${nm()} — ${tx(S.person.full)}`;
-        $('#case').hidden = true; $('#home').hidden = false; Hero.resume();
-        const el = id && document.getElementById(id); if (el) el.scrollIntoView({ behavior: first || view !== 'home' ? 'auto' : 'smooth' }); else if (view !== 'home') window.scrollTo(0, 0);
-      }
-      view = next; document.body.dataset.view = next; document.body.dataset.tab = p ? p.tab : '';
+    const next = p ? 'case' : isC ? 'contact' : 'home', prev = view, from = curP;
+    const back = clicked !== location.hash; clicked = null;
+    const fromDoor = viaDoor || (p && door && door.nx === p && door.open > 0.9); viaDoor = false;
+    const mark = () => { view = next; curP = p; document.body.dataset.view = next; document.body.dataset.tab = p ? p.tab : ''; };
+    const shut = () => { closeMenu(); if (typeof ddSet === 'function') ddSet(false); };
+    const toCase = (ready) => { if (!ready) renderCase(p); $('#home').hidden = true; caseEl.hidden = false; Hero.pause(); jump(0); };
+    const toHome = () => {
+      document.documentElement.style.setProperty('--acc', '#E8B04B'); document.title = `${nm()} — ${tx(S.person.full)}`;
+      door = null; if (!caseEl.classList.contains('leaving')) caseEl.hidden = true;
+      $('#home').hidden = false; Hero.resume();
+      if (tb.clientWidth !== tbW) layoutTable(true);
+      const el = id && document.getElementById(id);
+      if (prev === 'case' && back) jump(homeY);
+      else if (el) el.scrollIntoView({ behavior: first || prev !== 'home' ? 'instant' : 'smooth' });
+      else if (prev !== 'home') jump(0);
     };
-    if (first || reduced || (view === 'home' && next === 'home')) { apply(); first = false; return; }
+    const apply = () => {
+      shut();
+      if (isC) { door = null; renderContact(); $('#home').hidden = true; caseEl.hidden = false; Hero.pause(); jump(0); }
+      else if (p) toCase(); else toHome();
+      mark();
+    };
+    if (prev === 'home' && next !== 'home') { homeY = scrollY; }
+    try { history.scrollRestoration = next === 'home' ? 'auto' : 'manual'; } catch (e) {}
+    if (first || reduced || (prev === 'home' && next === 'home')) { apply(); first = false; return; }
+    if (prev === 'home' && p) { shut(); const s = scrollY; enterFromTable(p, () => { toCase(true); homeY = s; requestAnimationFrame(doorTick); }); mark(); return; }
+    if (prev === 'case' && p && p !== from) { shut(); enterNext(p, apply, fromDoor); return; }
+    if (prev === 'case' && p) { const y = scrollY; renderCase(p); jump(y); return; }
+    if (prev === 'case' && next === 'home' && back) { shut(); leaveToTable(from, () => { toHome(); mark(); }); return; }
     const cur = $('#curtain'); cur.className = 'in';
     setTimeout(() => { apply(); cur.className = 'out'; setTimeout(() => { cur.className = ''; }, 600); }, 560);
   }
@@ -418,13 +698,10 @@
   document.addEventListener('click', (e) => { if (!e.target.closest('#dd') || e.target.closest('[data-world]')) ddSet(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') ddSet(false); });
 
-  /* animated tab switch */
-  function setTab(id, now) {
+  /* tab switch: the works that stay slide to new places, the rest leave the table */
+  function setTab(id) {
     if (id === world) return;
-    const cards = $('#cards');
-    if (now || reduced) { world = id; renderWork(); return; }
-    cards.classList.add('swap');
-    setTimeout(() => { world = id; renderWork(); requestAnimationFrame(() => cards.classList.remove('swap')); }, 280);
+    world = id; renderTabs(); layoutTable();
   }
 
   /* reveal on scroll */
@@ -451,6 +728,7 @@
   const startHero = () => { if (!Hero.start($('#kod'))) document.body.classList.add('no-gl'); };
   (document.fonts && document.fonts.load ? document.fonts.load('800 100px Unbounded').catch(() => {}) : Promise.resolve()).then(startHero);
 
+  initTable();
   texts();
   addEventListener('hashchange', route);
   route();

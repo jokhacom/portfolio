@@ -1,5 +1,6 @@
 // Content of the site. One object per project: this maps 1:1 to future Astro
 // content-collection Markdown files (src/content/projects/<slug>.md).
+// tile (optional) = how the work lies on the table: o order, f focus x % for the door, ar width/height, pos crop, zoom, arch, top.
 // Texts are { ru, en, uz }. Optional fields are simply left out.
 window.SITE = {
   person: {
@@ -31,7 +32,7 @@ window.SITE = {
 
   projects: [
     {
-      slug: 'mirodil', title: 'Mirodil', tab: 'creative', featured: true, cover: { ru: 'img/mirodil/v2-cover-ru.jpg', en: 'img/mirodil/v2-cover-en.jpg', uz: 'img/mirodil/v2-cover-uz.jpg' },
+      slug: 'mirodil', tile: { o: 1, f: 29 }, title: 'Mirodil', tab: 'creative', featured: true, cover: { ru: 'img/mirodil/v2-cover-ru.jpg', en: 'img/mirodil/v2-cover-en.jpg', uz: 'img/mirodil/v2-cover-uz.jpg' },
       status: { ru: 'Новая версия на сайте · Google Play впереди', en: 'New version live on the web · Google Play is next', uz: 'Yangi versiya saytda · Google Play navbatda' },
       short: { ru: 'Миродил знает ответ. Но не скажет! ИИ-помощник для 1–4 классов, который учит решать самому.', en: 'Mirodil knows the answer. But won’t tell! An AI study buddy for grades 1–4 that teaches children to solve it themselves.', uz: 'Mirodil javobni biladi. Lekin aytmaydi! 1–4-sinflar uchun o‘zi yechishga o‘rgatadigan sun’iy intellekt yordamchisi.' },
       task: { ru: 'Обычный ИИ сразу даёт готовый ответ. Задание сделано, а тема не понята. Нужен помощник, с которым ребёнок думает сам, а родитель видит, что получается и что пока трудно.', en: 'Ordinary AI gives the answer at once. The homework is done, but the topic is not understood. Children need a helper that makes them think, and parents need to see what goes well and what is still hard.', uz: 'Oddiy sun’iy intellekt darrov tayyor javob beradi. Vazifa bajariladi, mavzu esa tushunilmaydi. Bolani o‘ylashga undaydigan yordamchi kerak. Ota-ona esa nima yaxshi chiqayotganini va nima hali qiyinligini ko‘rib turadi.' },
@@ -59,7 +60,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'unoom', title: 'UNOOM', tab: 'work', featured: true,
+      slug: 'unoom', tile: { o: 3, f: 73 }, title: 'UNOOM', tab: 'work', featured: true,
       status: { ru: 'Рабочий прототип (MVP)', en: 'Working prototype (MVP)', uz: 'Ishchi prototip (MVP)' },
       short: { ru: 'Система расчёта KPI и премий вместо ручных таблиц в Excel.', en: 'A KPI and bonus engine that replaces manual Excel sheets.', uz: 'Excel’dagi qo‘lda hisob o‘rniga KPI va mukofot hisoblash tizimi.' },
       task: { ru: 'Убрать ручные расчёты KPI и премий в Excel для отделов продаж, сервиса и производства.', en: 'Remove manual KPI and bonus maths in Excel for sales, service and production teams.', uz: 'Savdo, servis va ishlab chiqarish bo‘limlarida KPI va mukofotni Excel’da qo‘lda hisoblashni yo‘q qilish.' },
@@ -90,7 +91,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'friendship-code', title: { ru: 'Код дружбы', en: 'The Friendship Code', uz: 'Do‘stlik kodi' }, tab: 'study', featured: true,
+      slug: 'friendship-code', tile: { o: 2, f: 67, ar: 1.5 }, title: { ru: 'Код дружбы', en: 'The Friendship Code', uz: 'Do‘stlik kodi' }, tab: 'study', featured: true,
       cover: 'img/friendship-code/shots/hero-arches.jpg', galleryTitle: { ru: 'Скриншоты сайта', en: 'Website screenshots', uz: 'Sayt skrinshotlari' },
       status: { ru: 'Студтуризм · Калининград · сайт маршрута', en: 'Studturizm · Kaliningrad · route website', uz: 'Studturizm · Kaliningrad · yo‘nalish sayti' },
       short: { ru: 'Студенческий маршрут по пяти странам, от Еревана до Самарканда, и сайт, где его можно посмотреть и забронировать.', en: 'A student route through five countries, from Yerevan to Samarkand, and a website where you can explore and book it.', uz: 'Yerevandan Samarqandgacha besh davlat bo‘ylab talabalar yo‘nalishi va uni ko‘rish hamda bron qilish mumkin bo‘lgan sayt.' },
@@ -132,7 +133,7 @@ window.SITE = {
       ],
     },
     {
-      slug: "bolam-dema",
+      slug: "bolam-dema", tile: { o: 8, f: 83, ar: 2.1, pos: '50% 70%' },
       title: {"ru":"Yantoq · Bolam dema Vatanim meni","en":"Yantoq · Bolam dema Vatanim meni","uz":"Yantoq · Bolam dema Vatanim meni"},
       tab: "creative",
       featured: true,
@@ -148,7 +149,7 @@ window.SITE = {
       tools: ["Script","Stage","ChatGPT","Kling","syntx.ai"]
     },
     {
-      slug: 'artistbek', title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
+      slug: 'artistbek', tile: { o: 6, f: 60, ar: 1.15, pos: '62% 50%' }, title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
       status: { ru: 'Пилот: кадры готовы, видео в работе', en: 'Pilot: frames done, video in progress', uz: 'Pilot: kadrlar tayyor, video ustida ish ketmoqda' },
       short: { ru: 'YouTube-канал «What if?» на узбекском, полностью снятый ИИ, без камеры.', en: 'A “What if?” YouTube channel in Uzbek, made entirely with AI, no camera.', uz: 'O‘zbek tilidagi «What if?» YouTube kanali, to‘liq sun’iy intellekt bilan, kamerasiz.' },
       task: { ru: 'Необычные вопросы о мире для узбекоязычной аудитории, с английскими субтитрами и короткими версиями для Reels и Shorts.', en: 'Unusual questions about the world for an Uzbek-speaking audience, with English subtitles and short cuts for Reels and Shorts.', uz: 'O‘zbek tilidagi auditoriya uchun dunyo haqida g‘ayrioddiy savollar, inglizcha subtitrlar, Reels va Shorts uchun qisqa versiyalar.' },
@@ -183,7 +184,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'halol-kadrlar', title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
+      slug: 'halol-kadrlar', tile: { o: 9, ar: 1.3, zoom: 1.14 }, title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
       status: { ru: 'Подан на конкурс ТГТрУ · дальше пилот', en: 'Submitted to the TSTU contest · pilot next', uz: 'TDTrU tanloviga topshirildi · keyingi qadam pilot' },
       short: { ru: '«Лавозимни сотиб бўлмайди» — должность нельзя купить. Сайт для честных конкурсов на должность, где балл комиссии нельзя тихо изменить.', en: '“Lavozimni sotib bo‘lmaydi” — a position can’t be bought. A website for fair job competitions where the committee’s score can’t be silently changed.', uz: '«Lavozimni sotib bo‘lmaydi». Lavozimga halol tanlov sayti: komissiya bahosini hech kim jimgina o‘zgartira olmaydi.' },
       task: { ru: 'Конкурс студенческих антикоррупционных проектов Ташкентского государственного транспортного университета (ТГТрУ). Цель — честный отбор на должность, в котором оценку комиссии нельзя незаметно подправить.', en: 'A student anti-corruption projects contest at Tashkent State Transport University (TSTU). The goal: fair selection for a position, where nobody can quietly adjust the committee’s score.', uz: 'Toshkent davlat transport universiteti (TDTrU) talabalarining korrupsiyaga qarshi loyihalari tanlovi. Maqsad — lavozimga halol tanlov, unda komissiya bahosini hech kim sezdirmasdan o‘zgartira olmaydi.' },
@@ -222,7 +223,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'tstu-travel', title: 'TSTU Travel', tab: 'study', featured: true,
+      slug: 'tstu-travel', tile: { o: 4, f: 58, ar: 0.8, pos: '64% 50%', arch: true }, title: 'TSTU Travel', tab: 'study', featured: true,
       status: { ru: 'Студенческое турагентство ТГТУ', en: 'Student travel agency of TSTU', uz: 'TDTU talabalar turagentligi' },
       short: { ru: 'Студенческое турагентство ТГТУ: новый дизайн сайта, промо-ролик и флаер с турами.', en: 'A student travel agency of the Tashkent transport university: a new site design, a promo video and a tour flyer.', uz: 'TDTU talabalar turagentligi: saytning yangi dizayni, promo-rolik va turlar haqida flayer.' },
       task: { ru: 'Дать сайту агентства новый UX-дизайн и сделать видео, которое приведёт посетителей и превратит их в клиентов.', en: 'Give the agency site a new UX design and make a video that brings visitors and turns them into clients.', uz: 'Agentlik saytiga yangi UX-dizayn berish va tashrif buyuruvchilarni mijozga aylantiradigan video yaratish.' },
@@ -254,7 +255,7 @@ window.SITE = {
       tools: ['Web', 'UX', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
-      slug: 'legacy-of-temur', title: { ru: 'По следам Тамерлана', en: 'The Legacy of Temur', uz: 'Temur izidan' }, tab: 'study', featured: true,
+      slug: 'legacy-of-temur', tile: { o: 5, ar: 1.6 }, title: { ru: 'По следам Тамерлана', en: 'The Legacy of Temur', uz: 'Temur izidan' }, tab: 'study', featured: true,
       status: { ru: 'TSTU Travel · сайт работает · t2t.asia', en: 'TSTU Travel · live · t2t.asia', uz: 'TSTU Travel · sayt ishlayapti · t2t.asia' },
       short: { ru: 'Тур «По следам Тамерлана»: 90-секундный фильм о Темуре, сайт с бронированием, презентация и билборды.', en: 'The “Legacy of Temur” tour: a 90-second film about Temur, a booking website, a deck and billboards.', uz: '«Temur izidan» turi: Temur haqida 90 soniyalik film, bron qilish mumkin bo‘lgan sayt, taqdimot va bilbordlar.' },
       task: { ru: 'Привлечь студентов в исторический тур по Узбекистану и довести их до бронирования.', en: 'Bring students to a historical tour of Uzbekistan and lead them all the way to booking.', uz: 'Talabalarni O‘zbekiston bo‘ylab tarixiy turga jalb qilish va bron qilishgacha olib borish.' },
@@ -279,7 +280,7 @@ window.SITE = {
       tools: ['Web', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
-      slug: 'gco-trainer', title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
+      slug: 'gco-trainer', tile: { o: 7, f: 76 }, title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
       status: { ru: 'AVO Bank · работает на dgs.quest', en: 'AVO Bank · live at dgs.quest', uz: 'AVO Bank · dgs.quest’da ishlaydi' },
       short: { ru: 'AI-платформа, которая превращает внутренние документы банка в тесты и игры для сотрудников группы цифрового обслуживания.', en: 'An AI platform that turns the bank’s internal documents into tests and games for the Digital Service Group team.', uz: 'Bankning ichki hujjatlarini raqamli xizmat ko‘rsatish guruhi xodimlari uchun test va o‘yinlarga aylantiradigan AI-platforma.' },
       task: { ru: 'Сотрудники ГЦО отвечают клиентам AVO Bank в восьми каналах: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads и почта. Ответ должен быть по Редполитике и Tone of Voice. Нужно было научить команду этим правилам и проверять знания не на словах, а по результатам.', en: 'The Digital Service Group answers AVO Bank clients in eight channels: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads and email. Every answer must follow the bank’s editorial policy and Tone of Voice. The team needed a way to learn these rules and to show its knowledge in results, not words.', uz: 'Raqamli xizmat ko‘rsatish guruhi AVO Bank mijozlariga sakkizta kanalda javob beradi: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads va pochta. Javob Redsiyosat va Tone of Voice qoidalariga mos bo‘lishi kerak. Jamoaga bu qoidalarni o‘rgatish va bilimni so‘z bilan emas, natija bilan tekshirish kerak edi.' },
@@ -302,7 +303,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'studturizm-2026', title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
+      slug: 'studturizm-2026', tile: { o: 10, ar: 1.5, top: true }, title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
       status: { ru: 'Мини-фильм · 1:55 · Full HD', en: 'Short film · 1:55 · Full HD', uz: 'Mini-film · 1:55 · Full HD' },
       short: { ru: 'Кинематографический мини-фильм о том, как команда ТГТУ представила Узбекистан на международном форуме «Студтуризм — 2026» в Калининграде.', en: 'A cinematic short film about the Tashkent transport university team representing Uzbekistan at the international Studturizm 2026 forum in Kaliningrad.', uz: 'TDTU jamoasi Kaliningraddagi «Studturizm — 2026» xalqaro forumida O‘zbekiston nomidan qatnashgani haqida kinematografik mini-film.' },
       task: { ru: 'Сделать из фото и видео с форума не отчёт, а эмоциональный фильм на 1,5–2 минуты: путешествие, международная дружба, командная работа и гордость за Узбекистан и университет. Субтитры на узбекском (латиница).', en: 'Turn photos and videos from the forum into an emotional 1.5–2 minute film rather than a report: the journey, international friendship, teamwork and pride in Uzbekistan and the university. Subtitles in Uzbek (Latin).', uz: 'Forumdagi foto va videolardan hisobot emas, 1,5–2 daqiqalik ta’sirli film yaratish: sayohat, xalqaro do‘stlik, jamoaviy ish, O‘zbekiston va universitet bilan faxr. Subtitrlar o‘zbek tilida (lotin).' },
