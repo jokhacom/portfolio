@@ -22,7 +22,7 @@
   document.head.appendChild(mcss);
   /* optional decks[] (several swipeable slide sets) + video styling */
   const vcss = document.createElement('style');
-  vcss.textContent = '.c-video{margin:96px 0 0}.c-video+.c-video{margin-top:64px}.c-video h2{margin:0 0 20px;font-weight:800;font-size:28px}.c-video video{display:block;width:100%;max-height:80svh;background:#000;border-radius:6px}.c-video figcaption{margin-top:12px;font-size:15px;color:var(--mute)}.gal-d .gal-s img{aspect-ratio:var(--ar,16/9);object-fit:contain;background:#07060a;max-height:78svh}.gal-d+.gal-d{margin-top:72px}';
+  vcss.textContent = '.c-video{margin:96px 0 0}.c-video+.c-video{margin-top:64px}.c-video h2{margin:0 0 20px;font-weight:800;font-size:28px}.c-video video{display:block;width:100%;max-height:80svh;background:#000;border-radius:6px}.c-video.tall .vwrap{width:min(100%,45svh);min-width:min(100%,280px)}.c-video.tall video{aspect-ratio:9/16}.c-video figcaption{margin-top:12px;font-size:15px;color:var(--mute)}.gal-d .gal-s img{aspect-ratio:var(--ar,16/9);object-fit:contain;background:#07060a;max-height:78svh}.gal-d+.gal-d{margin-top:72px}';
   document.head.appendChild(vcss);
   let dl = null;
   if (window.claude && claude.use) claude.use('downloads').then((d) => { dl = d; }).catch(() => {});
@@ -96,15 +96,15 @@
       <div class="c-top c-meta"><span class="dot" style="--w:${c}"><i></i>${esc(tabName(p))}</span>${p.status ? `<span>${esc(tx(p.status))}</span>` : ''}</div>
       <h1 class="c-title rv">${esc(tx(p.title))}</h1>
       <p class="c-lead rv">${esc(tx(p.short))}</p>
-      <div class="c-cover rv">${coverHtml(p)}</div>
+      <div class="c-cover${p.coverFull ? ' full' : ''} rv">${coverHtml(p)}</div>
       <div class="scenes">${scenes.map((s, k) => `<div class="scene rv"><small>${esc(t.scene)} ${k + 1}</small><h3>${esc(t[s[0]])}</h3><p>${esc(tx(s[1]))}</p></div>`).join('')}</div>
       ${p.gallery ? `<div class="gal rv"><div class="gal-h"><h2>${esc(p.galleryTitle ? tx(p.galleryTitle) : t.frames)}</h2><div class="gal-nav"><button type="button" data-gal="-1" aria-label="${esc(t.prev)}" data-hover>←</button><button type="button" data-gal="1" aria-label="${esc(t.nextImg)}" data-hover>→</button></div></div><div class="gal-s" tabindex="0">${p.gallery.map((g) => `<figure><img src="${esc(tx(g.src))}" alt="${esc(tx(g.cap))}" loading="lazy"><figcaption>${g.n ? `<b>${esc(g.n)}</b>` : ''}${esc(tx(g.cap))}</figcaption></figure>`).join('')}</div></div>` : ''}
       ${p.video && !Array.isArray(p.video) && p.video.src ? `<figure class="c-video rv">${p.video.title ? `<h2>${esc(tx(p.video.title))}</h2>` : ''}<video src="${esc(tx(p.video.src))}"${p.video.poster ? ` poster="${esc(p.video.poster)}"` : ''} controls playsinline preload="metadata"></video>${p.video.cap ? `<figcaption>${esc(tx(p.video.cap))}</figcaption>` : ''}</figure>` : ''}
-      ${Array.isArray(p.videos) ? p.videos.map((v) => `<figure class="c-video rv">${v.title ? `<h2>${esc(tx(v.title))}</h2>` : ''}<video src="${esc(tx(v.src))}"${v.poster ? ` poster="${esc(v.poster)}"` : ''} controls playsinline preload="metadata"></video>${v.cap ? `<figcaption>${esc(tx(v.cap))}</figcaption>` : ''}</figure>`).join('') : ''}
+      ${Array.isArray(p.videos) ? p.videos.map((v) => `<figure class="c-video${v.tall ? ' tall' : ''} rv">${v.title ? `<h2>${esc(tx(v.title))}</h2>` : ''}<video src="${esc(tx(v.src))}"${v.poster ? ` poster="${esc(tx(v.poster))}"` : ''} controls playsinline preload="metadata"></video>${v.cap ? `<figcaption>${esc(tx(v.cap))}</figcaption>` : ''}</figure>`).join('') : ''}
       ${Array.isArray(p.decks) ? p.decks.map((d) => `<div class="gal gal-d rv" style="--ar:${esc(d.ar || '16/9')}"><div class="gal-h"><h2>${esc(tx(d.title))}</h2><div class="gal-nav"><button type="button" data-gal="-1" aria-label="${esc(t.prev)}" data-hover>←</button><button type="button" data-gal="1" aria-label="${esc(t.nextImg)}" data-hover>→</button></div></div><div class="gal-s" tabindex="0">${d.slides.map((s, k) => `<figure><img src="${esc(tx(s.src || s))}" alt="${esc(tx(d.title))} ${k + 1}" loading="lazy"><figcaption><b>${k + 1}/${d.slides.length}</b>${s.cap ? esc(tx(s.cap)) : ''}</figcaption></figure>`).join('')}</div></div>`).join('') : ''}
       <div class="c-row">
         ${facts.length ? `<div class="rv"><h2>${esc(t.facts)}</h2><ul class="facts">${facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
-        <div class="rv">${p.tools ? `<h2>${esc(t.tools)}</h2><ul class="tools">${p.tools.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        <div class="rv">${p.tools ? `<h2>${esc(t.tools)}</h2><ul class="tools">${p.tools.map((x) => `<li>${esc(tx(x))}</li>`).join('')}</ul>` : ''}
         ${rel ? `<a class="rel" href="#${rel.slug}" data-hover><small>${esc(t.related)}</small><strong>${esc(tx(rel.title))}</strong></a>` : ''}</div>
         ${p.links || p.files ? `<div class="rv">${p.links ? `<h2>${esc(t.links)}</h2><ul class="lnk">${p.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener" data-hover><span>${esc(tx(l.label))}${l.note ? `<small>${esc(tx(l.note))}</small>` : ''}</span><span>↗</span></a></li>`).join('')}</ul>` : ''}${p.files ? `<h2>${esc(t.files)}</h2><ul class="lnk">${p.files.map((f) => `<li><a href="${esc(f.src)}" target="_blank" data-file="${esc(f.src)}" data-name="${esc(f.name)}" data-hover><span>${esc(tx(f.label))}${f.note ? `<small>${esc(tx(f.note))}</small>` : ''}</span><span>↓</span></a></li>`).join('')}</ul>` : ''}</div>` : ''}
       </div></div>
@@ -379,7 +379,7 @@
   function renderAll() {
     const t = U[lang], W = innerWidth, slim = W < 720, set = AROWS[slim ? 'slim' : 'wide'];
     const list = featured.filter((p) => allTab === 'all' || p.tab === allTab), rows = [], used = {};
-    const plan = slim ? [2] : list.length === 5 ? [2, 3] : [3, 4, 3];
+    const plan = slim ? [2] : list.length === 5 ? [2, 3] : list.length === 11 ? [4, 3, 4] : [3, 4, 3];
     for (let i = 0, k = 0; i < list.length; k++) { const n = Math.min(plan[k % plan.length], list.length - i); const v = set[n]; used[n] = (used[n] || 0) + 1; rows.push([list.slice(i, i + n), v[(used[n] - 1) % v.length]]); i += n; }
     const n = { v: 0 };
     allv.innerHTML = `<div class="all-in"><div class="all-h"><h2>${esc(t.back)}</h2>
