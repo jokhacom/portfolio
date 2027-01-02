@@ -32,6 +32,35 @@ window.SITE = {
 
   projects: [
     {
+      slug: 'iman', tile: { o: 4, f: 50 }, title: { ru: 'Iman. Сладкий калампир', en: 'Iman. The Sweet Qalampir', uz: 'Iman. Shirin qalampir' }, tab: 'creative', featured: true, cover: 'img/iman/cover.jpg', coverFull: true,
+      status: { ru: 'Концепция упаковки · на конкурс Iman 2027', en: 'Packaging concept · for the Iman 2027 competition', uz: 'Qadoq konsepsiyasi · Iman 2027 tanlovi uchun' },
+      short: { ru: 'Осторожно, острый перец. Сладкий. Упаковка шоколада Iman с узором, который веками вышивают на тюбетейках.', en: 'Careful, hot pepper. A sweet one. Iman chocolate packaging built on a pattern embroidered on Uzbek skullcaps for centuries.', uz: 'Ehtiyot bo‘ling, qalampir. Shirin. Do‘ppidagi naqsh endi Iman shokoladida.' },
+      task: { ru: 'Открытый конкурс Iman: придумать упаковку шоколада с темой UZBEKISTAN. Страну часто показывают через архитектуру. Мне хотелось показать её через живое: что у нас растёт, что мы носим и чем угощаем гостей.', en: 'An open competition by Iman: design chocolate packaging on the theme UZBEKISTAN. The country is often shown through its architecture. I wanted to show it through living things: what we grow, what we wear and what we offer our guests.', uz: 'Iman ochiq tanlov e’lon qildi: UZBEKISTAN mavzusida shokolad qadog‘i kerak. Yurtimizni ko‘pincha me’morchilik orqali ko‘rsatishadi. Men esa jonli narsalardan boshladim: nima yetishtiramiz, nima kiyamiz, mehmonga nima tutamiz.' },
+      idea: { ru: 'Калампир по-узбекски и острый перец, и узор-оберег с тюбетейки. Я перенёс его на шоколад и наполнил вкусом: внешний слой какао, средний миндаль, сердцевина ядро ореха. Фон коробки одет в атлас, узбекский шёлк, и у каждого вкуса свой рисунок и цвет.', en: 'In Uzbek, qalampir means both a hot pepper and a protective pattern on a skullcap. I moved it onto chocolate and filled it with taste: cocoa outside, almond in the middle, a nut kernel at the heart. The box wears atlas, Uzbek silk, and every flavour has its own pattern and colour.', uz: 'Qalampir ham achchiq, ham do‘ppidagi ko‘zdan asraydigan naqsh. Men uni shokoladga ko‘chirdim va ichini ta’mga to‘ldirdim: ustida kakao, o‘rtasida bodom, qoq markazida mag‘iz. Quti esa atlas kiygan, har bir ta’mning o‘z naqshi va rangi bor.' },
+      result: { ru: 'Серия коробок 80 и 30 г: одна композиция, знак и слово UZBEKISTAN не меняются, новый вкус получает новый атлас. К ней презентация, ролик 27 секунд и вертикальная версия 15 секунд на русском и узбекском. Это конкурсная концепция, итогов ещё нет.', en: 'A series of 80 g and 30 g boxes: one layout, the sign and the word UZBEKISTAN stay the same, and each new flavour gets a new atlas. Plus a presentation, a 27-second film and a 15-second vertical cut in Russian and Uzbek. This is a competition concept; results are not out yet.', uz: '80 va 30 grammlik qutilar turkumi: belgi va UZBEKISTAN so‘zi joyida qoladi, yangi ta’m yangi atlas kiyadi. Yonida taqdimot, 27 soniyalik rolik va 15 soniyalik vertikal versiya, o‘zbek va rus tillarida. Bu tanlov uchun konsepsiya, natijalar hali e’lon qilinmagan.' },
+      facts: {
+        ru: ['Три слоя, один знак: какао, миндаль, ядро ореха', 'Dark 70%, Milk 35%, Fruits & Nuts 58%: у каждого свой атлас', 'Вырез этикетки в форме перевёрнутой арки выделяет логотип', 'Живые карандашные штрихи на коробке: путь начался с набросков в тетради', 'Идея и эскизы от руки мои, цифровая версия, 3D и видео сделаны с ИИ'],
+        en: ['Three layers, one sign: cocoa, almond, nut kernel', 'Dark 70%, Milk 35%, Fruits & Nuts 58%: each wears its own atlas', 'The label’s inverted-arch cut-out sets off the logo', 'Live pencil strokes on the box: it all began with sketches in a notebook', 'The idea and hand sketches are mine; the digital version, 3D and video were made with AI'],
+        uz: ['Uch qatlam, bitta belgi: kakao, bodom, mag‘iz', 'Dark 70%, Milk 35%, Fruits & Nuts 58%: har birining o‘z atlasi bor', 'Yorliqdagi teskari ark logotipni ajratib turadi', 'Qutidagi jonli qalam chiziqlari: hammasi daftardagi eskizdan boshlangan', 'G‘oya va qo‘lda chizilgan eskizlar meniki, raqamli versiya, 3D va video sun’iy intellekt bilan qilingan']
+      },
+      tools: [{ ru: 'Карандаш', en: 'Pencil', uz: 'Qalam' }, 'Packaging', '3D', 'Motion', 'AI'],
+      galleryTitle: { ru: 'Упаковка', en: 'The packaging', uz: 'Qadoq' },
+      gallery: [
+        { src: 'img/iman/g-80.jpg', cap: { ru: 'Три вкуса, три атласа. Плитки 80 г', en: 'Three flavours, three atlas patterns. 80 g bars', uz: 'Uch ta’m, uch atlas. 80 grammlik plitkalar' } },
+        { src: 'img/iman/g-kalampir.jpg', cap: { ru: 'Калампир: какао, миндаль, ядро ореха. Рядом маленький цветок', en: 'The qalampir: cocoa, almond, nut kernel, with a small flower beside it', uz: 'Qalampir: kakao, bodom, mag‘iz. Yonida kichkina gul' } },
+        { src: 'img/iman/g-trio.jpg', cap: { ru: 'Одна композиция для 80 и 30 г', en: 'One layout for 80 g and 30 g', uz: '80 va 30 gramm uchun bitta kompozitsiya' } },
+        { src: 'img/iman/g-atlas.jpg', cap: { ru: 'Перевёрнутая арка отделяет логотип от яркого атласа', en: 'An inverted arch lifts the logo off the bright atlas', uz: 'Teskari ark logotipni yorqin atlasdan ajratadi' } },
+        { src: 'img/iman/g-eskiz.jpg', cap: { ru: 'Начало и финал: эскиз в тетради и готовая коробка', en: 'First and last: the notebook sketch and the finished box', uz: 'Boshi va oxiri: daftardagi eskiz va tayyor quti' } }
+      ],
+      videos: [
+        { src: { ru: 'video/iman/film-ru.mp4', en: 'video/iman/film-uz.mp4', uz: 'video/iman/film-uz.mp4' }, poster: { ru: 'img/iman/film-ru.jpg', en: 'img/iman/film-en.jpg', uz: 'img/iman/film-uz.jpg' }, title: { ru: 'Ролик, 27 секунд', en: 'The film, 27 seconds', uz: 'Rolik, 27 soniya' }, cap: { ru: 'Ленты атласа сплетаются в коробку, калампир заполняется вкусом. Музыка: Doira, King Macarella.', en: 'Atlas ribbons weave into a box and the qalampir fills with taste. On-screen text in Uzbek. Music: Doira, King Macarella.', uz: 'Atlas lentalari qutiga aylanadi, qalampir ta’mga to‘ladi. Musiqa: Doira, King Macarella.' } },
+        { tall: true, src: { ru: 'video/iman/reels-ru.mp4', en: 'video/iman/reels-uz.mp4', uz: 'video/iman/reels-uz.mp4' }, poster: { ru: 'img/iman/reels-ru.jpg', en: 'img/iman/reels-uz.jpg', uz: 'img/iman/reels-uz.jpg' }, title: { ru: 'Вертикальная версия, 15 секунд', en: 'Vertical cut, 15 seconds', uz: 'Vertikal versiya, 15 soniya' } }
+      ],
+      decks: [
+        { title: { ru: 'Презентация', en: 'Presentation (in Russian)', uz: 'Taqdimot (rus tilida)' }, slides: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => `img/iman/deck/s-${n}.jpg`) }
+      ]
+    },
+    {
       slug: 'mirodil', tile: { o: 1, f: 29, pos: '22% 50%' }, title: 'Mirodil', tab: 'creative', featured: true, cover: { ru: 'img/mirodil/v2-cover-ru.jpg', en: 'img/mirodil/v2-cover-en.jpg', uz: 'img/mirodil/v2-cover-uz.jpg' },
       status: { ru: 'Новая версия на сайте · Google Play впереди', en: 'New version live on the web · Google Play is next', uz: 'Yangi versiya saytda · Google Play navbatda' },
       short: { ru: 'Миродил знает ответ. Но не скажет! ИИ-помощник для 1–4 классов, который учит решать самому.', en: 'Mirodil knows the answer. But won’t tell! An AI study buddy for grades 1–4 that teaches children to solve it themselves.', uz: 'Mirodil javobni biladi. Lekin aytmaydi! 1–4-sinflar uchun o‘zi yechishga o‘rgatadigan sun’iy intellekt yordamchisi.' },
@@ -133,7 +162,7 @@ window.SITE = {
       ],
     },
     {
-      slug: "bolam-dema", tile: { o: 8, f: 83 },
+      slug: "bolam-dema", tile: { o: 9, f: 83 },
       title: {"ru":"Yantoq · Bolam dema Vatanim meni","en":"Yantoq · Bolam dema Vatanim meni","uz":"Yantoq · Bolam dema Vatanim meni"},
       tab: "creative",
       featured: true,
@@ -149,7 +178,7 @@ window.SITE = {
       tools: ["Script","Stage","ChatGPT","Kling","syntx.ai"]
     },
     {
-      slug: 'artistbek', tile: { o: 6, f: 60 }, title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
+      slug: 'artistbek', tile: { o: 7, f: 60 }, title: { ru: 'Artistbek — «Ҳаммаси яхшиликка»', en: 'Artistbek — “Hammasi yaxshilikka”', uz: 'Artistbek — «Hammasi yaxshilikka»' }, tab: 'creative', featured: true, cover: 'img/artistbek/video-poster.jpg',
       status: { ru: 'Пилот: кадры готовы, видео в работе', en: 'Pilot: frames done, video in progress', uz: 'Pilot: kadrlar tayyor, video ustida ish ketmoqda' },
       short: { ru: 'YouTube-канал «What if?» на узбекском, полностью снятый ИИ, без камеры.', en: 'A “What if?” YouTube channel in Uzbek, made entirely with AI, no camera.', uz: 'O‘zbek tilidagi «What if?» YouTube kanali, to‘liq sun’iy intellekt bilan, kamerasiz.' },
       task: { ru: 'Необычные вопросы о мире для узбекоязычной аудитории, с английскими субтитрами и короткими версиями для Reels и Shorts.', en: 'Unusual questions about the world for an Uzbek-speaking audience, with English subtitles and short cuts for Reels and Shorts.', uz: 'O‘zbek tilidagi auditoriya uchun dunyo haqida g‘ayrioddiy savollar, inglizcha subtitrlar, Reels va Shorts uchun qisqa versiyalar.' },
@@ -184,7 +213,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'halol-kadrlar', tile: { o: 9, zoom: 1.24 }, title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
+      slug: 'halol-kadrlar', tile: { o: 10, zoom: 1.24 }, title: 'HALOL KADRLAR', tab: 'study', featured: true, cover: 'media/blob/9450928d3a36b097b1870033e0000448.webp',
       status: { ru: 'Подан на конкурс ТГТрУ · дальше пилот', en: 'Submitted to the TSTU contest · pilot next', uz: 'TDTrU tanloviga topshirildi · keyingi qadam pilot' },
       short: { ru: '«Лавозимни сотиб бўлмайди» — должность нельзя купить. Сайт для честных конкурсов на должность, где балл комиссии нельзя тихо изменить.', en: '“Lavozimni sotib bo‘lmaydi” — a position can’t be bought. A website for fair job competitions where the committee’s score can’t be silently changed.', uz: '«Lavozimni sotib bo‘lmaydi». Lavozimga halol tanlov sayti: komissiya bahosini hech kim jimgina o‘zgartira olmaydi.' },
       task: { ru: 'Конкурс студенческих антикоррупционных проектов Ташкентского государственного транспортного университета (ТГТрУ). Цель — честный отбор на должность, в котором оценку комиссии нельзя незаметно подправить.', en: 'A student anti-corruption projects contest at Tashkent State Transport University (TSTU). The goal: fair selection for a position, where nobody can quietly adjust the committee’s score.', uz: 'Toshkent davlat transport universiteti (TDTrU) talabalarining korrupsiyaga qarshi loyihalari tanlovi. Maqsad — lavozimga halol tanlov, unda komissiya bahosini hech kim sezdirmasdan o‘zgartira olmaydi.' },
@@ -223,7 +252,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'tstu-travel', tile: { o: 4, f: 58, ar: 1.607 }, title: 'TSTU Travel', tab: 'study', featured: true,
+      slug: 'tstu-travel', tile: { o: 5, f: 58, ar: 1.607 }, title: 'TSTU Travel', tab: 'study', featured: true,
       status: { ru: 'Студенческое турагентство ТГТУ', en: 'Student travel agency of TSTU', uz: 'TDTU talabalar turagentligi' },
       short: { ru: 'Студенческое турагентство ТГТУ: новый дизайн сайта, промо-ролик и флаер с турами.', en: 'A student travel agency of the Tashkent transport university: a new site design, a promo video and a tour flyer.', uz: 'TDTU talabalar turagentligi: saytning yangi dizayni, promo-rolik va turlar haqida flayer.' },
       task: { ru: 'Дать сайту агентства новый UX-дизайн и сделать видео, которое приведёт посетителей и превратит их в клиентов.', en: 'Give the agency site a new UX design and make a video that brings visitors and turns them into clients.', uz: 'Agentlik saytiga yangi UX-dizayn berish va tashrif buyuruvchilarni mijozga aylantiradigan video yaratish.' },
@@ -255,7 +284,7 @@ window.SITE = {
       tools: ['Web', 'UX', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
-      slug: 'legacy-of-temur', tile: { o: 5, ar: 1.6 }, title: { ru: 'По следам Тамерлана', en: 'The Legacy of Temur', uz: 'Temur izidan' }, tab: 'study', featured: true,
+      slug: 'legacy-of-temur', tile: { o: 6, ar: 1.6 }, title: { ru: 'По следам Тамерлана', en: 'The Legacy of Temur', uz: 'Temur izidan' }, tab: 'study', featured: true,
       status: { ru: 'TSTU Travel · сайт работает · t2t.asia', en: 'TSTU Travel · live · t2t.asia', uz: 'TSTU Travel · sayt ishlayapti · t2t.asia' },
       short: { ru: 'Тур «По следам Тамерлана»: 90-секундный фильм о Темуре, сайт с бронированием, презентация и билборды.', en: 'The “Legacy of Temur” tour: a 90-second film about Temur, a booking website, a deck and billboards.', uz: '«Temur izidan» turi: Temur haqida 90 soniyalik film, bron qilish mumkin bo‘lgan sayt, taqdimot va bilbordlar.' },
       task: { ru: 'Привлечь студентов в исторический тур по Узбекистану и довести их до бронирования.', en: 'Bring students to a historical tour of Uzbekistan and lead them all the way to booking.', uz: 'Talabalarni O‘zbekiston bo‘ylab tarixiy turga jalb qilish va bron qilishgacha olib borish.' },
@@ -280,7 +309,7 @@ window.SITE = {
       tools: ['Web', 'Vercel', 'Motion', 'Video', 'Print']
     },
     {
-      slug: 'gco-trainer', tile: { o: 7, f: 76, pos: '85% 50%' }, title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
+      slug: 'gco-trainer', tile: { o: 8, f: 76, pos: '85% 50%' }, title: { ru: 'Тренажёр знаний ГЦО', en: 'Knowledge Trainer', uz: 'Bilim trenajyori' }, tab: 'work', featured: true, cover: 'media/gco-trainer/cover.jpg',
       status: { ru: 'AVO Bank · работает на dgs.quest', en: 'AVO Bank · live at dgs.quest', uz: 'AVO Bank · dgs.quest’da ishlaydi' },
       short: { ru: 'AI-платформа, которая превращает внутренние документы банка в тесты и игры для сотрудников группы цифрового обслуживания.', en: 'An AI platform that turns the bank’s internal documents into tests and games for the Digital Service Group team.', uz: 'Bankning ichki hujjatlarini raqamli xizmat ko‘rsatish guruhi xodimlari uchun test va o‘yinlarga aylantiradigan AI-platforma.' },
       task: { ru: 'Сотрудники ГЦО отвечают клиентам AVO Bank в восьми каналах: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads и почта. Ответ должен быть по Редполитике и Tone of Voice. Нужно было научить команду этим правилам и проверять знания не на словах, а по результатам.', en: 'The Digital Service Group answers AVO Bank clients in eight channels: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads and email. Every answer must follow the bank’s editorial policy and Tone of Voice. The team needed a way to learn these rules and to show its knowledge in results, not words.', uz: 'Raqamli xizmat ko‘rsatish guruhi AVO Bank mijozlariga sakkizta kanalda javob beradi: Instagram, Facebook, Play Market, App Store, Pinbox, Telegram, Threads va pochta. Javob Redsiyosat va Tone of Voice qoidalariga mos bo‘lishi kerak. Jamoaga bu qoidalarni o‘rgatish va bilimni so‘z bilan emas, natija bilan tekshirish kerak edi.' },
@@ -303,7 +332,7 @@ window.SITE = {
       ],
     },
     {
-      slug: 'studturizm-2026', tile: { o: 10 }, title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
+      slug: 'studturizm-2026', tile: { o: 11 }, title: 'СТУДТУРИЗМ 2026', tab: 'study', featured: true, cover: 'img/studturizm-2026/cover.jpg',
       status: { ru: 'Мини-фильм · 1:55 · Full HD', en: 'Short film · 1:55 · Full HD', uz: 'Mini-film · 1:55 · Full HD' },
       short: { ru: 'Кинематографический мини-фильм о том, как команда ТГТУ представила Узбекистан на международном форуме «Студтуризм — 2026» в Калининграде.', en: 'A cinematic short film about the Tashkent transport university team representing Uzbekistan at the international Studturizm 2026 forum in Kaliningrad.', uz: 'TDTU jamoasi Kaliningraddagi «Studturizm — 2026» xalqaro forumida O‘zbekiston nomidan qatnashgani haqida kinematografik mini-film.' },
       task: { ru: 'Сделать из фото и видео с форума не отчёт, а эмоциональный фильм на 1,5–2 минуты: путешествие, международная дружба, командная работа и гордость за Узбекистан и университет. Субтитры на узбекском (латиница).', en: 'Turn photos and videos from the forum into an emotional 1.5–2 minute film rather than a report: the journey, international friendship, teamwork and pride in Uzbekistan and the university. Subtitles in Uzbek (Latin).', uz: 'Forumdagi foto va videolardan hisobot emas, 1,5–2 daqiqalik ta’sirli film yaratish: sayohat, xalqaro do‘stlik, jamoaviy ish, O‘zbekiston va universitet bilan faxr. Subtitrlar o‘zbek tilida (lotin).' },
